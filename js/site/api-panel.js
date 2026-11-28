@@ -2,6 +2,7 @@
   'use strict';
   const copy = {
     ru: {
+      takeoff:'Предгаз TAKEOFF: TKOFF_THR_IDLE, 0–100%, задаёт газ после ARM до подтверждения запуска в TAKEOFF и AUTO-взлёте; 0 отключает предгаз. При значении выше 0 двигатель может работать ещё на земле. Коррекция EK3_MAV_POS: 0 выключает специальную обработку кнопки станции, 1 и 2 одинаково разрешают её до начала полёта; в воздухе используется команда перемещения позиции с карты. EK3_MAV_HGT=1 привязывает барометрическую высоту к HOME при наземной коррекции рядом с HOME или установке HOME рядом с самолётом (до 5 м), только в DISARM, неподвижности и без полёта. Требуются исправный барометр, EK3_OGN_HGT_MASK=0 и включённая коррекция; это не удержание высоты в полёте.',
       failsafe:'В разделе «Отказ / лог» кнопки CIRCLE / LOG OFF и RTL / LOG OFF применяют те же профили, что и конфигуратор. Нужны подтверждённый DISARM и свежая связь с бортом; каждое значение проверяется по ответу. Это настройка отказа радио, а не команда смены режима. Для CIRCLE долгий отказ через 240 с задаёт GLIDE. LOG_BACKEND_TYPE полностью применяется после перезапуска контроллера.',
       themeBadge:'Тема A.T.L.A.S. по выбору',
       theme:'В установщике можно выбрать тему A.T.L.A.S. и папку SkyLine LRS. Ярлык «SkyLine LRS — A.T.L.A.S.» запускает станцию и панель без консоли. Обычный ярлык сохраняет стандартное оформление.',
@@ -19,6 +20,7 @@
       unsigned:'Локальная сборка без цифровой подписи. Перед запуском можно сверить SHA-256 скачанного файла.',
     },
     uk: {
+      takeoff:'Передгаз TAKEOFF: TKOFF_THR_IDLE, 0–100%, задає газ після ARM до підтвердження запуску в TAKEOFF та AUTO-зльоті; 0 вимикає передгаз. За значення понад 0 двигун може працювати ще на землі. Корекція EK3_MAV_POS: 0 вимикає спеціальну обробку кнопки станції, 1 і 2 однаково дозволяють її до початку польоту; у повітрі використовується команда переміщення позиції з карти. EK3_MAV_HGT=1 прив’язує барометричну висоту до HOME під час наземної корекції поруч із HOME або встановлення HOME поруч із літаком (до 5 м), лише в DISARM, нерухомості та без польоту. Потрібні справний барометр, EK3_OGN_HGT_MASK=0 і ввімкнена корекція; це не утримання висоти в польоті.',
       failsafe:'У розділі «Отказ / лог» кнопки CIRCLE / LOG OFF і RTL / LOG OFF застосовують ті самі профілі, що й конфігуратор. Потрібні підтверджений DISARM і свіжий зв’язок із бортом; кожне значення перевіряється за відповіддю. Це налаштування відмови радіо, а не команда зміни режиму. Для CIRCLE тривала відмова через 240 с задає GLIDE. LOG_BACKEND_TYPE повністю застосовується після перезапуску контролера.',
       themeBadge:'Тема A.T.L.A.S. на вибір',
       theme:'В інсталяторі можна обрати тему A.T.L.A.S. і папку SkyLine LRS. Ярлик «SkyLine LRS — A.T.L.A.S.» запускає станцію й панель без консолі. Звичайний ярлик зберігає стандартне оформлення.',
@@ -36,6 +38,7 @@
       unsigned:'Локальна збірка без цифрового підпису. Перед запуском можна звірити SHA-256 завантаженого файлу.',
     },
     en: {
+      takeoff:'TAKEOFF idle throttle: TKOFF_THR_IDLE, 0–100%, sets throttle after ARM while waiting for launch in TAKEOFF and AUTO takeoff; 0 disables idle throttle. A value above 0 can run the motor on the ground. EK3_MAV_POS: 0 disables the special station-button handling; 1 and 2 identically enable it before flight. In flight, use the map position correction command. EK3_MAV_HGT=1 aligns barometric height to HOME during a ground correction near HOME or when HOME is set near the aircraft (within 5 m), only while disarmed, stationary and not flying. It requires a healthy barometer, EK3_OGN_HGT_MASK=0 and enabled correction; it does not hold flight altitude.',
       failsafe:'In the “Отказ / лог” tab, CIRCLE / LOG OFF and RTL / LOG OFF apply the same presets as the configurator. They require confirmed DISARM and a fresh aircraft connection; every value is checked against the reply. These configure radio failsafe behavior rather than command a mode change. The CIRCLE preset selects GLIDE after a 240-second long failsafe. Reboot the controller to fully apply LOG_BACKEND_TYPE.',
       themeBadge:'Optional A.T.L.A.S. theme',
       theme:'The installer lets you select the A.T.L.A.S. theme and your SkyLine LRS folder. The “SkyLine LRS — A.T.L.A.S.” shortcut starts the station and panel without a console. The regular shortcut retains the standard appearance.',

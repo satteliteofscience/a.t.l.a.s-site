@@ -14,6 +14,7 @@ assert.equal(info.autoStartPanel,true);
 assert.equal(info.apiWaitSeconds,45);
 assert.equal(info.singleInstancePanel,true);
 assert.equal(info.desktopShortcutsOnly,true);
+assert.equal(info.takeoffIdleParameter,'TKOFF_THR_IDLE');
 assert.deepEqual(info.failsafeLogPresets,['circle-off','rtl-off']);
 assert.equal(info.themeLauncher,'javaw.exe');
 assert.equal(info.themeConsoleWindow,false);
@@ -41,6 +42,9 @@ for(const lang of ['ru','uk','en','ru']){
  assert.match(nodes.find(node=>node.dataset.panelCopy==='failsafe').textContent,/CIRCLE \/ LOG OFF/);
  assert.match(nodes.find(node=>node.dataset.panelCopy==='failsafe').textContent,/DISARM/);
  assert.match(nodes.find(node=>node.dataset.panelCopy==='install').textContent,/ATLAS-Panel/);
+ assert.match(nodes.find(node=>node.dataset.panelCopy==='takeoff').textContent,/TKOFF_THR_IDLE/);
+ assert.match(nodes.find(node=>node.dataset.panelCopy==='takeoff').textContent,/EK3_MAV_POS/);
+ assert.match(nodes.find(node=>node.dataset.panelCopy==='takeoff').textContent,/EK3_MAV_HGT/);
 }
 assert.equal(new Set(titles).size,3);
 assert.equal(titles[0],titles[3]);
