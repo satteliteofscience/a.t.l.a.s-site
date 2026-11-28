@@ -29,7 +29,7 @@
   <title>Конфигуратор A.T.L.A.S. 3.1 — ArduPlane 4.7.3</title>
 <style>.nav-console-link{color:#dec96e!important}.nav-console-link:hover{color:#fff0a2!important}</style>  <meta name="atlas-page" content="index.html">
   <script src="js/site/page-meta.js?v=release-3.1" defer></script><script src="js/site/anchor-land.js?v=anchors-1" defer></script>
-<link rel="stylesheet" href="css/release21.css?v=1"><link rel="stylesheet" href="css/flight-game.css?v=flight-game-9"></head>
+<link rel="stylesheet" href="css/release21.css?v=1"><link rel="stylesheet" href="css/flight-game.css?v=flight-game-9"><link rel="stylesheet" href="css/api-panel.css?v=1.4.0"></head>
 <body>
   <div class="page-noise" aria-hidden="true"></div>
   <div class="site-shell">
@@ -115,8 +115,25 @@
         <div class="download-controls"><label class="search-field" for="boardSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="boardSearch" type="search" placeholder="Найти полётный контроллер..." autocomplete="off"></label><div class="filter-chips" role="group" aria-label="Фильтр по статусу"><button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Все платы</button><button type="button" class="filter-chip" data-filter="available" aria-pressed="false">Есть сборка</button><button type="button" class="filter-chip" data-filter="planned" aria-pressed="false">В подготовке</button></div></div>
         <div class="download-status" id="downloadStatus" role="status" aria-live="polite">Загружаем список платформ…</div>
         <p class="download-release-external"><a class="text-link" href="https://github.com/satteliteofscience/a.t.l.a.s-site/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a> · <a class="text-link" href="https://github.com/satteliteofscience/a.t.l.a.s-site/blob/main/docs/RELEASE-DEPLOYMENT.md" target="_blank" rel="noopener noreferrer">Deployment</a></p>
-        <div class="board-grid" id="boardGrid" aria-live="polite"></div>
+        <p><a class="text-link" href="#api-panel" data-panel-copy="jump">API-панель для SkyLine LRS</a></p><div class="board-grid" id="boardGrid" aria-live="polite"></div>
         <div class="downloads-foot"><div class="foot-icon">i</div><p>Не видишь своей платы? Не прошивай сборку для другой аппаратной ревизии. Совместимость зависит от target/hwdef, загрузчика и распиновки.</p><button id="issuesLink" type="button" class="text-link support-contact-trigger" aria-haspopup="dialog" aria-controls="supportContactDialog">Как запросить поддержку <span aria-hidden="true">↗</span></button></div>
+      </section>
+      <section class="section api-panel-section" id="api-panel" aria-labelledby="apiPanelTitle">
+        <div class="api-panel-card">
+          <div class="api-panel-head">
+            <img src="assets/atlas-skyline.png" width="76" height="76" alt="" loading="lazy" decoding="async">
+            <div><p class="kicker">A.T.L.A.S. / DESKTOP API</p><h2 id="apiPanelTitle" data-panel-copy="title">Фирменная API-панель A.T.L.A.S.</h2><p data-panel-copy="intro">Ветер, П.Р.И.К.А.З., NoAID, запуск и посадка TAS, защита арминга по газу — в компактной панели с кнопками и подтверждением значений с борта.</p></div>
+          </div>
+          <div class="api-panel-meta"><span>v1.4.0</span><span>Windows 10 / 11</span><span>SkyLine LRS · TCP API</span></div>
+          <div class="api-panel-actions"><a class="btn btn-primary" href="downloads/ATLAS-SkyLine-LRS-Setup-1.4.0.exe" download="ATLAS-SkyLine-LRS-Setup-1.4.0.exe" data-panel-copy="download">Скачать установщик для Windows</a><a class="text-link" href="downloads/ATLAS-SkyLine-LRS-Setup-1.4.0.exe.sha256" download data-panel-copy="checksum">Файл SHA-256</a></div>
+          <p class="api-panel-note" data-panel-copy="auto">При запуске панель автоматически подключается к доступному API SkyLine LRS. Подключение считывает значения; запись на борт выполняется по нажатию кнопок.</p>
+          <details><summary data-panel-copy="guide">Установка и подключение</summary>
+            <ol class="api-panel-steps"><li data-panel-copy="install">Скачай и запусти установщик. Выбери папку: ярлык «Панель A.T.L.A.S. — SkyLine LRS» появится на рабочем столе.</li><li><span data-panel-copy="start">Запусти SkyLine LRS с параметром -api_port=45678. Если приложение уже работает без API, перезапусти его с этим параметром. Сохрани остальные параметры своей команды запуска.</span><code class="api-panel-command">skylinelrs.exe -api_port=45678</code></li><li data-panel-copy="open">Открой панель ярлыком. Автоподключение использует 127.0.0.1:45678. Для другого порта укажи его в поле API и нажми «Подключить».</li><li data-panel-copy="board">Подключи SkyLine LRS к самолёту и дождись чтения параметров. Доступность кнопок зависит от параметров установленной прошивки. После изменения дождись подтверждения с борта.</li></ol>
+            <p class="api-panel-note" data-panel-copy="compatibility">Эта версия работает с нативным API SkyLine LRS. Поддержка других наземных станций в сборку не включена.</p>
+            <p class="api-panel-note" data-panel-copy="unsigned">Локальная сборка без цифровой подписи. Перед запуском можно сверить SHA-256 скачанного файла.</p>
+            <div class="api-panel-hash"><span>SHA-256 · v1.4.0</span><code>bf29e66eb5889f9c119060c729e1ba11c85be31e74f0724f7b482244a6280013</code></div>
+          </details>
+        </div>
       </section>
       <section class="section installation-section" id="guide"><div class="section-header"><div><p class="kicker">03 / DEPLOYMENT GUIDE</p><h2 class="block-blueprint-title"><img data-headline="guide" src="assets/headline-guide.png" alt="От выбора платы до первого старта." decoding="async" loading="lazy" fetchpriority="low"></h2></div><p class="section-intro">Не пропускай проверку аппаратной ревизии и резервное копирование параметров. Прошивка управляет реальными исполнительными механизмами.</p></div>
         <div class="steps-grid"><article class="step-card"><span>01 / IDENTIFY</span><h3>Уточни плату</h3><p>Найди точную модель и ревизию полётного контроллера. Название должно совпадать со сборкой.</p></article><article class="step-card"><span>02 / BACKUP</span><h3>Сохрани параметры</h3><p>Экспортируй параметры и проверь инструкции по совместимости. Не переноси вслепую конфигурацию из другой версии.</p></article><article class="step-card"><span>03 / FLASH</span><h3>Установи прошивку</h3><p>Используй совместимый загрузчик и режим установки прошивки в Mission Planner. Проводить настройку — без пропеллера.</p></article><article class="step-card"><span>04 / VERIFY</span><h3>Протестируй</h3><p>Проверь датчики, рули, направления, failsafe и режимы в SITL и на земле прежде, чем рассматривать полёт.</p></article></div>
@@ -195,6 +212,7 @@
     <footer class="site-footer"><a class="footer-brand" href="#top"><img src="assets/mark.svg" alt="" width="32" height="32"><span>A.T.L.A.S.</span></a><p>A.T.L.A.S. ArduPlane 4.7.3 Release 3.1 A.T.L.A.S-G.L.O.B.A.L by Oleksandr &amp; AI CODEX. Not an official ArduPilot release.</p><span>© <span id="copyrightYear"></span> A.T.L.A.S. / Oleksandr + AI CODEX</span></footer>
   </div>
   <script src="js/site/i18n.js?v=release-3.1" defer></script>
+  <script src="js/site/api-panel.js?v=1.4.0" defer></script>
   <script src="js/site/contact-support.js" defer></script>
   <script src="js/site/firmware-access.js" defer></script>
   <script src="js/site/firmware-catalog.js?v=release-2.2" defer></script>

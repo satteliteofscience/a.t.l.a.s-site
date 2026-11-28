@@ -1,0 +1,12 @@
+{
+  "version": "1.4.0",
+  "date": "2026-11-28",
+  "platform": "Windows",
+  "station": "SkyLine LRS",
+  "api": "native TCP",
+  "port": 45678,
+  "file": "downloads/ATLAS-SkyLine-LRS-Setup-1.4.0.exe",
+  "bytes": 124928,
+  "sha256": "bf29e66eb5889f9c119060c729e1ba11c85be31e74f0724f7b482244a6280013",
+  "digitallySigned": false
+}

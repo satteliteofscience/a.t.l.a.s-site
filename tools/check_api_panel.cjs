@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const crypto=require('node:crypto');
+const html=fs.readFileSync('index.html','utf8');
+const info=JSON.parse(fs.readFileSync('data/skyline-panel.json','utf8'));
+assert.match(info.file,/^downloads\/ATLAS-SkyLine-LRS-Setup-[\d.]+\.exe$/);
+const binary=fs.readFileSync(info.file);
+assert.equal(binary.subarray(0,2).toString(),'MZ');
+assert.equal(binary.length,info.bytes);
+assert.equal(crypto.createHash('sha256').update(binary).digest('hex'),info.sha256);
+assert.equal(fs.readFileSync(info.file+'.sha256','utf8').split(/\s+/)[0],info.sha256);
+assert.ok(html.includes(info.sha256));
+assert.ok(html.includes(`href="${info.file}" download=`));
+assert.ok(html.includes('id="api-panel"'));
+assert.ok(html.includes('skylinelrs.exe -api_port=45678'));
+assert.ok(!/<details\s+open/.test(html.slice(html.indexOf('id="api-panel"'),html.indexOf('id="guide"'))));
+const keys=[...new Set([...html.matchAll(/data-panel-copy="([^"]+)"/g)].map(m=>m[1]))];
+const nodes=keys.map(panelCopy=>({dataset:{panelCopy},textContent:''}));
+const handlers={};
+const window={AtlasI18n:{lang:'ru'},addEventListener:(name,fn)=>{handlers[name]=fn;}};
+const document={documentElement:{lang:'ru'},querySelectorAll:()=>nodes};
+vm.runInNewContext(fs.readFileSync('js/site/api-panel.js','utf8'),{window,document});
+const titles=[];
+for(const lang of ['ru','uk','en','ru']){
+ window.AtlasI18n.lang=lang;
+ handlers['atlas:languagechange']();
+ for(const node of nodes)assert.ok(node.textContent.trim(),`${lang}: missing ${node.dataset.panelCopy}`);
+ titles.push(nodes.find(node=>node.dataset.panelCopy==='title').textContent);
+ assert.match(nodes.find(node=>node.dataset.panelCopy==='start').textContent,/-api_port=45678/);
+ assert.match(nodes.find(node=>node.dataset.panelCopy==='compatibility').textContent,/SkyLine LRS/);
+}
+assert.equal(new Set(titles).size,3);
+assert.equal(titles[0],titles[3]);
+console.log('PASS: public panel installer hash/size, downloadable link, collapsed setup guide and RU/UA/EN switching.');
