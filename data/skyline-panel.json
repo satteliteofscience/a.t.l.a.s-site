@@ -1,16 +1,19 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "date": "2026-11-28",
   "platform": "Windows",
   "station": "SkyLine LRS",
   "api": "native TCP",
   "port": 45678,
-  "file": "downloads/ATLAS-SkyLine-LRS-Setup-1.5.0.exe",
-  "bytes": 183296,
-  "sha256": "ada8fd5260b19d8f38ae4a2fce00416309c9abd3e0309e2af692dfa447351743",
+  "file": "downloads/ATLAS-SkyLine-LRS-Setup-1.6.0.exe",
+  "bytes": 188928,
+  "sha256": "a7b4a305850a3af51e5a17c7472decf8f4b577aa62a61c2de77d82b03d5568c1",
   "digitallySigned": false,
   "optionalTheme": true,
   "themeLauncher": "javaw.exe",
   "themeConsoleWindow": false,
-  "testedSkylineVersion": "0.9.264"
+  "testedSkylineVersion": "0.9.264",
+  "autoStartPanel": true,
+  "apiWaitSeconds": 45,
+  "singleInstancePanel": true
 }
