@@ -13,6 +13,8 @@ assert.equal(info.optionalTheme,true);
 assert.equal(info.autoStartPanel,true);
 assert.equal(info.apiWaitSeconds,45);
 assert.equal(info.singleInstancePanel,true);
+assert.equal(info.desktopShortcutsOnly,true);
+assert.deepEqual(info.failsafeLogPresets,['circle-off','rtl-off']);
 assert.equal(info.themeLauncher,'javaw.exe');
 assert.equal(info.themeConsoleWindow,false);
 assert.equal(crypto.createHash('sha256').update(binary).digest('hex'),info.sha256);
@@ -36,6 +38,9 @@ for(const lang of ['ru','uk','en','ru']){
  titles.push(nodes.find(node=>node.dataset.panelCopy==='title').textContent);
  assert.match(nodes.find(node=>node.dataset.panelCopy==='start').textContent,/-api_port=45678/);
  assert.match(nodes.find(node=>node.dataset.panelCopy==='compatibility').textContent,/SkyLine LRS/);
+ assert.match(nodes.find(node=>node.dataset.panelCopy==='failsafe').textContent,/CIRCLE \/ LOG OFF/);
+ assert.match(nodes.find(node=>node.dataset.panelCopy==='failsafe').textContent,/DISARM/);
+ assert.match(nodes.find(node=>node.dataset.panelCopy==='install').textContent,/ATLAS-Panel/);
 }
 assert.equal(new Set(titles).size,3);
 assert.equal(titles[0],titles[3]);

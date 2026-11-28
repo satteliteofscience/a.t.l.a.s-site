@@ -2,6 +2,7 @@
   'use strict';
   const copy = {
     ru: {
+      failsafe:'В разделе «Отказ / лог» кнопки CIRCLE / LOG OFF и RTL / LOG OFF применяют те же профили, что и конфигуратор. Нужны подтверждённый DISARM и свежая связь с бортом; каждое значение проверяется по ответу. Это настройка отказа радио, а не команда смены режима. Для CIRCLE долгий отказ через 240 с задаёт GLIDE. LOG_BACKEND_TYPE полностью применяется после перезапуска контроллера.',
       themeBadge:'Тема A.T.L.A.S. по выбору',
       theme:'В установщике можно выбрать тему A.T.L.A.S. и папку SkyLine LRS. Ярлык «SkyLine LRS — A.T.L.A.S.» запускает станцию и панель без консоли. Обычный ярлык сохраняет стандартное оформление.',
       updates:'Фирменный ярлык использует установленную редакцию SkyLine LRS через javaw.exe. Для проверки обновлений станции используй её обычный запускатель; затем снова открой фирменный ярлык.',
@@ -10,7 +11,7 @@
       download:'Скачать установщик для Windows', checksum:'Файл SHA-256',
       auto:'Фирменный ярлык запускает SkyLine LRS и панель, дожидается готовности API и подключает панель автоматически. Повторный запуск открывает уже работающую панель. Подключение считывает значения; запись на борт выполняется по нажатию кнопок.',
       guide:'Установка и подключение',
-      install:'Скачай и запусти установщик. Выбери папку: ярлык «Панель A.T.L.A.S. — SkyLine LRS» появится на рабочем столе.',
+      install:'Скачай и запусти установщик. По умолчанию файлы размещаются в подпапке ATLAS-Panel рядом со SkyLine LRS. На рабочем столе создаются только ярлыки; прежние файлы панели переносятся в резервную папку установки. Если файл темы занят, закрой станцию и повтори установку.',
       start:'Запусти SkyLine LRS с параметром -api_port=45678. Если приложение уже работает без API, перезапусти его с этим параметром. Сохрани остальные параметры своей команды запуска.',
       open:'Открой ярлык «SkyLine LRS — A.T.L.A.S.»: станция и панель запустятся вместе. Ожидание API 127.0.0.1:45678 — до 45 секунд. Если API не готов, панель откроется для ручного подключения. Отдельный ярлык панели тоже работает; другой порт задаётся в поле API.',
       board:'Подключи SkyLine LRS к самолёту и дождись чтения параметров. Доступность кнопок зависит от параметров установленной прошивки. После изменения дождись подтверждения с борта.',
@@ -18,6 +19,7 @@
       unsigned:'Локальная сборка без цифровой подписи. Перед запуском можно сверить SHA-256 скачанного файла.',
     },
     uk: {
+      failsafe:'У розділі «Отказ / лог» кнопки CIRCLE / LOG OFF і RTL / LOG OFF застосовують ті самі профілі, що й конфігуратор. Потрібні підтверджений DISARM і свіжий зв’язок із бортом; кожне значення перевіряється за відповіддю. Це налаштування відмови радіо, а не команда зміни режиму. Для CIRCLE тривала відмова через 240 с задає GLIDE. LOG_BACKEND_TYPE повністю застосовується після перезапуску контролера.',
       themeBadge:'Тема A.T.L.A.S. на вибір',
       theme:'В інсталяторі можна обрати тему A.T.L.A.S. і папку SkyLine LRS. Ярлик «SkyLine LRS — A.T.L.A.S.» запускає станцію й панель без консолі. Звичайний ярлик зберігає стандартне оформлення.',
       updates:'Фірмовий ярлик використовує встановлену редакцію SkyLine LRS через javaw.exe. Для перевірки оновлень станції використовуй її звичайний запускник; потім знову відкрий фірмовий ярлик.',
@@ -26,7 +28,7 @@
       download:'Завантажити інсталятор для Windows', checksum:'Файл SHA-256',
       auto:'Фірмовий ярлик запускає SkyLine LRS і панель, очікує готовності API та підключає панель автоматично. Повторний запуск відкриває вже запущену панель. Підключення зчитує значення; запис на борт відбувається натисканням кнопок.',
       guide:'Встановлення й підключення',
-      install:'Завантаж і запусти інсталятор. Обери папку: ярлик «Панель A.T.L.A.S. — SkyLine LRS» з’явиться на робочому столі.',
+      install:'Завантаж і запусти інсталятор. Типово файли розміщуються в підпапці ATLAS-Panel поруч зі SkyLine LRS. На робочому столі створюються лише ярлики; попередні файли панелі переміщуються до резервної папки встановлення. Якщо файл теми зайнятий, закрий станцію та повтори встановлення.',
       start:'Запусти SkyLine LRS із параметром -api_port=45678. Якщо застосунок уже працює без API, перезапусти його з цим параметром. Збережи решту параметрів своєї команди запуску.',
       open:'Відкрий ярлик «SkyLine LRS — A.T.L.A.S.»: станція й панель запустяться разом. Очікування API 127.0.0.1:45678 — до 45 секунд. Якщо API не готовий, панель відкриється для ручного підключення. Окремий ярлик панелі теж працює; інший порт задається в полі API.',
       board:'Підключи SkyLine LRS до літака й дочекайся зчитування параметрів. Доступність кнопок залежить від параметрів установленої прошивки. Після зміни дочекайся підтвердження з борту.',
@@ -34,6 +36,7 @@
       unsigned:'Локальна збірка без цифрового підпису. Перед запуском можна звірити SHA-256 завантаженого файлу.',
     },
     en: {
+      failsafe:'In the “Отказ / лог” tab, CIRCLE / LOG OFF and RTL / LOG OFF apply the same presets as the configurator. They require confirmed DISARM and a fresh aircraft connection; every value is checked against the reply. These configure radio failsafe behavior rather than command a mode change. The CIRCLE preset selects GLIDE after a 240-second long failsafe. Reboot the controller to fully apply LOG_BACKEND_TYPE.',
       themeBadge:'Optional A.T.L.A.S. theme',
       theme:'The installer lets you select the A.T.L.A.S. theme and your SkyLine LRS folder. The “SkyLine LRS — A.T.L.A.S.” shortcut starts the station and panel without a console. The regular shortcut retains the standard appearance.',
       updates:'The branded shortcut runs your installed SkyLine LRS version through javaw.exe. Use the regular station launcher to check for updates, then open the branded shortcut again.',
@@ -42,7 +45,7 @@
       download:'Download Windows installer', checksum:'SHA-256 file',
       auto:'The branded shortcut starts SkyLine LRS and the panel, waits for the API to become ready and connects the panel automatically. Starting it again brings up the existing panel. Connecting reads values; writes to the aircraft require a button press.',
       guide:'Installation and connection',
-      install:'Download and run the installer. Choose a folder: the “Панель A.T.L.A.S. — SkyLine LRS” shortcut will appear on your desktop.',
+      install:'Download and run the installer. Files are installed into an ATLAS-Panel subfolder next to SkyLine LRS by default. Only shortcuts are placed on the desktop; previous panel files are moved to a backup in the installation folder. If the theme file is in use, close the station and run the installer again.',
       start:'Start SkyLine LRS with -api_port=45678. If it is already running without the API, restart it with this option. Keep the other options in your launch command.',
       open:'Open “SkyLine LRS — A.T.L.A.S.” to start the station and panel together. It waits up to 45 seconds for the API at 127.0.0.1:45678. If the API is not ready, the panel opens for manual connection. The separate panel shortcut still works; use the API field for a different port.',
       board:'Connect SkyLine LRS to the aircraft and wait for the parameters to load. Button availability depends on the installed firmware parameters. Wait for the aircraft to confirm each change.',

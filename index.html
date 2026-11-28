@@ -29,7 +29,7 @@
   <title>Конфигуратор A.T.L.A.S. 3.1 — ArduPlane 4.7.3</title>
 <style>.nav-console-link{color:#dec96e!important}.nav-console-link:hover{color:#fff0a2!important}</style>  <meta name="atlas-page" content="index.html">
   <script src="js/site/page-meta.js?v=release-3.1" defer></script><script src="js/site/anchor-land.js?v=anchors-1" defer></script>
-<link rel="stylesheet" href="css/release21.css?v=1"><link rel="stylesheet" href="css/flight-game.css?v=flight-game-9"><link rel="stylesheet" href="css/api-panel.css?v=1.6.0"></head>
+<link rel="stylesheet" href="css/release21.css?v=1"><link rel="stylesheet" href="css/flight-game.css?v=flight-game-9"><link rel="stylesheet" href="css/api-panel.css?v=1.7.0"></head>
 <body>
   <div class="page-noise" aria-hidden="true"></div>
   <div class="site-shell">
@@ -124,15 +124,16 @@
             <img src="assets/atlas-skyline.png" width="76" height="76" alt="" loading="lazy" decoding="async">
             <div><p class="kicker">A.T.L.A.S. / DESKTOP API</p><h2 id="apiPanelTitle" data-panel-copy="title">Фирменная API-панель A.T.L.A.S.</h2><p data-panel-copy="intro">Ветер, П.Р.И.К.А.З., NoAID, запуск и посадка TAS, защита арминга по газу — в компактной панели с кнопками и подтверждением значений с борта.</p></div>
           </div>
-          <div class="api-panel-meta"><span>v1.6.0</span><span>Windows 10 / 11</span><span>SkyLine LRS · TCP API</span><span data-panel-copy="themeBadge">Тема A.T.L.A.S. по выбору</span></div>
-          <div class="api-panel-actions"><a class="btn btn-primary" href="downloads/ATLAS-SkyLine-LRS-Setup-1.6.0.exe" download="ATLAS-SkyLine-LRS-Setup-1.6.0.exe" data-panel-copy="download">Скачать установщик для Windows</a><a class="text-link" href="downloads/ATLAS-SkyLine-LRS-Setup-1.6.0.exe.sha256" download data-panel-copy="checksum">Файл SHA-256</a></div>
+          <div class="api-panel-meta"><span>v1.7.0</span><span>Windows 10 / 11</span><span>SkyLine LRS · TCP API</span><span data-panel-copy="themeBadge">Тема A.T.L.A.S. по выбору</span></div>
+          <div class="api-panel-actions"><a class="btn btn-primary" href="downloads/ATLAS-SkyLine-LRS-Setup-1.7.0.exe" download="ATLAS-SkyLine-LRS-Setup-1.7.0.exe" data-panel-copy="download">Скачать установщик для Windows</a><a class="text-link" href="downloads/ATLAS-SkyLine-LRS-Setup-1.7.0.exe.sha256" download data-panel-copy="checksum">Файл SHA-256</a></div>
           <p class="api-panel-note" data-panel-copy="auto">Фирменный ярлык запускает SkyLine LRS и панель, дожидается готовности API и подключает панель автоматически. Повторный запуск открывает уже работающую панель. Подключение считывает значения; запись на борт выполняется по нажатию кнопок.</p>
           <details><summary data-panel-copy="guide">Установка и подключение</summary>
-            <ol class="api-panel-steps"><li data-panel-copy="install">Скачай и запусти установщик. Выбери папку: ярлык «Панель A.T.L.A.S. — SkyLine LRS» появится на рабочем столе.</li><li><span data-panel-copy="start">Запусти SkyLine LRS с параметром -api_port=45678. Если приложение уже работает без API, перезапусти его с этим параметром. Сохрани остальные параметры своей команды запуска.</span><code class="api-panel-command">skylinelrs.exe -api_port=45678</code></li><li data-panel-copy="open">Открой ярлык «SkyLine LRS — A.T.L.A.S.»: станция и панель запустятся вместе. Ожидание API 127.0.0.1:45678 — до 45 секунд. Если API не готов, панель откроется для ручного подключения. Отдельный ярлык панели тоже работает; другой порт задаётся в поле API.</li><li data-panel-copy="board">Подключи SkyLine LRS к самолёту и дождись чтения параметров. Доступность кнопок зависит от параметров установленной прошивки. После изменения дождись подтверждения с борта.</li></ol>
+            <ol class="api-panel-steps"><li data-panel-copy="install">Скачай и запусти установщик. По умолчанию файлы размещаются в подпапке ATLAS-Panel рядом со SkyLine LRS. На рабочем столе создаются только ярлыки; прежние файлы панели переносятся в резервную папку установки. Если файл темы занят, закрой станцию и повтори установку.</li><li><span data-panel-copy="start">Запусти SkyLine LRS с параметром -api_port=45678. Если приложение уже работает без API, перезапусти его с этим параметром. Сохрани остальные параметры своей команды запуска.</span><code class="api-panel-command">skylinelrs.exe -api_port=45678</code></li><li data-panel-copy="open">Открой ярлык «SkyLine LRS — A.T.L.A.S.»: станция и панель запустятся вместе. Ожидание API 127.0.0.1:45678 — до 45 секунд. Если API не готов, панель откроется для ручного подключения. Отдельный ярлык панели тоже работает; другой порт задаётся в поле API.</li><li data-panel-copy="board">Подключи SkyLine LRS к самолёту и дождись чтения параметров. Доступность кнопок зависит от параметров установленной прошивки. После изменения дождись подтверждения с борта.</li></ol>
             <p class="api-panel-note" data-panel-copy="theme">В установщике можно выбрать тему A.T.L.A.S. и папку SkyLine LRS. Ярлык «SkyLine LRS — A.T.L.A.S.» запускает станцию и панель без консоли. Обычный ярлык сохраняет стандартное оформление.</p><p class="api-panel-note" data-panel-copy="updates">Фирменный ярлык использует установленную редакцию SkyLine LRS через javaw.exe. Для проверки обновлений станции используй её обычный запускатель; затем снова открой фирменный ярлык.</p>
+            <p class="api-panel-note" data-panel-copy="failsafe">В разделе «Отказ / лог» кнопки CIRCLE / LOG OFF и RTL / LOG OFF применяют те же профили, что и конфигуратор. Нужны подтверждённый DISARM и свежая связь с бортом; каждое значение проверяется по ответу. Это настройка отказа радио, а не команда смены режима. Для CIRCLE долгий отказ через 240 с задаёт GLIDE. LOG_BACKEND_TYPE полностью применяется после перезапуска контроллера.</p>
             <p class="api-panel-note" data-panel-copy="compatibility">Эта версия работает с нативным API SkyLine LRS. Поддержка других наземных станций в сборку не включена.</p>
             <p class="api-panel-note" data-panel-copy="unsigned">Локальная сборка без цифровой подписи. Перед запуском можно сверить SHA-256 скачанного файла.</p>
-            <div class="api-panel-hash"><span>SHA-256 · v1.6.0</span><code>a7b4a305850a3af51e5a17c7472decf8f4b577aa62a61c2de77d82b03d5568c1</code></div>
+            <div class="api-panel-hash"><span>SHA-256 · v1.7.0</span><code>50952b69bc9a2f9f9be22e493c3a4ca270147450df5e631a52a82749b420415c</code></div>
           </details>
         </div>
       </section>
@@ -213,7 +214,7 @@
     <footer class="site-footer"><a class="footer-brand" href="#top"><img src="assets/mark.svg" alt="" width="32" height="32"><span>A.T.L.A.S.</span></a><p>A.T.L.A.S. ArduPlane 4.7.3 Release 3.1 A.T.L.A.S-G.L.O.B.A.L by Oleksandr &amp; AI CODEX. Not an official ArduPilot release.</p><span>© <span id="copyrightYear"></span> A.T.L.A.S. / Oleksandr + AI CODEX</span></footer>
   </div>
   <script src="js/site/i18n.js?v=release-3.1" defer></script>
-  <script src="js/site/api-panel.js?v=1.6.0" defer></script>
+  <script src="js/site/api-panel.js?v=1.7.0" defer></script>
   <script src="js/site/contact-support.js" defer></script>
   <script src="js/site/firmware-access.js" defer></script>
   <script src="js/site/firmware-catalog.js?v=release-2.2" defer></script>
