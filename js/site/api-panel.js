@@ -2,6 +2,9 @@
   'use strict';
   const copy = {
     ru: {
+      themeBadge:'Тема A.T.L.A.S. по выбору',
+      theme:'В установщике можно выбрать тему A.T.L.A.S. и папку SkyLine LRS. Ярлык «SkyLine LRS — A.T.L.A.S.» запускает станцию без консоли. Обычный ярлык сохраняет стандартное оформление.',
+      updates:'Фирменный ярлык использует установленную редакцию SkyLine LRS через javaw.exe. Для проверки обновлений станции используй её обычный запускатель; затем снова открой фирменный ярлык.',
       jump:'API-панель для SkyLine LRS', title:'Фирменная API-панель A.T.L.A.S.',
       intro:'Ветер, П.Р.И.К.А.З., NoAID, запуск и посадка TAS, защита арминга по газу — в компактной панели с кнопками и подтверждением значений с борта.',
       download:'Скачать установщик для Windows', checksum:'Файл SHA-256',
@@ -15,6 +18,9 @@
       unsigned:'Локальная сборка без цифровой подписи. Перед запуском можно сверить SHA-256 скачанного файла.',
     },
     uk: {
+      themeBadge:'Тема A.T.L.A.S. на вибір',
+      theme:'В інсталяторі можна обрати тему A.T.L.A.S. і папку SkyLine LRS. Ярлик «SkyLine LRS — A.T.L.A.S.» запускає станцію без консолі. Звичайний ярлик зберігає стандартне оформлення.',
+      updates:'Фірмовий ярлик використовує встановлену редакцію SkyLine LRS через javaw.exe. Для перевірки оновлень станції використовуй її звичайний запускник; потім знову відкрий фірмовий ярлик.',
       jump:'API-панель для SkyLine LRS', title:'Фірмова API-панель A.T.L.A.S.',
       intro:'Вітер, Н.А.К.А.З., NoAID, запуск і завершення TAS, захист армінгу за газом — у компактній панелі з кнопками й підтвердженням значень із борту.',
       download:'Завантажити інсталятор для Windows', checksum:'Файл SHA-256',
@@ -28,6 +34,9 @@
       unsigned:'Локальна збірка без цифрового підпису. Перед запуском можна звірити SHA-256 завантаженого файлу.',
     },
     en: {
+      themeBadge:'Optional A.T.L.A.S. theme',
+      theme:'The installer lets you select the A.T.L.A.S. theme and your SkyLine LRS folder. The “SkyLine LRS — A.T.L.A.S.” shortcut starts the station without a console. The regular shortcut retains the standard appearance.',
+      updates:'The branded shortcut runs your installed SkyLine LRS version through javaw.exe. Use the regular station launcher to check for updates, then open the branded shortcut again.',
       jump:'API panel for SkyLine LRS', title:'A.T.L.A.S. branded API panel',
       intro:'Wind, O.R.D.E.R., NoAID, TAS launch and landing options, and the arming throttle guard — in a compact button panel with values confirmed by the aircraft.',
       download:'Download Windows installer', checksum:'SHA-256 file',
