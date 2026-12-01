@@ -21,6 +21,8 @@ assert.equal(info.themeConsoleWindow,false);
 assert.equal(crypto.createHash('sha256').update(binary).digest('hex'),info.sha256);
 assert.equal(fs.readFileSync(info.file+'.sha256','utf8').split(/\s+/)[0],info.sha256);
 assert.ok(html.includes(info.sha256));
+assert.ok(html.includes(`<span>v${info.version}</span>`));
+assert.ok(html.includes(`js/site/api-panel.js?v=${info.version}`));
 assert.ok(html.includes(`href="${info.file}" download=`));
 assert.ok(html.includes('id="api-panel"'));
 assert.ok(html.includes('skylinelrs.exe -api_port=45678'));
@@ -45,6 +47,8 @@ for(const lang of ['ru','uk','en','ru']){
  assert.match(nodes.find(node=>node.dataset.panelCopy==='takeoff').textContent,/TKOFF_THR_IDLE/);
  assert.match(nodes.find(node=>node.dataset.panelCopy==='takeoff').textContent,/EK3_MAV_POS/);
  assert.match(nodes.find(node=>node.dataset.panelCopy==='takeoff').textContent,/EK3_MAV_HGT/);
+ assert.ok(nodes.find(node=>node.dataset.panelCopy==='news').textContent.includes(info.version),`${lang}: the news line names another version`);
+ assert.match(nodes.find(node=>node.dataset.panelCopy==='auto').textContent,{ru:/закрывается вместе с ним/,uk:/закривається разом із ним/,en:/closes with it/}[lang]);
 }
 assert.equal(new Set(titles).size,3);
 assert.equal(titles[0],titles[3]);
