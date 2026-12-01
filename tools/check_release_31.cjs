@@ -6,17 +6,33 @@ const read=p=>fs.readFileSync(p,'utf8');
 const window={};vm.runInNewContext(read('data/changelog/3.1.js'),{window});
 const r=window.AtlasRelease31;
 assert.equal(r.version,'3.1');assert.equal(r.id,'release-3-1');assert.equal(r.channel,'UPDATE');
-const revision=r.changes.slice(0,7), base=r.changes.slice(7);
+// the revision of 1 December (one entry) stands before the revision of 27 November (seven entries)
+const revision=r.changes.slice(0,8), base=r.changes.slice(8);
 assert.equal(base.length,11,"the original wind, OSD, base and validation entries");
-const revisionTopics=[/EKF3.*SITL/, /EKF3.*GPS/, /EKF3.*GPS/, /ARMING_THR_PWM/, /NOAID_SOFT_LCH/, /NOAID_SOFT_LAND/, /FlightGear.*TAS/];
+const revisionTopics=[/AHRS.*GPS/, /EKF3.*SITL/, /EKF3.*GPS/, /EKF3.*GPS/, /ARMING_THR_PWM/, /NOAID_SOFT_LCH/, /NOAID_SOFT_LAND/, /FlightGear.*TAS/];
 const texts=[];
 const titles={ru:[/Ветер в наведении без GPS/,/режимы затронуты/,/Параметр NOAID_WIND/,/Перенос ветра из GPS/,/Без обучения/,/Рекомендации/,/вредно/,/OSD/,/предупреждение/,/ArduPlane 4\.7\.3/,/Проверки 3\.1/],uk:[/Вітер у наведенні без GPS/,/режими зачеплено/,/Параметр NOAID_WIND/,/Перенесення вітру з GPS/,/Без навчання/,/Рекомендації/,/шкідливо/,/OSD/,/попередження/,/ArduPlane 4\.7\.3/,/Перевірки 3\.1/],en:[/Wind in the navigation without GPS/,/modes are affected/,/NOAID_WIND parameter/,/Carrying the GPS wind over/,/Without learning/,/Recommendations/,/hurts/,/OSD/,/warning/,/ArduPlane 4\.7\.3/,/3\.1 validation/]};
 for(const lang of ['ru','uk','en']){
  for(const label of ['hint','baseLabel','modLabel','sourceLabel'])assert.ok(r[label][lang].length>10,label+' '+lang);
  assert.ok(r.revisionNotice[lang].includes("3.1"),lang+": revision status");
  revision.forEach((c,i)=>{assert.equal(c[lang].length,3);assert.ok(c[lang].every(t=>t.trim().length>20));assert.match(c[lang][0],revisionTopics[i]);});
- assert.match(revision[0][lang][2],/1[,.]12/,lang+": observed SITL position drift");
- for(const token of ["RCMAP_THROTTLE","ARMING_THR_PWM","1050"])assert.ok(revision[3][lang][2].includes(token),lang+": "+token);
+ assert.ok(({ru:/1 декабря 2026/,uk:/1 грудня 2026/,en:/1 December 2026/})[lang].test(r.revisionNotice[lang]),lang+": date of the current revision");
+ assert.ok(({ru:/этого изменения не содержат/,uk:/цієї зміни не містять/,en:/does not contain it/})[lang].test(r.revisionNotice[lang]),lang+": earlier files lack the change");
+ const ahrs=revision[0][lang][2];
+ for(const msg of ['AHRS: keeping EKF3 NoAID until GPS is used','AHRS: EKF3 does not use GPS, hold ended'])assert.ok(ahrs.includes(msg),lang+': '+msg);
+ for(const name of ['EK3_NOAID_POS','AHRS_GPS_USE','EK3_NOAID_AUTO','SITL','DCM'])assert.ok(ahrs.includes(name),lang+': '+name);
+ assert.ok(({ru:/Компромисс/,uk:/Компроміс/,en:/trade-off/})[lang].test(ahrs),lang+': the trade-off is stated');
+ assert.ok(({ru:/На реальном самолёте это изменение ещё не проверялось/,uk:/На реальному літаку цю зміну ще не перевіряли/,en:/not yet been tried on a real aircraft/})[lang].test(ahrs),lang+': the hardware limit is stated');
+ texts.push(...revision[0][lang]);
+ // the known issue of the published files: a notice above the entries, the details and the workaround in the NOAID_SOFT_LAND entry
+ const known=r.knownIssue[lang], softNote=revision[6][lang][2].split('\n').pop();
+ assert.ok(known.label.includes('NOAID_SOFT_LAND')&&known.text.includes('NOAID_SOFT_LAND=1')&&known.text.includes('DISARM'),lang+': the known issue names the parameter and the workaround');
+ assert.ok(({ru:/Известная проблема/,uk:/Відома проблема/,en:/Known issue/})[lang].test(softNote),lang+': the entry states the known issue');
+ for(const word of ['SITL','DISARM','NOAID_SOFT_LAND=0','FBWA','STABILIZE','MANUAL','EKF'])assert.ok(softNote.includes(word),lang+': '+word);
+ assert.ok(({ru:/прошивка пока не исправлена/,uk:/прошивку поки не виправлено/,en:/firmware has not been fixed yet/})[lang].test(softNote),lang+': the firmware is not fixed yet');
+ texts.push(known.label,known.text,softNote);
+ assert.match(revision[1][lang][2],/1[,.]12/,lang+": observed SITL position drift");
+ for(const token of ["RCMAP_THROTTLE","ARMING_THR_PWM","1050"])assert.ok(revision[4][lang][2].includes(token),lang+": "+token);
  base.forEach((c,i)=>{assert.equal(c[lang].length,3);assert.ok(c[lang].every(t=>t.trim().length>20));assert.match(c[lang][0],titles[lang][i],lang+': title of item '+(i+1));texts.push(...c[lang]);});
  texts.push(r.hint[lang]);
  assert.match(r.hint[lang],/SITL/,lang+': the hint states how the version was tested');
@@ -70,6 +86,7 @@ assert.ok(page.indexOf('id="ch31Title"')>0&&page.indexOf('id="ch31Title"')<page.
 assert.ok(page.includes('href="#release-3-1"')&&page.includes('id="ch31Warn"'),'the banner links the 3.1 section and carries the warning');
 for(const t of ['ЭКСПЕРИМЕНТАЛЬНАЯ ФУНКЦИЯ','ЕКСПЕРИМЕНТАЛЬНА ФУНКЦІЯ','EXPERIMENTAL FUNCTION','ОБНОВЛЕНИЕ 3.1 · ЭКСПЕРИМЕНТАЛЬНО','UPDATE 3.1 · EXPERIMENTAL','Release 3.1 · Разработка','Release 3.1 · Розробка','Release 3.1 · Developed','изменения 3.1 относительно 3.0','зміни 3.1 відносно 3.0','changes 3.1 compared with 3.0'])assert.ok(log.includes(t),t);
 assert.ok(log.includes("release.version==='3.1'")&&log.includes("'ch-experimental'"),'the 3.1 section opens with the experimental notice');
+assert.ok(log.includes('release.knownIssue?.[lang]')&&log.indexOf('release.knownIssue')<log.indexOf("release.version==='3.1'"),'the known issue is shown above the experimental notice and the entries');
 assert.ok(/\.ch-experimental\{/.test(read('css/release30.css'))&&/\.ch31-warn\{/.test(read('css/release30.css')),'the styles of the notice');
 // the current-release labels
 const config=read('configurator.html'),code=read('js/configurator/configurator.js'),meta=read('js/site/page-meta.js'),home=read('index.html'),i18n=read('js/site/i18n.js');
@@ -112,5 +129,14 @@ for(const lang of ['ru','uk','en']){
  assert.ok(({ru:/показывает ветер счисления/,uk:/показує вітер лічби/,en:/shows the wind of the dead reckoning/})[lang].test(by['wind-osd'][lang][1]),'the OSD shows the dead-reckoning wind ('+lang+')');
  assert.ok(/9/.test(by['wind-use'][lang][0])&&/15/.test(by['wind-use'][lang][0]),'the choice names 9 and 15 ('+lang+')');
  for(const msg of ['NOAID wind from GPS','NOAID wind kept, GPS','NOAID no steady GPS wind to take'])assert.ok(by['wind-carry'][lang][1].includes(msg),'wind-carry '+lang+': '+msg);
+}
+// the known issue is repeated where NOAID_SOFT_LAND is described: the FAQ answer and the NoAID parameter page
+const softFaq=items.find(i=>i.id==='noaid-landing-detector-31');
+const softParam=(()=>{const w={};vm.runInNewContext(read('data/noaid-parameters.js'),{window:w});return w.AtlasNoaidParameters.landing.find(e=>e[0]==='NOAID_SOFT_LAND');})();
+for(const [lang,column,head] of [['ru',2,/Известная проблема/],['uk',3,/Відома проблема/],['en',4,/Known issue/]]){
+ for(const [where,t] of [['FAQ',softFaq[lang][1]],['parameter page',softParam[column]]]){
+  assert.match(t,head,where+' '+lang);
+  for(const word of ['SITL','DISARM','FBWA','STABILIZE','MANUAL','EKF'])assert.ok(t.slice(t.search(head)).includes(word),where+' '+lang+': '+word);
+ }
 }
 console.log('PASS: 3.1 changelog in RU/UK/EN (how and why, recommendations, harm, nuances, experimental notice), the banner, current-release labels, the wind FAQ ('+wind.length+' items) and the card warning wiring.');
