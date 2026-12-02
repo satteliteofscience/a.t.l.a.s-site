@@ -141,7 +141,10 @@ body{font-family:'IBM Plex Sans',Arial,sans-serif;font-size:16px;letter-spacing:
 /* v0.5.2 additional main navigation link */
 @media(min-width:1061px){.desktop-nav{gap:clamp(9px,1.3vw,19px)}.desktop-nav a{white-space:nowrap;font-size:clamp(10px,.9vw,12px)}.header-actions{gap:9px}.site-header{padding-left:clamp(16px,2.3vw,30px);padding-right:clamp(16px,2.3vw,30px)}}
 
-@media(max-width:1290px){.desktop-nav{display:none!important}.menu-toggle{display:flex!important}}
+/* ten links, the language switch and the Releases button need about 1540 px; below that the menu button takes over so nothing slides off the right edge */
+@media(max-width:1559.98px){.desktop-nav{display:none!important}.menu-toggle{display:flex!important}}
+/* up to about 1860 px the 1216 px column is too narrow for the whole bar: the header then uses the full window width (.98 closes the gap for fractional widths at browser zoom 110 %, 125 %) */
+@media(min-width:1560px) and (max-width:1859.98px){.site-header{max-width:none}}
 
 /* A.T.L.A.S. supporter programme / 0.5.3 */
 .nav-support-link{color:#d6d483!important}.nav-support-link:hover{color:#fff0a2!important}

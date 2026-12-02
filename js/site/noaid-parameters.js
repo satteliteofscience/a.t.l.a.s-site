@@ -5,8 +5,8 @@
   const local = {
     ru: {
       index: 2, title: 'A.T.L.A.S EKF3 NoAID параметры',
-      intro: 'Справочник параметров A.T.L.A.S. для счисления без GPS, подтверждения взлёта и посадки, П.Р.И.К.А.З. и периферии. Проверяйте наличие параметра на контроллере: набор зависит от установленной сборки. Мягкий взлёт и посадка по умолчанию выключены.',
-      home: 'Главная', changes: 'Список изменений', config: 'Конфигуратор', nav: 'Навигация', language: 'Язык',
+      intro: 'Справочник параметров A.T.L.A.S. для счисления без GPS (EK3 NOAID), выбора фильтра AHRS, подтверждения взлёта и посадки, П.Р.И.К.А.З. и периферии. Проверяйте наличие параметра на контроллере: набор зависит от установленной сборки. Мягкий взлёт и посадка по умолчанию выключены.',
+      home: 'Главная', changes: 'Список изменений', config: 'Конфигуратор', api: 'API Плагин', nav: 'Навигация', language: 'Язык',
       groupsLabel: 'Группы параметров', search: 'Найти параметр', example: 'Например, NOAID_SOFT_LAND',
       empty: 'Ничего не найдено.', count: n => `Найдено записей: ${n}`, defaults: 'по умолчанию', bitmask: 'маска',
       limitsTitle: 'Ограничения без внешнего позиционирования',
@@ -17,12 +17,12 @@
         'NOAID_HOLD ослабляет дрейф до взлёта. Обнаруженное движение или подтверждённый запуск прекращают слабое удержание. Мягкий запуск использует отдельную проверку IMU и набора по барометру. Если набор не подтверждается, он может сработать позже или остаться неподтверждённым.',
         'Посадочное окно использует барометрическую высоту от HOME либо точки LAND, а рельеф и контакт на реальном самолёте остаются неизвестны. Порыв, движение или смещение давления могут отложить удержание до DISARM. При отказе Пито оценка скорости и счисление могут ухудшиться даже при активном предупреждении.'
       ],
-      groups: { landing: 'Взлёт, посадка и контроль Пито', navigation: 'Позиция, GPS и метки', wind: 'Ветер и счисление', order: 'Протокол П.Р.И.К.А.З.', peripherals: 'Взлётный автомат и периферия' }
+      groups: { landing: 'Взлёт, посадка и контроль Пито', ahrs: 'Фильтр AHRS: EKF3 или DCM', navigation: 'EK3 NOAID: позиция, GPS и метки', wind: 'Ветер и счисление', order: 'Протокол П.Р.И.К.А.З.', peripherals: 'Взлётный автомат и периферия' }
     },
     uk: {
       index: 3, title: 'A.T.L.A.S EKF3 NoAID параметри',
-      intro: 'Довідник параметрів A.T.L.A.S. для лічби без GPS, підтвердження зльоту й посадки, Н.А.К.А.З. і периферії. Перевіряйте наявність параметра на контролері: набір залежить від установленої збірки. М’які зліт і посадка за замовчуванням вимкнені.',
-      home: 'Головна', changes: 'Список змін', config: 'Конфігуратор', nav: 'Навігація', language: 'Мова',
+      intro: 'Довідник параметрів A.T.L.A.S. для лічби без GPS (EK3 NOAID), вибору фільтра AHRS, підтвердження зльоту й посадки, Н.А.К.А.З. і периферії. Перевіряйте наявність параметра на контролері: набір залежить від установленої збірки. М’які зліт і посадка за замовчуванням вимкнені.',
+      home: 'Головна', changes: 'Список змін', config: 'Конфігуратор', api: 'API Плагін', nav: 'Навігація', language: 'Мова',
       groupsLabel: 'Групи параметрів', search: 'Знайти параметр', example: 'Наприклад, NOAID_SOFT_LAND',
       empty: 'Нічого не знайдено.', count: n => `Знайдено записів: ${n}`, defaults: 'за замовчуванням', bitmask: 'маска',
       limitsTitle: 'Обмеження без зовнішнього позиціонування',
@@ -33,12 +33,12 @@
         'NOAID_HOLD зменшує дрейф до зльоту. Виявлений рух або підтверджений запуск припиняють слабке утримання. М’який запуск має окрему перевірку IMU й набору за барометром. Якщо набір не підтверджується, запуск може бути підтверджений пізніше або залишитися непідтвердженим.',
         'Посадкове вікно використовує барометричну висоту від HOME або точки LAND, а рельєф і контакт на реальному літаку залишаються невідомими. Порив, рух або зміщення тиску можуть відкласти утримання до DISARM. У разі відмови Піто оцінка швидкості та лічба можуть погіршитися навіть за активного попередження.'
       ],
-      groups: { landing: 'Зліт, посадка й контроль Піто', navigation: 'Позиція, GPS і мітки', wind: 'Вітер і лічба', order: 'Протокол Н.А.К.А.З.', peripherals: 'Автомат зльоту й периферія' }
+      groups: { landing: 'Зліт, посадка й контроль Піто', ahrs: 'Фільтр AHRS: EKF3 або DCM', navigation: 'EK3 NOAID: позиція, GPS і мітки', wind: 'Вітер і лічба', order: 'Протокол Н.А.К.А.З.', peripherals: 'Автомат зльоту й периферія' }
     },
     en: {
       index: 4, title: 'A.T.L.A.S EKF3 NoAID parameters',
-      intro: 'A.T.L.A.S. settings for GPS-denied dead reckoning, launch and landing confirmation, O.R.D.E.R. and peripherals. Check the parameters on your controller, since availability depends on the installed build. Soft launch and soft landing are off by default.',
-      home: 'Home', changes: 'Changelog', config: 'Configurator', nav: 'Navigation', language: 'Language',
+      intro: 'A.T.L.A.S. settings for GPS-denied dead reckoning (EK3 NOAID), the AHRS filter choice, launch and landing confirmation, O.R.D.E.R. and peripherals. Check the parameters on your controller, since availability depends on the installed build. Soft launch and soft landing are off by default.',
+      home: 'Home', changes: 'Changelog', config: 'Configurator', api: 'API Plugin', nav: 'Navigation', language: 'Language',
       groupsLabel: 'Parameter groups', search: 'Find a parameter', example: 'For example, NOAID_SOFT_LAND',
       empty: 'No matching parameters.', count: n => `${n} matching entries`, defaults: 'default', bitmask: 'bitmask',
       limitsTitle: 'Limits without external positioning',
@@ -49,7 +49,7 @@
         'NOAID_HOLD reduces position drift before launch. Detected motion or a confirmed launch stops the weak hold. Soft launch has a separate check of IMU motion and barometric climb. If the climb cannot be confirmed, launch detection can be late or remain unconfirmed.',
         'The landing window uses barometric height relative to HOME or the LAND point. The actual terrain height and contact are unknown on a real aircraft. A gust, motion or a pressure shift can delay ground hold until DISARM. A Pitot fault can degrade speed and dead reckoning even when a warning is displayed.'
       ],
-      groups: { landing: 'Launch, landing and Pitot monitoring', navigation: 'Position, GPS and operator fixes', wind: 'Wind and dead reckoning', order: 'O.R.D.E.R. protocol', peripherals: 'Takeoff controller and peripherals' }
+      groups: { landing: 'Launch, landing and Pitot monitoring', ahrs: 'AHRS filter: EKF3 or DCM', navigation: 'EK3 NOAID: position, GPS and operator fixes', wind: 'Wind and dead reckoning', order: 'O.R.D.E.R. protocol', peripherals: 'Takeoff controller and peripherals' }
     }
   };
   const $ = id => document.getElementById(id);
@@ -94,7 +94,16 @@
         const summary = element('summary');
         summary.append(element('code', names));
         if (range) summary.append(element('small', range.replace(/\bdefaults?\b/, t.defaults).replace('bitmask', t.bitmask)));
-        details.append(summary, element('p', description));
+        details.append(summary);
+        // an entry written as several paragraphs (split on a line break) shows a short label at the start of a paragraph ("What it does:") in bold; single-paragraph entries stay plain
+        const paragraphs = String(description ?? '').split('\n');
+        for (const text of paragraphs) {
+          const paragraph = element('p');
+          const lead = paragraphs.length > 1 ? text.match(/^([^:.\n]{3,32}):\s+/) : null;
+          if (lead) paragraph.append(element('strong', `${lead[1]}:`), ` ${text.slice(lead[0].length)}`);
+          else paragraph.textContent = text;
+          details.append(paragraph);
+        }
         section.append(details);
         count += 1;
       }
@@ -117,7 +126,7 @@
     document.querySelector('meta[name="description"]').content = t.intro;
     for (const [id, text] of [
       ['referenceTitle', t.title], ['referenceIntro', t.intro], ['homeLink', t.home],
-      ['changeLink', t.changes], ['configLink', t.config], ['searchLabel', t.search],
+      ['changeLink', t.changes], ['configLink', t.config], ['apiPluginLink', t.api], ['searchLabel', t.search],
       ['limitationsTitle', t.limitsTitle], ['revisionNotice', t.revisionNotice]
     ]) $(id).textContent = text;
     $('limitationItems').replaceChildren(...t.limits.map(item => element('li', item)));

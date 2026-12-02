@@ -112,6 +112,15 @@
   margin-inline: .55rem;
 }
 
+.noaid-row p + p {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.noaid-row p strong {
+  color: #f0de95;
+}
+
 .noaid-row p {
   border-top: 1px solid #474633;
   line-height: 1.55;

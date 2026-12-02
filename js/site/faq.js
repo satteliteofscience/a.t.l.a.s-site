@@ -57,7 +57,7 @@ let query='',activeCat='all';
 const $=id=>document.getElementById(id);
 const profile=$('faqProfile').textContent.trim();let language='ru';try{const saved=localStorage.getItem('atlas-language');if(UI[saved])language=saved;}catch{}
 function render(){const u=UI[language];document.documentElement.lang=language;window.dispatchEvent(new CustomEvent('atlas:languagechange',{detail:{lang:language}}));
-const bindings={faqHome:u.home,faqConfigurator:u.cfg,faqDownloads:u.build,faqChanges:u.changes,faqKicker:u.kicker,faqTitle:u.title,faqIntro:u.intro,faqMinTitle:u.minTitle,faqMinSubtitle:u.minSubtitle,faqMinFoot:u.minFoot,faqSteps:u.steps,faqCodeCaption:u.codeCaption,faqTip:u.tip,faqFooter:u.footer};
+const bindings={faqHome:u.home,faqConfigurator:u.cfg,faqApiPlugin:({ru:'API Плагин',uk:'API Плагін',en:'API Plugin'})[language],faqDownloads:u.build,faqChanges:u.changes,faqKicker:u.kicker,faqTitle:u.title,faqIntro:u.intro,faqMinTitle:u.minTitle,faqMinSubtitle:u.minSubtitle,faqMinFoot:u.minFoot,faqSteps:u.steps,faqCodeCaption:u.codeCaption,faqTip:u.tip,faqFooter:u.footer};
 for(const [id,value] of Object.entries(bindings))$(id).textContent=value;
 const frag=document.createDocumentFragment();for(const name of u.sensors){const li=document.createElement('li');li.textContent=name;frag.append(li);}$('faqSensors').replaceChildren(frag);
 const opened=new Set([...document.querySelectorAll('details.faq-item[open]')].map(n=>n.dataset.id));const firstPaint=!document.querySelector('details.faq-item');let hashId='';try{hashId=decodeURIComponent(location.hash.slice(1));}catch{}

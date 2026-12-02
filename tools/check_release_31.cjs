@@ -154,4 +154,81 @@ for(const [lang,column,head] of [['ru',2,/Известная проблема/],
   for(const word of ['SITL','DISARM','FBWA','STABILIZE','MANUAL','EKF'])assert.ok(t.slice(t.search(head)).includes(word),where+' '+lang+': '+word);
  }
 }
+// the soft launch and the soft landing have a how-to-use section on the NoAID parameter page: labelled paragraphs, the status texts the board prints, "before ARM", the tab of the SkyLine panel
+const lchParam=(()=>{const w={};vm.runInNewContext(read('data/noaid-parameters.js'),{window:w});return w.AtlasNoaidParameters.landing.find(e=>e[0]==='NOAID_SOFT_LCH');})();
+const howTo={
+ ru:{column:2,labels:['Что делает:','Как использовать:','Ограничения:'],tab:'«Зліт»',before:'до ARM'},
+ uk:{column:3,labels:['Що робить:','Як користуватися:','Обмеження:'],tab:'«Зліт»',before:'до ARM'},
+ en:{column:4,labels:['What it does:','How to use:','Limits:'],tab:'"Зліт"',before:'before ARM'}
+};
+for(const [lang,spec] of Object.entries(howTo)){
+ for(const [name,entry,messages] of [
+  ['NOAID_SOFT_LCH',lchParam,['NOAID flight confirmed by IMU/BARO','NOAID motion confirmed','NOAID motion rejected','EK3_NOAID_AUTO=1']],
+  ['NOAID_SOFT_LAND',softParam,['NOAID ground hold; TAS reset','NOAID flight confirmed by airspeed/climb','NOAID motion confirmed','DISARM']]
+ ]){
+  const text=entry[spec.column];
+  assert.ok(text.split('\n').length>=3,`${name} ${lang}: the description is split into paragraphs`);
+  for(const label of spec.labels)assert.ok(text.includes(label),`${name} ${lang}: label ${label}`);
+  for(const message of messages)assert.ok(text.includes(message),`${name} ${lang}: ${message}`);
+  assert.ok(text.includes(spec.tab)&&text.includes(spec.before),`${name} ${lang}: the panel tab and "before ARM"`);
+ }
+}
+// the EK3 NOAID parameters and the AHRS parameters of the panel tab "EKF3 NoAID/DCM": one group for the AHRS choice, labelled paragraphs, the names the paragraphs rely on, the values of the G.L.O.B.A.L. profile
+const noaidData=(()=>{const w={};vm.runInNewContext(read('data/noaid-parameters.js'),{window:w});return w.AtlasNoaidParameters;})();
+assert.deepEqual(Object.keys(noaidData),['landing','ahrs','navigation','wind','order','peripherals']);
+const rowOf=name=>{for(const group of Object.values(noaidData)){const row=group.find(e=>e[0].split(' / ')[0]===name);if(row)return row;}assert.fail('no row '+name);};
+const ek3Tokens=[
+ ['AHRS_EKF_TYPE',['AHRS_OPTIONS','EKF3 NoAID/DCM','DCM']],
+ ['AHRS_GPS_USE',['EK3_NOAID_POS','EK3_NOAID_AUTO','EK3_MAV_POS']],
+ ['AHRS_OPTIONS',['DisableDCMFallbackFW','AHRS_EKF_TYPE=0']],
+ ['AHRS_RP_P',['AHRS_YAW_P','DCM']],
+ ['EK3_NOAID_M_NSE',['G.L.O.B.A.L.','SITL']],
+ ['EK3_NOAID_POS',['AHRS_EKF_TYPE=3','AHRS_GPS_USE','EK3_MAV_POS','NOAID_WIND','EK3_SRC1_POSXY']],
+ ['EK3_NOAID_GPS',['AHRS2','EK3_NOAID_AUTO']],
+ ['EK3_NOAID_AUTO',['EK3_SRC1_*','EK3_SRC2_*','AHRS_GPS_USE','NOAID_SOFT_LCH=1']],
+ ['EK3_SRC1_POSXY',['EK3_SRC2_POSXY=3','EK3_SRC2_YAW=1','EK3_NOAID_AUTO','G.L.O.B.A.L.']],
+ ['EK3_MAV_POS',['GPSx_TYPE=14','fix_type=5','EK3_NOAID_POS=1','RTK']],
+ ['EK3_MAV_HGT',['EK3_MAV_POS=1','EK3_OGN_HGT_MASK=0','HOME']],
+ ['NOAID_SLEW',['0–120','EKF3 NoAID/DCM']]
+];
+for(const [lang,spec] of Object.entries(howTo)){
+ for(const [name,tokens] of ek3Tokens){
+  const text=rowOf(name)[spec.column];
+  assert.ok(text.split('\n').length>=3,`${name} ${lang}: paragraphs`);
+  for(const label of spec.labels)assert.ok(text.includes(label),`${name} ${lang}: label ${label}`);
+  for(const token of tokens)assert.ok(text.includes(token),`${name} ${lang}: ${token}`);
+ }
+}
+// every row of the page is written as the three blocks in the three languages; the rows rewritten last rely on the names and facts below
+const restTokens=[
+ ['NOAID_HOLD',['SITL','EKF3 NoAID/DCM']],
+ ['NOAID_PWATCH',['PWD','15']],
+ ['NOAID_WIND',['EK3_NOAID_POS=1','NOAID_WAGE','NOAID_SLEW']],
+ ['NOAID_WAGE',['NOAID_WIND','SkyLine']],
+ ['ORDER_MODE',['ORDER_RC_CH','ORDER_PIT_MIN','RUD_LIMIT_DEG','FBWA']],
+ ['ORDER_RC_CH',['ORDER_MODE=1','MAVLink 2','13–16']],
+ ['ORDER_PIT_MIN',['−45','ORDER_MODE']],
+ ['ORDER_RLL_LIM',['ROLL_LIMIT_DEG','RUD_LIMIT_DEG','0–90']],
+ ['RUD_LIMIT_DEG',['RUD_BRK_EN','85°','RUD_RLL_ADD']],
+ ['RUD_BRK_EN',['RUD_LIMIT_DEG']],
+ ['ORDER_PIT_LIM',['ORDER_REV=2','ORDER_MODE=2']],
+ ['VTX_RC_CH',['VTX_RC_SOUND','VTX']],
+ ['BUZ_CSTM_SONG',['BUZ_CSTM_SONG48','144','MML']],
+ ['SERVO_BLH_TMOUT',['BLHeli','MAVLink']],
+ ['TKOFF_ALT',['TKOFF_THR_MINACC','TKOFF_THR_DELAY','NOAID_SOFT_LCH','150']]
+];
+for(const [lang,spec] of Object.entries(howTo)){
+ for(const rows of Object.values(noaidData))for(const row of rows){
+  const text=row[spec.column];
+  assert.ok(text.split('\n').length>=3,`${row[0]} ${lang}: the three blocks`);
+  for(const label of spec.labels)assert.ok(text.includes(label),`${row[0]} ${lang}: label ${label}`);
+ }
+ for(const [name,tokens] of restTokens)for(const token of tokens)assert.ok(rowOf(name)[spec.column].includes(token),`${name} ${lang}: ${token}`);
+}
+assert.equal(rowOf('ORDER_RLL_LIM')[1],'0–90° · default 0','the range of ORDER_RLL_LIM follows the firmware');
+const noaidScript=read('js/site/noaid-parameters.js');
+assert.equal((noaidScript.match(/ahrs: '/g)||[]).length,3,'the AHRS group has a title in three languages');
+assert.equal((noaidScript.match(/navigation: 'EK3 NOAID/g)||[]).length,3,'the EK3 NOAID group is named in three languages');
+const profileSource=read('js/configurator/global-profile-core.js');
+for(const item of ["['EK3_SRC1_POSXY',0]","['EK3_SRC1_VELXY',0]","['EK3_SRC1_VELZ',0]","['EK3_SRC1_POSZ',1]","['EK3_SRC1_YAW',1]","['EK3_SRC2_POSXY',3]","['EK3_SRC2_VELXY',3]","['EK3_SRC2_VELZ',3]","['EK3_SRC2_POSZ',1]","['EK3_SRC2_YAW',1]","['EK3_NOAID_M_NSE',5]","['AHRS_EKF_TYPE',3]","['AHRS_GPS_USE',1]","['EK3_NOAID_POS',1]","['EK3_NOAID_GPS',1]","['EK3_NOAID_AUTO',1]"])assert.ok(profileSource.includes(item),'the NoAID page quotes the G.L.O.B.A.L. profile, which must still hold '+item);
 console.log('PASS: 3.1 changelog in RU/UK/EN (how and why, recommendations, harm, nuances, experimental notice), the banner, current-release labels, the wind FAQ ('+wind.length+' items) and the card warning wiring.');
