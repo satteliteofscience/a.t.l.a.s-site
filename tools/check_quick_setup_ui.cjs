@@ -64,6 +64,11 @@ assert.match(wizard,/restoreDfuPanel\(\)/,'DFU panel must be restored on exiting
 assert.match(wizard,/t\('usbConnect'\)/,'wizard must provide inline USB connection');
 assert.match(wizard,/pass<=2/,'parameter reading must support a two-pass workflow');
 assert.match(wizard,/qs\.preview\.skipped/,'wizard must disclose skipped parameter entries');
+assert.equal((wizard.match(/allowOutOfRange:true/g)||[]).length,4,'every user-file parse and the acknowledged writer call of the wizard must allow out-of-range values (as Mission Planner does)');
+assert.match(wizard,/qs\.preview\.outOfRange/,'wizard must list the values written outside the documented range');
+assert.match(wizard,/qs\.preview\.pending/,'wizard must list the parameters that wait for the next parameter read');
+assert.match(wizard,/button\(box,t\('pendingReload'\),loadParams/,'wizard must offer the second pass (re-read parameters, same file)');
+assert.match(wizard,/t\('rangeConfirm'\)/,'the apply confirmation must name the out-of-range count');
 assert.match(wizard,/readback mismatch \/ value not verified/,'mismatched readback must be explicitly reported instead of silently counted as success');
 assert.match(cfg,/selectBoard:\(id\)=>/,'wizard must change board before DFU');
 assert.match(dfu,/atlas:board.*refreshControls/,'DFU firmware gate must refresh when board is changed inside Quick Setup');

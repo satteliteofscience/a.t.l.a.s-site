@@ -1,7 +1,8 @@
 /* A.T.L.A.S. AHRS estimator indication.
  * Only an explicit FC AHRS STATUSTEXT confirms the runtime backend: the stock "AHRS: X active" (printed once, when the
  * active backend changes, so the first seconds after power-up can leave a stale DCM) and the A.T.L.A.S. status line
- * "AHRS: X; POS: Y", repeated every 30 s and on every position-source change, which always names the backend in use.
+ * "AHRS: X; POS: Y", sent when a station connects, reads the parameters or asks for the banner (firmware 3.1 of 2 December and
+ * later; earlier firmware repeated it every 30 s) and on every position-source change, which always names the backend in use.
  * Parameters indicate requested configuration, not proof of the active estimator.
  */
 (function(root,factory){

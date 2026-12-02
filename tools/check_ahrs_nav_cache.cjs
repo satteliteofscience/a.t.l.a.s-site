@@ -13,7 +13,7 @@ function p(...rows){return new Map(rows.map(([name,value])=>[name,{value,type:9,
  assert.equal(core.activeFromText(null),null);
 })();
 (function testStatusLineNamesTheBackend(){
- // the A.T.L.A.S. status line "AHRS: <backend>; POS: <source>" (every 30 s and on every position-source change) is as authoritative as "AHRS: X active"
+ // the A.T.L.A.S. status line "AHRS: <backend>; POS: <source>" (on connect, on a parameter read or banner request, and on every position-source change; earlier firmware also every 30 s) is as authoritative as "AHRS: X active"
  assert.equal(core.activeFromText('AHRS: EKF3; POS: EKF3 DR'),'EKF3');
  assert.equal(core.activeFromText('AHRS: DCM; POS: DCM'),'DCM');
  assert.equal(core.activeFromText('AHRS: EKF2; POS: EKF2'),'EKF2');
@@ -32,7 +32,7 @@ function p(...rows){return new Map(rows.map(([name,value])=>[name,{value,type:9,
  assert.equal(s.label,'DCM');assert.equal(s.verified,true);
  assert.equal(feed('CPU Load:9% FreeRAM:321KB').label,'DCM','unrelated texts change nothing');
  s=feed('AHRS: EKF3; POS: EKF3 DR');
- assert.equal(s.label,'EKF3','the status line repeated every 30 s replaces the stale DCM');
+ assert.equal(s.label,'EKF3','a later status line (banner on connect or parameter read, or a change of the source) replaces the stale DCM');
  assert.equal(s.verified,true);
  assert.equal(feed('HOME: SET; EKF origin: SET').label,'EKF3');
  // and the other way: a real fall back to the DCM is shown by the next status line as well

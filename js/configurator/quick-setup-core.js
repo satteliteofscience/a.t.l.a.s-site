@@ -11,7 +11,10 @@
  const PARAM_RE=/^([A-Za-z][A-Za-z0-9_]{0,15})[\s,=]+([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?)(?:\s*(?:#|\/\/|;).*)?$/;
  function mapOf(value){if(value instanceof Map)return value;if(Array.isArray(value))return new Map(value);return new Map(Object.entries(value||{}));}
  function parseParamText(source,liveParams,metadata={},context={}){
-  const params=mapOf(liveParams),entries=new Map(),errors=[],warnings=[],skipped=[],seen=new Set();
+  // context.allowOutOfRange (user files and the single-value editor, like Mission Planner): a value outside the documented range is kept and listed in
+  // outOfRange instead of being skipped; programmatic writers do not pass it and keep the strict behaviour.
+  // pending: entries whose name is not in the board's list right now (they appear after the enabling parameter is written and the board is restarted).
+  const params=mapOf(liveParams),entries=new Map(),errors=[],warnings=[],skipped=[],outOfRange=[],pending=[],seen=new Set(),allowOutOfRange=context.allowOutOfRange===true;
   let metadataMissingCount=0;
   const lines=String(source||'').split(/\r?\n/);
   const boardComment=lines.find(line=>/^\s*#\s*Board\s*:/i.test(line));
@@ -30,7 +33,7 @@
    if(PROTECTED_NAMES.has(name)||name.startsWith('STAT_')){skip(index+1,name,'protected-skipped');continue;}
    if(!Number.isFinite(value)){skip(index+1,name,'number');continue;}
    const current=params.get(name);
-   if(!current){skip(index+1,name,'unknown');continue;}
+   if(!current){skip(index+1,name,'unknown');pending.push({line:index+1,name,value});continue;}
    const type=Number(current.type);
    if(![1,2,3,4,5,6,9].includes(type)){skip(index+1,name,'type');continue;}
    if(INTEGER_TYPES.includes(type)&&!Number.isSafeInteger(value)){skip(index+1,name,'integer');continue;}
@@ -40,7 +43,10 @@
    const range=definition.Range||definition.range;
    if(range){
     const low=Number(range.low),high=Number(range.high);
-    if((Number.isFinite(low)&&value<low)||(Number.isFinite(high)&&value>high)){skip(index+1,name,'range',value);continue;}
+    if((Number.isFinite(low)&&value<low)||(Number.isFinite(high)&&value>high)){
+     if(!allowOutOfRange){skip(index+1,name,'range',value);continue;}
+     outOfRange.push({line:index+1,name,value,low:Number.isFinite(low)?low:null,high:Number.isFinite(high)?high:null});
+    }
    }else metadataMissingCount++;
    entries.set(name,value);
   }
@@ -49,7 +55,12 @@
    const current=Number(params.get(name)?.value),tolerance=Math.max(1e-5,Math.abs(value)*2e-6);
    if(!Number.isFinite(current)||Math.abs(current-value)>tolerance)changes.push([name,value]);
   }
-  return {entries,changes,errors,warnings,skipped,metadataMissingCount,valid:entries.size>0&&errors.length===0};
+  return {entries,changes,errors,warnings,skipped,outOfRange,pending,metadataMissingCount,valid:entries.size>0&&errors.length===0};
+ }
+ // "5 … 60" for the documented range of an out-of-range entry; an open end is shown as ∞.
+ function formatRange(item){
+  const low=item&&Number.isFinite(item.low)?String(item.low):'−∞',high=item&&Number.isFinite(item.high)?String(item.high):'+∞';
+  return low+' … '+high;
  }
  // Return explicit reasons for a disabled write button. Backup is created on the write click,
  // not a hidden prerequisite. The hardware writer remains the final safety gate.
@@ -230,5 +241,5 @@
  /** Which protocols allow the manual signal: a plain PWM output, or one whose protocol could not be determined (the user is warned). */
  const escManualAllowed=kind=>kind==='pwm'||kind==='unknown';
  function canMarkManualComplete(confirmed,required){return confirmed===true&&required===true;}
- return Object.freeze({THROTTLE_FUNCTIONS,DSHOT_TYPES,INTEGER_TYPES,parseParamText,writeBlockers,readEscProfile,classifyEscFromProfile,classifyEscProtocol,detectCompass,snapshotCompassOffsets,assessPostCompassCalibration,snapshotCompassSession,assessCompassRecovery,verifiedEvent,canMarkManualComplete,ESC_PWM_LIMITS,ESC_FUNCTION_NAMES,escThrottleChannels,escCalibrationPlan,escZeroEnd,escFullEnd,escZeroSide,escEnds,escFieldWrites,escPendingChannels,escManualAllowed});
+ return Object.freeze({THROTTLE_FUNCTIONS,DSHOT_TYPES,INTEGER_TYPES,parseParamText,formatRange,writeBlockers,readEscProfile,classifyEscFromProfile,classifyEscProtocol,detectCompass,snapshotCompassOffsets,assessPostCompassCalibration,snapshotCompassSession,assessCompassRecovery,verifiedEvent,canMarkManualComplete,ESC_PWM_LIMITS,ESC_FUNCTION_NAMES,escThrottleChannels,escCalibrationPlan,escZeroEnd,escFullEnd,escZeroSide,escEnds,escFieldWrites,escPendingChannels,escManualAllowed});
 });

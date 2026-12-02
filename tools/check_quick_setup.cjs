@@ -44,7 +44,33 @@ function escParams({mask=0,otype=0,channels=[3],can=false}={}){
 })();
 (function testRangeAndIntegerValidation(){
  const result=core.parseParamText('THR_MAX 100.5\nAIRSPEED_MIN 999\n',params([['THR_MAX',100,6],['AIRSPEED_MIN',15,9]]),{AIRSPEED_MIN:{Range:{low:'5',high:'60'}}});
- assert.equal(result.valid,false);assert.ok(result.skipped.some(x=>x.reason==='integer'));assert.ok(result.skipped.some(x=>x.reason==='range'));
+ assert.equal(result.valid,false);assert.ok(result.skipped.some(x=>x.reason==='integer'));assert.ok(result.skipped.some(x=>x.reason==='range'),'programmatic writers keep the strict range check');
+ assert.equal(result.outOfRange.length,0);
+})();
+(function testOutOfRangeIsAllowedForUserFiles(){
+ // Like Mission Planner: a value outside the documented range is written, but never silently (it is listed with the range).
+ const live=params([['THR_MAX',100,6],['AIRSPEED_MIN',15,9],['ARSPD_RATIO',2,9]]);
+ const meta={AIRSPEED_MIN:{Range:{low:'5',high:'60'}},ARSPD_RATIO:{Range:{low:'0'}}};   // open upper end
+ const result=core.parseParamText('AIRSPEED_MIN 999\nARSPD_RATIO -3\nTHR_MAX 90\n',live,meta,{allowOutOfRange:true});
+ assert.equal(result.valid,true);
+ assert.deepEqual(result.changes,[['AIRSPEED_MIN',999],['ARSPD_RATIO',-3],['THR_MAX',90]]);
+ assert.equal(result.skipped.length,0);
+ assert.deepEqual(result.outOfRange.map(x=>[x.name,x.value,x.low,x.high,x.line]),[['AIRSPEED_MIN',999,5,60,1],['ARSPD_RATIO',-3,0,null,2]]);
+ assert.equal(core.formatRange(result.outOfRange[0]),'5 … 60');
+ assert.equal(core.formatRange(result.outOfRange[1]),'0 … +∞');
+ // what a parameter type cannot hold stays skipped even then, and so do read-only entries
+ const bad=core.parseParamText('THR_MAX 2147483648\nAIRSPEED_MIN 3\n',live,{AIRSPEED_MIN:{ReadOnly:true}},{allowOutOfRange:true});
+ assert.equal(bad.valid,false);assert.deepEqual(bad.skipped.map(x=>x.reason),['type-range','readonly']);
+})();
+(function testNamesNotInTheListWaitForTheSecondPass(){
+ // SCR_HEAP_SIZE exists only after SCR_ENABLE is written and the board restarted: the first pass writes the enabling parameter and keeps the rest pending.
+ const file='SCR_ENABLE 1\nSCR_HEAP_SIZE 100000\nTHR_MAX 90\n';
+ const first=core.parseParamText(file,params([['SCR_ENABLE',0,2],['THR_MAX',100,6]]),{},{allowOutOfRange:true});
+ assert.deepEqual(first.changes,[['SCR_ENABLE',1],['THR_MAX',90]]);
+ assert.deepEqual(first.pending.map(x=>[x.name,x.value,x.line]),[['SCR_HEAP_SIZE',100000,2]]);
+ assert.ok(first.skipped.some(x=>x.name==='SCR_HEAP_SIZE'&&x.reason==='unknown'),'the report file still lists it');
+ const second=core.parseParamText(file,params([['SCR_ENABLE',1,2],['SCR_HEAP_SIZE',43008,6],['THR_MAX',90,6]]),{},{allowOutOfRange:true});
+ assert.deepEqual(second.changes,[['SCR_HEAP_SIZE',100000]]);assert.equal(second.pending.length,0);assert.equal(second.skipped.length,0);
 })();
 (function testDeclaredBoardHeaderMustMatch(){
  const live=params([['AIRSPEED_MIN',15,9]]);

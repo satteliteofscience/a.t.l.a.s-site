@@ -6,33 +6,48 @@ const read=p=>fs.readFileSync(p,'utf8');
 const window={};vm.runInNewContext(read('data/changelog/3.1.js'),{window});
 const r=window.AtlasRelease31;
 assert.equal(r.version,'3.1');assert.equal(r.id,'release-3-1');assert.equal(r.channel,'UPDATE');
-// the revision of 1 December (one entry) stands before the revision of 27 November (seven entries)
-const revision=r.changes.slice(0,8), base=r.changes.slice(8);
+// the revision of 2 December (four entries) stands before the revision of 1 December (one entry) and the revision of 27 November (seven entries)
+const revision=r.changes.slice(0,12), base=r.changes.slice(12);
 assert.equal(base.length,11,"the original wind, OSD, base and validation entries");
-const revisionTopics=[/AHRS.*GPS/, /EKF3.*SITL/, /EKF3.*GPS/, /EKF3.*GPS/, /ARMING_THR_PWM/, /NOAID_SOFT_LCH/, /NOAID_SOFT_LAND/, /FlightGear.*TAS/];
+const revisionTopics=[/NOAID_SOFT_LAND/, /MAVLink/, /EKF3.*IMU/, /SITL/, /AHRS.*GPS/, /EKF3.*SITL/, /EKF3.*GPS/, /EKF3.*GPS/, /ARMING_THR_PWM/, /NOAID_SOFT_LCH/, /NOAID_SOFT_LAND/, /FlightGear.*TAS/];
+const R={soft:0,banner:1,latch:2,valid:3,ahrs:4,twoHour:5,arming:8,softOld:10};
 const texts=[];
 const titles={ru:[/Ветер в наведении без GPS/,/режимы затронуты/,/Параметр NOAID_WIND/,/Перенос ветра из GPS/,/Без обучения/,/Рекомендации/,/вредно/,/OSD/,/предупреждение/,/ArduPlane 4\.7\.3/,/Проверки 3\.1/],uk:[/Вітер у наведенні без GPS/,/режими зачеплено/,/Параметр NOAID_WIND/,/Перенесення вітру з GPS/,/Без навчання/,/Рекомендації/,/шкідливо/,/OSD/,/попередження/,/ArduPlane 4\.7\.3/,/Перевірки 3\.1/],en:[/Wind in the navigation without GPS/,/modes are affected/,/NOAID_WIND parameter/,/Carrying the GPS wind over/,/Without learning/,/Recommendations/,/hurts/,/OSD/,/warning/,/ArduPlane 4\.7\.3/,/3\.1 validation/]};
 for(const lang of ['ru','uk','en']){
  for(const label of ['hint','baseLabel','modLabel','sourceLabel'])assert.ok(r[label][lang].length>10,label+' '+lang);
  assert.ok(r.revisionNotice[lang].includes("3.1"),lang+": revision status");
  revision.forEach((c,i)=>{assert.equal(c[lang].length,3);assert.ok(c[lang].every(t=>t.trim().length>20));assert.match(c[lang][0],revisionTopics[i]);});
- assert.ok(({ru:/1 декабря 2026/,uk:/1 грудня 2026/,en:/1 December 2026/})[lang].test(r.revisionNotice[lang]),lang+": date of the current revision");
- assert.ok(({ru:/этого изменения не содержат/,uk:/цієї зміни не містять/,en:/does not contain it/})[lang].test(r.revisionNotice[lang]),lang+": earlier files lack the change");
- const ahrs=revision[0][lang][2];
+ assert.ok(({ru:/2 декабря 2026/,uk:/2 грудня 2026/,en:/2 December 2026/})[lang].test(r.revisionNotice[lang]),lang+": date of the current revision");
+ assert.ok(({ru:/этих изменений не содержат/,uk:/цих змін не містять/,en:/does not contain them/})[lang].test(r.revisionNotice[lang]),lang+": earlier files lack the changes");
+ // the four entries of the revision of 2 December: the new ground hold, the status lines on request, the bad-IMU-data flag, the SITL runs behind them
+ const soft=revision[R.soft][lang][2],banner=revision[R.banner][lang][2],latch=revision[R.latch][lang][2],valid=revision[R.valid][lang][2];
+ for(const [name,t] of [['soft',soft],['latch',latch]])assert.ok(({ru:/На реальном самолёте изменение ещё не проверялось/,uk:/На реальному літаку зміну ще не перевіряли/,en:/not been tried on a real aircraft/})[lang].test(t),lang+': the hardware limit is stated in '+name);
+ for(const token of ['NOAID_SOFT_LAND=1','NOAID_SOFT_LAND=0','SITL','Pitot','508'])assert.ok(soft.includes(token),lang+': soft '+token);
+ assert.ok(({ru:/электромотор/,uk:/електромотор/,en:/electric motor/})[lang].test(soft),lang+': soft land is meant for an electric motor');
+ const bannerAll=revision[R.banner][lang].join(' ');
+ for(const token of ['MAVFTP','HOME','DCM','SITL'])assert.ok(bannerAll.includes(token),lang+': banner '+token);
+ assert.ok(banner.includes('MAVFTP')&&banner.includes('SITL'),lang+': the new behaviour and its test are in the third paragraph');
+ for(const token of ['AHRS debounce: holding EKF3','AHRS debounce: EKF3 recovered','SITL'])assert.ok(latch.includes(token),lang+': latch '+token);
+ for(const token of ['592','563','581','DCM','NoAID'])assert.ok(valid.includes(token),lang+': validation '+token);
+ assert.ok(({ru:/операторская метка позиции в DCM не принимается/,uk:/операторська мітка позиції в DCM не приймається/,en:/operator position fix is not accepted in DCM/})[lang].test(valid),lang+': DCM does not take the operator fix');
+ assert.ok(({ru:/проверка на реальном самолёте ещё предстоит/,uk:/перевірка на реальному літаку ще попереду/,en:/testing on a real aircraft is still pending/})[lang].test(valid),lang+': validation states the hardware limit');
+ for(const i of [R.soft,R.banner,R.latch,R.valid])texts.push(...revision[i][lang]);
+ const ahrs=revision[R.ahrs][lang][2];
  for(const msg of ['AHRS: keeping EKF3 NoAID until GPS is used','AHRS: EKF3 does not use GPS, hold ended'])assert.ok(ahrs.includes(msg),lang+': '+msg);
  for(const name of ['EK3_NOAID_POS','AHRS_GPS_USE','EK3_NOAID_AUTO','SITL','DCM'])assert.ok(ahrs.includes(name),lang+': '+name);
  assert.ok(({ru:/Компромисс/,uk:/Компроміс/,en:/trade-off/})[lang].test(ahrs),lang+': the trade-off is stated');
  assert.ok(({ru:/На реальном самолёте это изменение ещё не проверялось/,uk:/На реальному літаку цю зміну ще не перевіряли/,en:/not yet been tried on a real aircraft/})[lang].test(ahrs),lang+': the hardware limit is stated');
- texts.push(...revision[0][lang]);
- // the known issue of the published files: a notice above the entries, the details and the workaround in the NOAID_SOFT_LAND entry
- const known=r.knownIssue[lang], softNote=revision[6][lang][2].split('\n').pop();
+ texts.push(...revision[R.ahrs][lang]);
+ // the known issue of the published files (27 November and 1 December): a notice above the entries, the details and the workaround in the old NOAID_SOFT_LAND entry; fixed in the revision of 2 December
+ const known=r.knownIssue[lang], softNote=revision[R.softOld][lang][2].split('\n').pop();
+ assert.ok(({ru:/Исправлено в редакции от 2 декабря/,uk:/Виправлено в редакції від 2 грудня/,en:/Fixed in the revision of 2 December/})[lang].test(known.text),lang+': the notice says where it is fixed');
  assert.ok(known.label.includes('NOAID_SOFT_LAND')&&known.text.includes('NOAID_SOFT_LAND=1')&&known.text.includes('DISARM'),lang+': the known issue names the parameter and the workaround');
  assert.ok(({ru:/Известная проблема/,uk:/Відома проблема/,en:/Known issue/})[lang].test(softNote),lang+': the entry states the known issue');
  for(const word of ['SITL','DISARM','NOAID_SOFT_LAND=0','FBWA','STABILIZE','MANUAL','EKF'])assert.ok(softNote.includes(word),lang+': '+word);
- assert.ok(({ru:/прошивка пока не исправлена/,uk:/прошивку поки не виправлено/,en:/firmware has not been fixed yet/})[lang].test(softNote),lang+': the firmware is not fixed yet');
+ assert.ok(({ru:/Исправлено в редакции от 2 декабря/,uk:/Виправлено в редакції від 2 грудня/,en:/Fixed in the revision of 2 December/})[lang].test(softNote),lang+': the old entry says that the revision of 2 December fixes it');
  texts.push(known.label,known.text,softNote);
- assert.match(revision[1][lang][2],/1[,.]12/,lang+": observed SITL position drift");
- for(const token of ["RCMAP_THROTTLE","ARMING_THR_PWM","1050"])assert.ok(revision[4][lang][2].includes(token),lang+": "+token);
+ assert.match(revision[R.twoHour][lang][2],/1[,.]12/,lang+": observed SITL position drift");
+ for(const token of ["RCMAP_THROTTLE","ARMING_THR_PWM","1050"])assert.ok(revision[R.arming][lang][2].includes(token),lang+": "+token);
  base.forEach((c,i)=>{assert.equal(c[lang].length,3);assert.ok(c[lang].every(t=>t.trim().length>20));assert.match(c[lang][0],titles[lang][i],lang+': title of item '+(i+1));texts.push(...c[lang]);});
  texts.push(r.hint[lang]);
  assert.match(r.hint[lang],/SITL/,lang+': the hint states how the version was tested');
@@ -65,7 +80,7 @@ for(const lang of ['ru','uk','en']){
 }
 assert.equal(new Set(r.sources).size,r.sources.length);
 for(const p of r.sources){assert.match(p,/^(ArduPlane|libraries)\/[\w/]+\.(cpp|h)$/);}
-for(const p of ['libraries/AP_AHRS/AP_AHRS.cpp','libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp','libraries/AP_NavEKF3/AP_NavEKF3_Control.cpp','libraries/AP_NavEKF3/AP_NavEKF3_NoAIDParams.cpp','libraries/AP_OSD/AP_OSD_Screen.cpp'])assert.ok(r.sources.includes(p),p);
+for(const p of ['libraries/AP_AHRS/AP_AHRS.cpp','libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp','libraries/AP_NavEKF3/AP_NavEKF3_Control.cpp','libraries/AP_NavEKF3/AP_NavEKF3_NoAIDParams.cpp','libraries/AP_NavEKF3/AP_NavEKF3_core.cpp','libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp','libraries/AP_OSD/AP_OSD_Screen.cpp','ArduPlane/Plane.cpp','ArduPlane/Plane.h','ArduPlane/GCS_MAVLink_Plane.h'])assert.ok(r.sources.includes(p),p);
 // public wording: how and why in words, never thresholds, time windows, counts or formulas, and nothing marked as generated
 for(const t of texts){
  assert.ok(!/generated|сгенерир|згенерова/i.test(t),'no "generated" wording: '+t.slice(0,60));
