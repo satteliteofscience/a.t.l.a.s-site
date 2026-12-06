@@ -6,7 +6,7 @@
     ru: {
       index: 2, title: 'A.T.L.A.S EKF3 NoAID параметры',
       intro: 'Справочник параметров A.T.L.A.S. для счисления без GPS (EK3 NOAID), выбора фильтра AHRS, подтверждения взлёта и посадки, П.Р.И.К.А.З. и периферии. Проверяйте наличие параметра на контроллере: набор зависит от установленной сборки. Мягкий взлёт и посадка по умолчанию выключены.',
-      home: 'Главная', changes: 'Список изменений', config: 'Конфигуратор', api: 'API Плагин', nav: 'Навигация', language: 'Язык',
+      home: 'Главная', changes: 'Список изменений', config: 'Конфигуратор', api: 'A.T.L.A.S DLC', nav: 'Навигация', language: 'Язык',
       groupsLabel: 'Группы параметров', search: 'Найти параметр', example: 'Например, NOAID_SOFT_LAND',
       empty: 'Ничего не найдено.', count: n => `Найдено записей: ${n}`, defaults: 'по умолчанию', bitmask: 'маска',
       limitsTitle: 'Ограничения без внешнего позиционирования',
@@ -22,7 +22,7 @@
     uk: {
       index: 3, title: 'A.T.L.A.S EKF3 NoAID параметри',
       intro: 'Довідник параметрів A.T.L.A.S. для лічби без GPS (EK3 NOAID), вибору фільтра AHRS, підтвердження зльоту й посадки, Н.А.К.А.З. і периферії. Перевіряйте наявність параметра на контролері: набір залежить від установленої збірки. М’які зліт і посадка за замовчуванням вимкнені.',
-      home: 'Головна', changes: 'Список змін', config: 'Конфігуратор', api: 'API Плагін', nav: 'Навігація', language: 'Мова',
+      home: 'Головна', changes: 'Список змін', config: 'Конфігуратор', api: 'A.T.L.A.S DLC', nav: 'Навігація', language: 'Мова',
       groupsLabel: 'Групи параметрів', search: 'Знайти параметр', example: 'Наприклад, NOAID_SOFT_LAND',
       empty: 'Нічого не знайдено.', count: n => `Знайдено записів: ${n}`, defaults: 'за замовчуванням', bitmask: 'маска',
       limitsTitle: 'Обмеження без зовнішнього позиціонування',
@@ -38,7 +38,7 @@
     en: {
       index: 4, title: 'A.T.L.A.S EKF3 NoAID parameters',
       intro: 'A.T.L.A.S. settings for GPS-denied dead reckoning (EK3 NOAID), the AHRS filter choice, launch and landing confirmation, O.R.D.E.R. and peripherals. Check the parameters on your controller, since availability depends on the installed build. Soft launch and soft landing are off by default.',
-      home: 'Home', changes: 'Changelog', config: 'Configurator', api: 'API Plugin', nav: 'Navigation', language: 'Language',
+      home: 'Home', changes: 'Changelog', config: 'Configurator', api: 'A.T.L.A.S DLC', nav: 'Navigation', language: 'Language',
       groupsLabel: 'Parameter groups', search: 'Find a parameter', example: 'For example, NOAID_SOFT_LAND',
       empty: 'No matching parameters.', count: n => `${n} matching entries`, defaults: 'default', bitmask: 'bitmask',
       limitsTitle: 'Limits without external positioning',
