@@ -44,6 +44,8 @@
     const marker=new TextEncoder().encode('CubeOrangePlus');
     const uniMarker=new TextEncoder().encode('Uni_IC743Mini');
     const matekMarker=new TextEncoder().encode('MatekH743');
+    const cuavMarker=new TextEncoder().encode('CUAV-X25-MEGA');
+    const tbsMarker=new TextEncoder().encode('TBS_LUCID_H7_WING');
     function containsTarget(needle){
       for(let pos=0;pos<=bytes.length-needle.length;pos++){
         if(bytes[pos]!==needle[0])continue;
@@ -56,7 +58,9 @@
     const found=[
       containsTarget(marker)?'cube-orange-plus':null,
       containsTarget(uniMarker)?'uni-ic743-mini':null,
-      containsTarget(matekMarker)?'matek-h743-wing-v3':null
+      containsTarget(matekMarker)?'matek-h743-wing-v3':null,
+      containsTarget(cuavMarker)?'cuav-x25-mega':null,
+      containsTarget(tbsMarker)?'tbs-lucid-h7-wing':null
     ].filter(Boolean);
     if(found.length>1)throw Error('Conflicting board target markers in HEX: '+found.join(', '));
     return {bytes,dataBytes:total,flashStart:first,flashEndExclusive:next,paddedBytes:length,lines,detectedTarget:found[0]||null};
