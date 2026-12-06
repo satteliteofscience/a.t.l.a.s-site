@@ -45,9 +45,9 @@ assert.ok(html.includes('i18n.js?v=release-3.1-nav')&&html.includes('styles.css?
 // the small header bars of the FAQ, the changelog and the NoAID parameter page carry the same link to the panel section; their own scripts translate it
 for(const [page,id,script] of [['faq.html','faqApiPlugin','js/site/faq.js'],['changelog.html','chApiPlugin','js/site/changelog.js'],['noaid-parameters.html','apiPluginLink','js/site/noaid-parameters.js']]){
  const pageHtml=fs.readFileSync(page,'utf8'),code=fs.readFileSync(script,'utf8');
- assert.ok(pageHtml.includes(`<a id="${id}" href="index.html#api-panel">API Плагин</a>`),`${page}: the API Плагин link in the header`);
+ assert.ok(pageHtml.includes(`<a id="${id}" href="index.html#api-panel">A.T.L.A.S DLC</a>`),`${page}: the API Плагин link in the header`);
  assert.ok(code.includes(id),`${script}: translates ${id}`);
- for(const label of ['API Плагин','API Плагін','API Plugin'])assert.ok(code.includes(label),`${script}: ${label}`);
+ for(const label of ['A.T.L.A.S DLC'])assert.ok(code.includes(label),`${script}: ${label}`);
 }
 assert.equal(typeof info.digitallySigned,'boolean');
 const keys=[...new Set([...html.matchAll(/data-panel-copy="([^"]+)"/g)].map(m=>m[1]))];
