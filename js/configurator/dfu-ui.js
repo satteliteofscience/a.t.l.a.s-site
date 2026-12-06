@@ -6,7 +6,9 @@
   const MANIFESTS=Object.freeze({
     'matek-h743-wing-v3':'Firmware/Matek Wing H743-V3/manifest.json',
     'cube-orange-plus':'Firmware/Cube Orange Plus/manifest.json',
-    'uni-ic743-mini':'Firmware/Uni-IC743 Mini/manifest.json'
+    'uni-ic743-mini':'Firmware/Uni-IC743 Mini/manifest.json',
+    'cuav-x25-mega':null,
+    'tbs-lucid-h7-wing':null
   });
   const ANNOUNCED_RELEASE='3.1'; // newest announced release; listed as "coming soon" until a build for the selected board is published
   const supportedBoard=id=>Object.prototype.hasOwnProperty.call(MANIFESTS,id);
@@ -58,10 +60,17 @@
       postflash:'Exit BOOT mode and reconnect USB. Verify MAVLink, parameters, sensors and flight modes. Remove the propeller before checks or calibration.'
     }
   };
+  const EXTRA_T={
+    ru:{unsafeBoard:'Выбери именно {board}.',howdfu:'{board}: для полного HEX нужен STM32 ROM DFU. Проверь способ входа в BOOT в документации платы. Отключи Mission Planner и сохрани параметры.',model:'Я проверил маркировку {board} и маркер цели в HEX. STM32 DFU не определяет модель контроллера.',warning:'ВНИМАНИЕ: Mass Erase 2 MiB удалит загрузчик, параметры и прошивку. Для {board} заранее проверь восстановление через STM32CubeProgrammer/SWD.',postflash:'Выйди из BOOT, переподключи USB, проверь датчики, MAVLink и параметры. Перед проверкой сними пропеллер.'},
+    uk:{unsafeBoard:'Обери саме {board}.',howdfu:'{board}: для повного HEX потрібен STM32 ROM DFU. Перевір спосіб входу до BOOT у документації плати. Закрий Mission Planner і збережи параметри.',model:'Я перевірив маркування {board} і маркер плати в HEX. STM32 DFU не визначає модель контролера.',warning:'УВАГА: Mass Erase 2 MiB зітре завантажувач, параметри та прошивку. Для {board} перевір шлях відновлення через STM32CubeProgrammer/SWD.',postflash:'Вийди з BOOT, під’єднай USB знову, перевір датчики, MAVLink і параметри. Перед перевіркою зніми пропелери.'},
+    en:{unsafeBoard:'Select exactly {board}.',howdfu:'{board}: full HEX flashing requires STM32 ROM DFU. Follow the board documentation for entering BOOT. Close Mission Planner and back up parameters.',model:'I verified the {board} hardware label and firmware target marker. Generic STM32 DFU cannot identify the board model.',warning:'WARNING: Mass Erase 2 MiB deletes the bootloader, parameters and firmware. Verify a STM32CubeProgrammer/SWD recovery path for {board} before flashing.',postflash:'Exit BOOT, reconnect USB and verify sensors, MAVLink and parameters. Remove propellers before checking.'}
+  };
   const tr=key=>{
     const lang=window.AtlasLanguage?.()||'ru';
     const board=selectedBoard();
-    return (board==='cube-orange-plus'?CUBE_T[lang]?.[key]:board==='uni-ic743-mini'?UNI_T[lang]?.[key]:null)||(T[lang]||T.ru)[key]||key;
+    const model={'cuav-x25-mega':'CUAV X25 MEGA','tbs-lucid-h7-wing':'TBS Lucid H7 Wing 12S'}[board];
+    const specific=model?EXTRA_T[lang]?.[key]?.replace('{board}',model):null;
+    return specific||(board==='cube-orange-plus'?CUBE_T[lang]?.[key]:board==='uni-ic743-mini'?UNI_T[lang]?.[key]:null)||(T[lang]||T.ru)[key]||key;
   };
   let current=null, image=null, fileInfo=null, busy=false, releaseLoadBusy=false, localLoadBusy=false, lastPhase='', usbSupported=!!(navigator.usb&&window.isSecureContext);
    window.AtlasDfuUi=Object.freeze({isBusy:()=>busy||releaseLoadBusy||localLoadBusy});
@@ -71,6 +80,8 @@
     const board=selectedBoard();
     if(board==='cube-orange-plus')return image.detectedTarget==='cube-orange-plus';
     if(board==='uni-ic743-mini')return image.detectedTarget==='uni-ic743-mini';
+    if(board==='cuav-x25-mega')return image.detectedTarget==='cuav-x25-mega';
+    if(board==='tbs-lucid-h7-wing')return image.detectedTarget==='tbs-lucid-h7-wing';
     // Preserve support for legacy Matek builds without a public target string,
     // but never allow a known Cube or Uni target to be written to a Matek.
     return board==='matek-h743-wing-v3' &&
@@ -89,9 +100,9 @@
   // Show which independent safety gate is keeping the flash action disabled.
   // Never bypass or auto-select a board: the operator must select the exact hardware.
   const G={
-    ru:{busy:'Операция DFU уже выполняется.',usb:'Сначала подключите STM32 DFU.',map:'Карта Flash или размер передачи не подтверждены. Стирание заблокировано.',file:'Сначала загрузите и проверьте HEX-файл.',board:'Выбери Matek H743-WING V3 в шаге Quick Setup или разделе «Полётный контроллер».',model:'Подтвердите маркировку платы.',backup:'Подтвердите резервную копию и риск стирания.',erase:'Введите ERASE точно, латинскими заглавными буквами.',ready:'Все условия выполнены. Перед полной записью ещё раз проверь выбранную плату и резервную копию.'},
-    uk:{busy:'Операція DFU вже виконується.',usb:'Спочатку під’єднайте STM32 DFU.',map:'Карту Flash або розмір передачі не підтверджено. Стирання заблоковано.',file:'Спочатку завантажте та перевірте HEX-файл.',board:'Обери Matek H743-WING V3 у кроці Quick Setup або розділі «Польотний контролер».',model:'Підтвердьте маркування плати.',backup:'Підтвердьте резервну копію та ризик стирання.',erase:'Введіть ERASE точно, великими латинськими літерами.',ready:'Усі умови виконано. Перед повним записом ще раз перевір вибрану плату й резервну копію.'},
-    en:{busy:'DFU operation already in progress.',usb:'Connect the STM32 DFU device first.',map:'Flash map or transfer size has not been verified. Erase is blocked.',file:'Load and verify a HEX file first.',board:'Select Matek H743-WING V3 in the Quick Setup step or the Flight Controller section.',model:'Confirm the board marking.',backup:'Confirm your backup and understand the erase risk.',erase:'Enter ERASE in uppercase letters.',ready:'All conditions met. Double-check the selected board and parameter backup before full flashing.'}
+    ru:{busy:'Операция DFU уже выполняется.',usb:'Сначала подключите STM32 DFU.',map:'Карта Flash или размер передачи не подтверждены. Стирание заблокировано.',file:'Сначала загрузите и проверьте HEX-файл.',board:'Выберите поддерживаемую плату в Quick Setup или разделе «Полётный контроллер».',model:'Подтвердите маркировку платы.',backup:'Подтвердите резервную копию и риск стирания.',erase:'Введите ERASE точно, латинскими заглавными буквами.',ready:'Все условия выполнены. Перед полной записью ещё раз проверь выбранную плату и резервную копию.'},
+    uk:{busy:'Операція DFU вже виконується.',usb:'Спочатку під’єднайте STM32 DFU.',map:'Карту Flash або розмір передачі не підтверджено. Стирання заблоковано.',file:'Спочатку завантажте та перевірте HEX-файл.',board:'Обери підтримувану плату в Quick Setup або розділі «Польотний контролер».',model:'Підтвердьте маркування плати.',backup:'Підтвердьте резервну копію та ризик стирання.',erase:'Введіть ERASE точно, великими латинськими літерами.',ready:'Усі умови виконано. Перед повним записом ще раз перевір вибрану плату й резервну копію.'},
+    en:{busy:'DFU operation already in progress.',usb:'Connect the STM32 DFU device first.',map:'Flash map or transfer size has not been verified. Erase is blocked.',file:'Load and verify a HEX file first.',board:'Select a supported board in Quick Setup or the Flight Controller section.',model:'Confirm the board marking.',backup:'Confirm your backup and understand the erase risk.',erase:'Enter ERASE in uppercase letters.',ready:'All conditions met. Double-check the selected board and parameter backup before full flashing.'}
   };
   function blockedBy(){
     if(busy||releaseLoadBusy||localLoadBusy)return 'busy';
@@ -109,9 +120,9 @@
     const el=$('dfuGateStatus');if(!el)return;
     const lang=window.AtlasLanguage?.()||'ru';const key=blockedBy();
     const targetMessages={
-      ru:'Целевая плата внутри HEX не совпадает с выбранной (CubeOrangePlus / Uni_IC743Mini / MatekH743). Запись заблокирована.',
-      uk:'Цільова плата в HEX не збігається з обраною (CubeOrangePlus / Uni_IC743Mini / MatekH743). Запис заблоковано.',
-      en:'Firmware target does not match the selected board (CubeOrangePlus / Uni_IC743Mini / MatekH743). Flashing locked.'
+      ru:'Маркер целевой платы внутри HEX не совпадает с выбранной моделью. Запись заблокирована.',
+      uk:'Маркер цільової плати в HEX не збігається з обраною моделлю. Запис заблоковано.',
+      en:'Firmware target marker does not match the selected board. Flashing locked.'
     };
     el.textContent=key==='target'?targetMessages[lang]:(G[lang]||G.ru)[key];
     el.dataset.ready=key==='ready'?'true':'false';
@@ -144,6 +155,10 @@
       throw Error('Cube Orange Plus firmware marker missing. Never flash a Cube Orange or Matek HEX to Orange Plus.');
     if(selectedBoard()==='uni-ic743-mini'&&parsed.detectedTarget!=='uni-ic743-mini')
       throw Error('Uni-IC743 Mini target marker missing. Wrong HEX rejected.');
+    if(selectedBoard()==='cuav-x25-mega'&&parsed.detectedTarget!=='cuav-x25-mega')
+      throw Error('CUAV X25 MEGA marker missing or wrong HEX. Flashing blocked.');
+    if(selectedBoard()==='tbs-lucid-h7-wing'&&parsed.detectedTarget!=='tbs-lucid-h7-wing')
+      throw Error('TBS Lucid H7 Wing marker missing or wrong HEX. Flashing blocked.');
     if(selectedBoard()==='matek-h743-wing-v3'&&parsed.detectedTarget!==null&&parsed.detectedTarget!=='matek-h743-wing-v3')
       throw Error('Wrong target: Cube Orange Plus or Uni-IC743 Mini HEX cannot be flashed to a Matek controller.');
     image=parsed;fileInfo={...info,sha256:hash};meta();refreshControls();status(`${info.filename} · ${image.dataBytes} image bytes · SHA-256 OK`);
@@ -152,12 +167,13 @@
     if(location.protocol==='file:')throw Error('Open the site over HTTPS or localhost to load the firmware catalog.');
     const board=selectedBoard();
     if(!supportedBoard(board))throw Error('Unsupported board');
-    const response=await fetch(new URL(MANIFESTS[board],document.baseURI),{cache:'no-store'});
+    const manifestPath=MANIFESTS[board];
+    const response=manifestPath?await fetch(new URL(manifestPath,document.baseURI),{cache:'no-store'}):null;
     // Cube's local HEX flash mode can precede the protected server release.
     // No placeholder public firmware, no fake download or broken page state.
-    if(!response.ok&&!(['cube-orange-plus','uni-ic743-mini'].includes(board)&&response.status===404))
+    if(response&&!response.ok&&!(['cube-orange-plus','uni-ic743-mini'].includes(board)&&response.status===404))
       throw Error(`HTTP ${response.status}: manifest.json`);
-    const manifest=response.ok?await response.json():{board_id:board,files:[]};
+    const manifest=response?.ok?await response.json():{board_id:board,files:[]};
     if(manifest.board_id!==board||board!==selectedBoard()||!Array.isArray(manifest.files))throw Error(tr('manifestEmpty'));
     if(window.AtlasFirmwareCatalog)manifest.files=await window.AtlasFirmwareCatalog.boardFiles(board,manifest.files);
     if(board!==selectedBoard())throw Error('Board selection changed while loading the firmware catalog.');
