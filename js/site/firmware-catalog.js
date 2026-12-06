@@ -1,7 +1,7 @@
 /* A.T.L.A.S. — metadata-only release catalogue. Firmware stays in private R2. */
 (()=>{
 'use strict';
-const targets=new Set(['matek-h743-wing-v3','cube-orange-plus','uni-ic743-mini']);
+const targets=new Set(['matek-h743-wing-v3','cube-orange-plus','uni-ic743-mini','cuav-x25-mega','tbs-lucid-h7-wing']);
 const validId=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9-]{2,90}$/.test(s);
 const validName=s=>typeof s==='string'&&/^[a-zA-Z0-9_.() +\-]{1,180}\.hex$/i.test(s);
 const valid=e=>e&&targets.has(e.board_id)&&validId(e.secure_id)&&
@@ -48,7 +48,7 @@ async function mergeSiteCatalog(data){
  return {...data,boards:data.boards.map(board=>{
   if(!targets.has(board.id))return board;
   const downloads=combine(board.id,board.downloads,newer);
-  return {...board,downloads,version:downloads[0]?.version||board.version};
+  return {...board,downloads,version:downloads[0]?.version||board.version,status:downloads.length?'available':board.status};
  })};
 }
 async function boardFiles(board,files){return combine(board,files,await remote());}
