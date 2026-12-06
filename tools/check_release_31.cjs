@@ -121,7 +121,9 @@ assert.equal(catalog.project.release_names['3.1'],'A.T.L.A.S-G.L.O.B.A.L');asser
 // the cards of the boards (home page and configurator) describe the version that is chosen: every named release has its own text, and the text of a board names none
 const latest=catalog.project.latest_release;
 for(const board of catalog.boards){
- for(const v of Object.keys(catalog.project.release_names))for(const lang of ['ru','uk','en'])assert.ok(board.version_descriptions?.[v]?.[lang]?.includes('Release '+v),`${board.id}: a ${lang} text of release ${v}`);
+ // X25 MEGA and TBS Lucid are introduced in 3.1; do not fabricate prior release histories.
+ const versions=['cuav-x25-mega','tbs-lucid-h7-wing'].includes(board.id)?[latest]:Object.keys(catalog.project.release_names);
+ for(const v of versions)for(const lang of ['ru','uk','en'])assert.ok(board.version_descriptions?.[v]?.[lang]?.includes('Release '+v),`${board.id}: a ${lang} text of release ${v}`);
  for(const key of ['description','description_uk','description_en'])assert.ok(board[key]&&!/Release \d/.test(board[key]),`${board.id} ${key} names no release: it stands in for versions without a text`);
 }
 // the configurator without a board speaks of the newest release too
