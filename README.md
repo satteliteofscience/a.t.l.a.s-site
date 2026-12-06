@@ -6,7 +6,7 @@
 
 **Independent ArduPlane 4.7.3 Release 3.1 · A.T.L.A.S-G.L.O.B.A.L · Browser-based configurator · Flight-controller tooling**
 
-![Status](https://img.shields.io/badge/CHANNEL-RELEASE%202.2-86ac64?style=flat-square&labelColor=152010)
+![Status](https://img.shields.io/badge/CHANNEL-RELEASE%203.1-86ac64?style=flat-square&labelColor=152010)
 ![Base](https://img.shields.io/badge/ARDUPLANE-4.7.3-b7c56b?style=flat-square&labelColor=152010)
 ![Languages](https://img.shields.io/badge/LANG-RU%20%7C%20UA%20%7C%20EN-dbc980?style=flat-square&labelColor=152010)
 ![License](https://img.shields.io/badge/FIRMWARE-GPLv3--or--later-90ac64?style=flat-square&labelColor=152010)
