@@ -219,3 +219,22 @@ body{font-family:'IBM Plex Sans',Arial,sans-serif;font-size:16px;letter-spacing:
 @media(max-width:560px){.board-version-list .board-version-option{min-height:50px;padding:8px 10px;gap:8px}.board-version-list .board-version-number{font-size:18px}.board-version-date{display:none}}
 /* hash links: the landing page has no sticky header, so a section lands with its first label --anchor-gap below the top edge */
 .metrics{scroll-margin-top:20px}.safety-block{scroll-margin-top:24px}
+
+/* A.T.L.A.S. horizontal controller carousel — responsive snapping, soft edge shadows. */
+.board-carousel{position:relative;isolation:isolate}
+.board-carousel::before,.board-carousel::after{content:"";position:absolute;top:0;bottom:12px;width:64px;z-index:1;pointer-events:none;transition:opacity .2s}
+.board-carousel::before{left:0;background:linear-gradient(90deg,#0c1309eb,transparent)}
+.board-carousel::after{right:0;background:linear-gradient(270deg,#0c1309eb,transparent)}
+.board-carousel.is-static::before,.board-carousel.is-static::after{opacity:0}
+.board-carousel .board-grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:6px;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#647c61 #101b18;padding:8px 6px 18px;min-width:0}
+.board-carousel .board-card{flex:0 0 calc((100% - 40px)/3);min-width:0;scroll-snap-align:start;box-shadow:0 10px 25px #0005,0 0 0 1px #ffffff0a}
+.board-carousel .empty-state{flex:1}
+.board-carousel-arrow{position:absolute;z-index:2;top:46%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:67px;border:1px solid #8ba27180;border-radius:10px;background:linear-gradient(145deg,#294138ef,#15231ff5);color:#f4e6a3;box-shadow:0 8px 30px #000a,inset 0 1px 0 #ffffff24;font:700 40px/1 'IBM Plex Mono',monospace;transition:background .2s,box-shadow .2s,opacity .2s,border-color .2s}
+.board-carousel-prev{left:5px}.board-carousel-next{right:5px}
+.board-carousel-arrow:hover:not(:disabled){background:linear-gradient(145deg,#3e5b4b,#20342d);border-color:#edd88d;box-shadow:0 8px 28px #000b,0 0 20px #f0d36d50,inset 0 1px 0 #ffffff36}
+.board-carousel-arrow:focus-visible{outline:2px solid #eed680;outline-offset:3px}
+.board-carousel-arrow:disabled{opacity:0;pointer-events:none}
+.board-carousel.is-static .board-grid{scroll-snap-type:none}
+@media(max-width:1090px){.board-carousel .board-card{flex-basis:calc((100% - 26px)/2)}}
+@media(max-width:800px){.board-carousel .board-card{flex-basis:calc(100% - 12px)}.board-carousel-arrow{height:54px;width:38px;font-size:34px}}
+@media(prefers-reduced-motion:reduce){.board-carousel .board-grid{scroll-behavior:auto}.board-carousel-arrow{transition:none}}
