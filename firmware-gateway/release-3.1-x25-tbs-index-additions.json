@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "builds": {
+    "cuav-x25-mega-release-3-1": {
+      "channel": "release",
+      "board_id": "cuav-x25-mega",
+      "object_key": "release/cuav-x25-mega-release-3-1.hex",
+      "filename": "ATLAS-CUAV-X25-MEGA-release-3.1.hex",
+      "sha256": "647aae74265120ae2fd3d65bb1556eaf89e9cee36987b9ae52eadc85845a39f3",
+      "version": "3.1",
+      "bytes": 4886344,
+      "timestamp": 1796546160,
+      "label": "A.T.L.A.S. Release 3.1 · ArduPlane 4.7.3 · CUAV X25 MEGA",
+      "published": false
+    },
+    "tbs-lucid-h7-wing-release-3-1": {
+      "channel": "release",
+      "board_id": "tbs-lucid-h7-wing",
+      "object_key": "release/tbs-lucid-h7-wing-release-3-1.hex",
+      "filename": "ATLAS-TBS-LUCID-H7-WING-release-3.1.hex",
+      "sha256": "b5e64e2ae28d70c33a5345d82777243ee2d9a5886c85edf454332232dad03986",
+      "version": "3.1",
+      "bytes": 4772104,
+      "timestamp": 1796546160,
+      "label": "A.T.L.A.S. Release 3.1 · ArduPlane 4.7.3 · TBS Lucid H7 Wing 12S",
+      "published": false
+    }
+  }
+}
