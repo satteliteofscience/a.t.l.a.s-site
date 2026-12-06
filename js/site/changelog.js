@@ -75,7 +75,7 @@ function render(){
   window.dispatchEvent(new CustomEvent('atlas:languagechange',{detail:{lang}}));
   $('chHome').textContent=u.home;
   $('chConfigurator').textContent=u.config;
-  $('chApiPlugin').textContent=({ru:'API Плагин',uk:'API Плагін',en:'API Plugin'})[lang];
+  $('chApiPlugin').textContent=({ru:'A.T.L.A.S DLC',uk:'A.T.L.A.S DLC',en:'A.T.L.A.S DLC'})[lang];
   $('chDownloads').textContent=u.builds;
   $('chTitle').textContent=u.title;
   $('chIntro').textContent=({ru:'История A.T.L.A.S.: изменения 3.1 относительно 3.0, изменения 3.0 относительно 2.2, изменения 2.2 относительно 2.1, исправления 2.1 относительно 2.0, обновление 2.0 относительно 1.2, предыдущие версии — отдельными разделами.',uk:'Історія A.T.L.A.S.: зміни 3.1 відносно 3.0, зміни 3.0 відносно 2.2, зміни 2.2 відносно 2.1, виправлення 2.1 відносно 2.0, оновлення 2.0 відносно 1.2, попередні версії — окремими розділами.',en:'A.T.L.A.S. history: changes 3.1 compared with 3.0, changes 3.0 compared with 2.2, changes 2.2 compared with 2.1, fixes 2.1 compared with 2.0, update 2.0 compared with 1.2; earlier versions have separate sections.'})[lang];
