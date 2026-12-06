@@ -208,6 +208,48 @@
           "en": "A.T.L.A.S Release 3.1 · A.T.L.A.S-G.L.O.B.A.L for Matek H743-WING V3 (STM32H743). Experimental: in flight without GPS with NOAID_WIND on, the guidance also uses the dead-reckoning wind (AUTO, RTL, GUIDED, LOITER). Added: carrying the wind over from a GPS leg (off by default) and the dead-reckoning wind on the OSD. ArduPlane 4.7.3 base. Built only for Matek H743-WING V3; back up parameters before flashing."
         }
       }
+    },
+    {
+      "id": "cuav-x25-mega",
+      "name": "CUAV X25 MEGA",
+      "family": "CUAV / X25 MEGA",
+      "description": "A.T.L.A.S. Release 3.1 для CUAV X25 MEGA на базе ArduPlane 4.7.3. Экспериментальные алгоритмы EKF3 NOAID и оценки ветра. Сборка только для соответствующей платы; перед прошивкой сохрани параметры и подготовь восстановление загрузчика.",
+      "status": "planned",
+      "target": "CUAV-X25-MEGA — STM32H743",
+      "version": "3.1",
+      "downloads": [],
+      "description_uk": "A.T.L.A.S. Release 3.1 для CUAV X25 MEGA на базі ArduPlane 4.7.3. Експериментальні алгоритми EKF3 NOAID та оцінки вітру. Збірка лише для відповідної плати; перед записом збережи параметри та підготуй відновлення завантажувача.",
+      "description_en": "A.T.L.A.S. Release 3.1 for CUAV X25 MEGA, based on ArduPlane 4.7.3. Experimental EKF3 NOAID and wind-estimation algorithms. Use only on the exact board; back up parameters and prepare bootloader recovery before flashing.",
+      "target_uk": "CUAV-X25-MEGA — STM32H743",
+      "target_en": "CUAV-X25-MEGA — STM32H743",
+      "version_descriptions": {
+        "3.1": {
+          "ru": "A.T.L.A.S. Release 3.1 для CUAV X25 MEGA на базе ArduPlane 4.7.3. Экспериментальные алгоритмы EKF3 NOAID и оценки ветра. Сборка только для соответствующей платы; перед прошивкой сохрани параметры и подготовь восстановление загрузчика.",
+          "uk": "A.T.L.A.S. Release 3.1 для CUAV X25 MEGA на базі ArduPlane 4.7.3. Експериментальні алгоритми EKF3 NOAID та оцінки вітру. Збірка лише для відповідної плати; перед записом збережи параметри та підготуй відновлення завантажувача.",
+          "en": "A.T.L.A.S. Release 3.1 for CUAV X25 MEGA, based on ArduPlane 4.7.3. Experimental EKF3 NOAID and wind-estimation algorithms. Use only on the exact board; back up parameters and prepare bootloader recovery before flashing."
+        }
+      }
+    },
+    {
+      "id": "tbs-lucid-h7-wing",
+      "name": "TBS Lucid H7 Wing 12S",
+      "family": "TBS / Lucid H7 Wing",
+      "description": "A.T.L.A.S. Release 3.1 для TBS Lucid H7 Wing 12S на базе ArduPlane 4.7.3. Экспериментальные алгоритмы EKF3 NOAID и оценки ветра. Сборка только для соответствующей платы; перед прошивкой сохрани параметры и подготовь восстановление загрузчика.",
+      "status": "planned",
+      "target": "TBS_LUCID_H7_WING — STM32H743",
+      "version": "3.1",
+      "downloads": [],
+      "description_uk": "A.T.L.A.S. Release 3.1 для TBS Lucid H7 Wing 12S на базі ArduPlane 4.7.3. Експериментальні алгоритми EKF3 NOAID та оцінки вітру. Збірка лише для відповідної плати; перед записом збережи параметри та підготуй відновлення завантажувача.",
+      "description_en": "A.T.L.A.S. Release 3.1 for TBS Lucid H7 Wing 12S, based on ArduPlane 4.7.3. Experimental EKF3 NOAID and wind-estimation algorithms. Use only on the exact board; back up parameters and prepare bootloader recovery before flashing.",
+      "target_uk": "TBS_LUCID_H7_WING — STM32H743",
+      "target_en": "TBS_LUCID_H7_WING — STM32H743",
+      "version_descriptions": {
+        "3.1": {
+          "ru": "A.T.L.A.S. Release 3.1 для TBS Lucid H7 Wing 12S на базе ArduPlane 4.7.3. Экспериментальные алгоритмы EKF3 NOAID и оценки ветра. Сборка только для соответствующей платы; перед прошивкой сохрани параметры и подготовь восстановление загрузчика.",
+          "uk": "A.T.L.A.S. Release 3.1 для TBS Lucid H7 Wing 12S на базі ArduPlane 4.7.3. Експериментальні алгоритми EKF3 NOAID та оцінки вітру. Збірка лише для відповідної плати; перед записом збережи параметри та підготуй відновлення завантажувача.",
+          "en": "A.T.L.A.S. Release 3.1 for TBS Lucid H7 Wing 12S, based on ArduPlane 4.7.3. Experimental EKF3 NOAID and wind-estimation algorithms. Use only on the exact board; back up parameters and prepare bootloader recovery before flashing."
+        }
+      }
     }
   ]
 }
