@@ -33,8 +33,8 @@ assert.ok(panelSection.indexOf('data-panel-copy="downloadNote"')>panelSection.in
 assert.ok(panelSection.indexOf('data-panel-copy="unsigned"')>panelSection.indexOf('<details')&&panelSection.indexOf('data-panel-copy="unsigned"')<panelSection.indexOf('<ol class="api-panel-steps">'),'the full notice opens the guide');
 assert.ok(panelSection.includes('data-panel-copy="ahrs"'),'the EKF3 NoAID/DCM tab is described');
 // quick-access bar: "API Плагин" stands right after the configurator in the desktop bar and in the burger menu and points at the panel section
-const apiNavLink='<a class="nav-console-link" href="configurator.html">Конфигуратор ↗</a><a class="nav-console-link" href="#api-panel">API Плагин</a>';
-assert.equal(html.split(apiNavLink).length-1,2,'the desktop bar and the burger menu both carry the API Плагин link right after the configurator');
+const apiNavLink='<a class="nav-console-link" href="configurator.html">Конфигуратор ↗</a><a class="nav-console-link" href="#api-panel">A.T.L.A.S DLC</a>';
+assert.equal(html.split(apiNavLink).length-1,2,'the desktop bar and the burger menu both carry the A.T.L.A.S DLC link right after the configurator');
 const i18nSource=fs.readFileSync('js/site/i18n.js','utf8');
 assert.ok(i18nSource.includes('"API Плагин": "API Плагін",')&&i18nSource.includes('"API Плагин": "API Plugin",'),'the label is translated to Ukrainian and English');
 // ten links + language switch + Releases button need about 1540 px: the burger menu takes over below that, and the header uses the full width up to about 1860 px
