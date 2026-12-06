@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* A.T.L.A.S. — prepare and merge a firmware release for the private R2 bucket (metadata only; the HEX never enters this repository).
  *
- *   node tools/r2_publish_release.cjs prepare --version 2.2 --matek F.hex --cube F.hex --uni F.hex [--out DIR] [--publish]
+ *   node tools/r2_publish_release.cjs prepare --version 2.2 --matek F.hex --cube F.hex --uni F.hex --x25 F.hex --tbs F.hex [--out DIR] [--publish]
  *       Validates each Intel HEX exactly like the configurator does (contiguous image from 0x08000000, bootloader included, board marker),
  *       computes SHA-256 / bytes / timestamp and writes release-<version>-index-additions.json and r2-upload-<version>.ps1 into DIR
  *       (default firmware-gateway/release-<version>). Entries are "published": false unless --publish is given.
@@ -22,7 +22,9 @@ const baseOf=v=>BASE_BY_VERSION[String(v)]||'4.7.2';
 const BOARDS=Object.freeze({
  matek:{board_id:'matek-h743-wing-v3',slug:'matek-h743-v3',file:'Matek-H743-V3',title:'Matek H743-WING V3',marker:'matek-h743-wing-v3',markerRequired:false},
  cube:{board_id:'cube-orange-plus',slug:'cube-orange-plus',file:'Cube-Orange-Plus',title:'Cube Orange Plus',marker:'cube-orange-plus',markerRequired:true},
- uni:{board_id:'uni-ic743-mini',slug:'uni-ic743-mini',file:'Uni-IC743-Mini',title:'Uni-IC743 Mini',marker:'uni-ic743-mini',markerRequired:true}
+ uni:{board_id:'uni-ic743-mini',slug:'uni-ic743-mini',file:'Uni-IC743-Mini',title:'Uni-IC743 Mini',marker:'uni-ic743-mini',markerRequired:true},
+ x25:{board_id:'cuav-x25-mega',slug:'cuav-x25-mega',file:'CUAV-X25-MEGA',title:'CUAV X25 MEGA',marker:'cuav-x25-mega',markerRequired:true},
+ tbs:{board_id:'tbs-lucid-h7-wing',slug:'tbs-lucid-h7-wing',file:'TBS-LUCID-H7-WING',title:'TBS Lucid H7 Wing 12S',marker:'tbs-lucid-h7-wing',markerRequired:true}
 });
 const ID=/^[a-z0-9][a-z0-9-]{2,90}$/,KEY=/^([a-z0-9-]+\/)+[a-zA-Z0-9_.-]+\.hex$/,NAMEOK=/^[a-zA-Z0-9_.() +\-]{1,180}\.hex$/i,SHA=/^[a-f0-9]{64}$/;
 
@@ -122,7 +124,7 @@ function main(argv){
    builds[buildId(kind,version)]=entry;rows.push({object_key:entry.object_key,path:file});
    console.log(`${BOARDS[kind].title}: ${entry.filename}  ${info.bytes} bytes  image ${info.image_bytes}  ${info.address_start}..${info.address_end_exclusive}  marker ${info.marker??'none'}  sha256 ${info.sha256}`);
   }
-  if(!rows.length)throw Error('Give at least one of --matek, --cube, --uni');
+  if(!rows.length)throw Error('Give at least one of --matek, --cube, --uni, --x25, --tbs');
   const dir=path.resolve(String(a.out||path.join(ROOT,'firmware-gateway',`release-${version}`)));
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,`release-${version}-index-additions.json`),JSON.stringify({schema:1,note:`Real values for release ${version}. Merge into the CURRENT private _internal/firmware-index.json with: node tools/r2_publish_release.cjs merge`,builds},null,2)+'\n');
