@@ -182,6 +182,44 @@
     return card;
   }
 
+
+  const boardCarousel=el('boardCarousel'), boardTrack=el('boardGrid');
+  const boardPrev=el('boardPrev'), boardNext=el('boardNext');
+  function updateBoardArrows(){
+    const max=Math.max(0,boardTrack.scrollWidth-boardTrack.clientWidth);
+    const overflow=max>3;
+    boardCarousel.classList.toggle('is-static',!overflow);
+    boardPrev.disabled=!overflow||boardTrack.scrollLeft<=2;
+    boardNext.disabled=!overflow||boardTrack.scrollLeft>=max-2;
+  }
+  function moveBoardCards(direction){
+    const card=boardTrack.querySelector('.board-card');
+    const step=card?card.getBoundingClientRect().width+14:Math.max(200,boardTrack.clientWidth*.8);
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    boardTrack.scrollBy({left:direction*step,behavior:reduce?'auto':'smooth'});
+  }
+  function carouselLanguage(){
+    const lang=window.AtlasI18n?.lang||'ru';
+    const labels={
+      ru:['Платформы A.T.L.A.S.','Прокручиваемые карточки контроллеров','Предыдущие контроллеры','Следующие контроллеры'],
+      uk:['Платформи A.T.L.A.S.','Картки контролерів із прокруткою','Попередні контролери','Наступні контролери'],
+      en:['A.T.L.A.S. platforms','Scrollable controller cards','Previous controllers','Next controllers']
+    }[lang]||['Платформы A.T.L.A.S.','Прокручиваемые карточки контроллеров','Предыдущие контроллеры','Следующие контроллеры'];
+    boardCarousel.setAttribute('aria-label',labels[0]);
+    boardTrack.setAttribute('aria-label',labels[1]);
+    boardPrev.setAttribute('aria-label',labels[2]);
+    boardNext.setAttribute('aria-label',labels[3]);
+  }
+  boardPrev.addEventListener('click',()=>moveBoardCards(-1));
+  boardNext.addEventListener('click',()=>moveBoardCards(1));
+  boardTrack.addEventListener('scroll',updateBoardArrows,{passive:true});
+  boardTrack.addEventListener('keydown',event=>{
+    if(event.target!==boardTrack||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();moveBoardCards(event.key==='ArrowLeft'?-1:1);
+  });
+  window.addEventListener('resize',updateBoardArrows);
+  carouselLanguage();
+
   function renderBoards() {
     const grid = el('boardGrid');
     if (!state.data) return;
@@ -209,6 +247,7 @@
       return haystack.includes(state.query);
     });
     grid.replaceChildren(...filtered.map(renderCard));
+    requestAnimationFrame(updateBoardArrows);
     if (!filtered.length) grid.append($('div', 'empty-state', ''));
     if (!filtered.length) {
       const empty = grid.firstChild;
@@ -269,10 +308,10 @@
   }
 
   el('boardSearch').addEventListener('input', (event) => {
-    state.query = event.target.value.trim().toLocaleLowerCase('ru'); renderBoards();
+    state.query = event.target.value.trim().toLocaleLowerCase('ru'); boardTrack.scrollLeft=0; renderBoards();
   });
   document.querySelectorAll('.filter-chip').forEach(button => button.addEventListener('click', () => {
-    state.filter = button.dataset.filter;
+    state.filter = button.dataset.filter; boardTrack.scrollLeft=0;
     document.querySelectorAll('.filter-chip').forEach(chip => {
       const active = chip === button; chip.classList.toggle('is-active', active); chip.setAttribute('aria-pressed', String(active));
     });
@@ -289,7 +328,7 @@
     el('mobileNav').hidden = true; menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', tr('Открыть меню'));
   }));
   window.addEventListener('atlas:languagechange', () => {
-    renderBoards();
+    carouselLanguage(); renderBoards();
     if (state.data) bindPublicCatalog(state.data);
   });
   el('copyrightYear').textContent = new Date().getFullYear();
