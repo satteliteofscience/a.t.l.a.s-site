@@ -16,7 +16,7 @@
 </div>
 
 > [!IMPORTANT]
-> **A.T.L.A.S. Release 3.1 (A.T.L.A.S-G.L.O.B.A.L) is published per board as each build is verified: Matek H743-WING V3, Cube Orange Plus and Uni-IC743 Mini.** Select the exact hardware revision, back up existing parameters and remove the propeller for bench configuration. GPS-denied navigation can accumulate position drift; verify sensor health, failsafes and aircraft-specific settings before flight.
+> **A.T.L.A.S. Release 3.1 (A.T.L.A.S-G.L.O.B.A.L) is published per board as each build is verified: Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA and TBS Lucid H7 Wing 12S.** Select the exact hardware revision, back up existing parameters and remove the propeller for bench configuration. GPS-denied navigation can accumulate position drift; verify sensor health, failsafes and aircraft-specific settings before flight.
 
 ## What is A.T.L.A.S.?
 
