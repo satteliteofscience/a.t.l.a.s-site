@@ -18,8 +18,10 @@ for(const name of ['Matek H743-WING V3','Cube Orange Plus','Uni-IC743 Mini']){
  assert.ok(og && og[1].includes(name),'social preview must name '+name);
 }
 assert.match(home,/проверены по формату и контрольным суммам; это не заменяет испытаний на конкретном контроллере/,'homepage must not overstate verification: format/checksum checks do not replace hardware testing');
-assert.ok(translations.includes('PIN-protected builds for Matek H743-WING V3, Cube Orange Plus and Uni-IC743 Mini are published in the catalog'));
-assert.ok(translations.includes('Захищені збірки для Matek H743-WING V3, Cube Orange Plus та Uni-IC743 Mini публікуються в каталозі'));
+for(const t of ['PIN-protected builds for Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA and TBS Lucid H7 Wing 12S are published in the catalog','Захищені збірки для Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA і TBS Lucid H7 Wing 12S публікуються в каталозі','Separate PIN-protected builds for five boards are available in the catalog','У каталозі доступні окремі захищені PIN-збірки для п’яти плат'])assert.ok(translations.includes(t),'translation: '+t);
+// releases.json carries only the 1.0 files; the newer builds (all five boards have 3.1) come from the private catalogue through firmware-catalog.js
+assert.equal(catalog.boards.length,5,'the five-board sentence of the homepage matches the catalogue');
+for(const b of catalog.boards)assert.ok(read('js/site/firmware-catalog.js').includes("'"+b.id+"'"),'the published catalogue accepts '+b.id);
 assert.ok(app.includes('plannedChip.hidden=!hasPlanned'),'hide empty Planned filter only while no future builds exist');
 assert.ok(css.includes('.filter-chip[hidden]{display:none!important}'),'hidden filter must be invisible');
 assert.ok(gate.includes("method:'POST'")&&gate.includes("JSON.stringify({pin})"),'PIN authorization must be preserved');
@@ -79,5 +81,5 @@ async function checkPinConfigRetry(){
 (async()=>{
  await checkCatalogRecovery();
  await checkPinConfigRetry();
- console.log('PASS: 3-board homepage metadata and translation, cached firmware cards during outages, planned-filter cleanup, PIN gateway retry and integrity guards.');
+ console.log('PASS: five-board homepage metadata and translation,cached firmware cards during outages, planned-filter cleanup, PIN gateway retry and integrity guards.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

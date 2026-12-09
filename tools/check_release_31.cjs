@@ -95,40 +95,15 @@ assert.ok(/Функция экспериментальная/.test(w30.ru.join('
 const page=read('changelog.html'),log=read('js/site/changelog.js');
 const scripts=[...page.matchAll(/<script src="([^"?]+)/g)].map(m=>m[1]);
 assert.ok(scripts.indexOf('data/changelog/3.1.js')>scripts.indexOf('data/changelog/3.0.js'));assert.ok(scripts.indexOf('data/changelog/3.1.js')<scripts.indexOf('js/site/changelog.js'));
-assert.match(log,/const releases=\[window\.AtlasRelease31,window\.AtlasRelease30,/);
-assert.match(log,/release-\(1-\[012\]\|2-\[012\]\|3-\[01\]\)/,'#release-3-1 opens its section');
-assert.ok(page.indexOf('id="ch31Title"')>0&&page.indexOf('id="ch31Title"')<page.indexOf('ch-legacy-intro'),'the 3.1 banner is the newest');
+assert.match(log,/const releases=\[window\.AtlasRelease40,window\.AtlasRelease31,window\.AtlasRelease30,/);
+assert.match(log,/release-\(1-\[012\]\|2-\[012\]\|3-\[01\]\|4-0\)/,'#release-3-1 opens its section');
+assert.ok(page.indexOf('id="ch31Title"')>page.indexOf('ch-legacy-intro')&&page.indexOf('id="ch31Title"')<page.indexOf('id="ch30Title"'),'since 4.0 the 3.1 banner sits first among the earlier demonstrations');
 assert.ok(page.includes('href="#release-3-1"')&&page.includes('id="ch31Warn"'),'the banner links the 3.1 section and carries the warning');
-for(const t of ['ЭКСПЕРИМЕНТАЛЬНАЯ ФУНКЦИЯ','ЕКСПЕРИМЕНТАЛЬНА ФУНКЦІЯ','EXPERIMENTAL FUNCTION','ОБНОВЛЕНИЕ 3.1 · ЭКСПЕРИМЕНТАЛЬНО','UPDATE 3.1 · EXPERIMENTAL','Release 3.1 · Разработка','Release 3.1 · Розробка','Release 3.1 · Developed','изменения 3.1 относительно 3.0','зміни 3.1 відносно 3.0','changes 3.1 compared with 3.0'])assert.ok(log.includes(t),t);
+for(const t of ['ЭКСПЕРИМЕНТАЛЬНАЯ ФУНКЦИЯ','ЕКСПЕРИМЕНТАЛЬНА ФУНКЦІЯ','EXPERIMENTAL FUNCTION','ОБНОВЛЕНИЕ 3.1 · ЭКСПЕРИМЕНТАЛЬНО','UPDATE 3.1 · EXPERIMENTAL','изменения 3.1 относительно 3.0','зміни 3.1 відносно 3.0','changes 3.1 compared with 3.0'])assert.ok(log.includes(t),t);
 assert.ok(log.includes("release.version==='3.1'")&&log.includes("'ch-experimental'"),'the 3.1 section opens with the experimental notice');
 assert.ok(log.includes('release.knownIssue?.[lang]')&&log.indexOf('release.knownIssue')<log.indexOf("release.version==='3.1'"),'the known issue is shown above the experimental notice and the entries');
 assert.ok(/\.ch-experimental\{/.test(read('css/release30.css'))&&/\.ch31-warn\{/.test(read('css/release30.css')),'the styles of the notice');
-// the current-release labels
-const config=read('configurator.html'),code=read('js/configurator/configurator.js'),meta=read('js/site/page-meta.js'),home=read('index.html'),i18n=read('js/site/i18n.js');
-assert.match(config,/CONFIGURATOR 3\.1/);assert.ok(!/CONFIGURATOR (2|3)\.0|КОНФИГУРАТОР (2|3)\.0|КОНФІГУРАТОР (2|3)\.0/.test(config+code),'no older configurator label');
-assert.ok(code.includes("experimental:'КОНФІГУРАТОР 3.1'")&&code.includes("experimental:'КОНФИГУРАТОР 3.1'")&&code.includes("experimental:'CONFIGURATOR 3.1'"));
-for(const t of ['Конфигуратор A.T.L.A.S. 3.1','Конфігуратор A.T.L.A.S. 3.1','Configurator A.T.L.A.S. 3.1','Release 3.1 A.T.L.A.S-G.L.O.B.A.L'])assert.ok(meta.includes(t),t);
-assert.ok(!/Release (2\.[012]|3\.0)|конфигуратор (2\.[012]|3\.0)|Configurator (2\.[012]|3\.0)|Конфигуратор A\.T\.L\.A\.S\. (2\.[012]|3\.0)/.test(meta),'no older label in the page metadata');
-for(const html of ['index.html','configurator.html','changelog.html','faq.html'])assert.ok(read(html).includes('js/site/page-meta.js?v=release-3.1'),'metadata cache refreshed: '+html);
-for(const t of ['RELEASE 3.1 · A.T.L.A.S-G.L.O.B.A.L','Release <span>3.1</span>','Актуальная версия A.T.L.A.S. — 3.1','Release 3.1 A.T.L.A.S-G.L.O.B.A.L by Oleksandr'])assert.ok(home.includes(t),t);
-assert.ok(!/Release (2\.[012]|3\.0)|RELEASE (2\.[012]|3\.0)/.test(home),'home page has no older label');
-assert.ok(home.includes('GPL-3.0-or-later'),'the license name is untouched');
-assert.ok(i18n.includes('Актуальная версия A.T.L.A.S. — 3.1')&&i18n.includes('Core A.T.L.A.S. 3.1 features.')&&!/Release (2\.[012]|3\.0) A\.T\.L\.A\.S-G/.test(i18n),'translations follow the home page');
-assert.ok(/faq\.js\?v=release-3\.1/.test(read('faq.html'))&&/i18n\.js\?v=release-3\.1/.test(home));
-const catalog=JSON.parse(read('data/releases.json'));
-assert.equal(catalog.project.latest_release,'3.1','the newest release is announced; a card stays "coming soon" until its HEX is published');
-assert.equal(catalog.project.release_names['3.1'],'A.T.L.A.S-G.L.O.B.A.L');assert.equal(catalog.project.release_names['3.0'],'A.T.L.A.S-G.L.O.B.A.L');
-// the cards of the boards (home page and configurator) describe the version that is chosen: every named release has its own text, and the text of a board names none
-const latest=catalog.project.latest_release;
-for(const board of catalog.boards){
- // X25 MEGA and TBS Lucid are introduced in 3.1; do not fabricate prior release histories.
- const versions=['cuav-x25-mega','tbs-lucid-h7-wing'].includes(board.id)?[latest]:Object.keys(catalog.project.release_names);
- for(const v of versions)for(const lang of ['ru','uk','en'])assert.ok(board.version_descriptions?.[v]?.[lang]?.includes('Release '+v),`${board.id}: a ${lang} text of release ${v}`);
- for(const key of ['description','description_uk','description_en'])assert.ok(board[key]&&!/Release \d/.test(board[key]),`${board.id} ${key} names no release: it stands in for versions without a text`);
-}
-// the configurator without a board speaks of the newest release too
-assert.ok(code.includes(`toast('A.T.L.A.S. Control Center · Release ${latest} A.T.L.A.S-G.L.O.B.A.L')`),'the start message of the configurator');
-assert.ok(read('js/configurator/dfu-ui.js').includes(`const ANNOUNCED_RELEASE='${latest}';`),'the release announced as coming soon in the DFU list');
+// the labels of the current release are checked by check_release_40.cjs
 // the wind FAQ: a category in three languages and the questions that users ask (FBWA, OSD, which modes, what to pick, when it hurts)
 const faqWin={};vm.runInNewContext(read('data/faq-20.js'),{window:faqWin});
 const ui=faqWin.AtlasFaqUi,items=faqWin.AtlasFaq20;

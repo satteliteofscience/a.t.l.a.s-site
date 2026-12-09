@@ -5,13 +5,14 @@
     "repository_url": "https://github.com/satteliteofscience/a.t.l.a.s-site",
     "issues_url": "https://github.com/satteliteofscience/a.t.l.a.s-site/issues",
     "release_channel": "release",
-    "latest_release": "3.1",
+    "latest_release": "4.0",
     "release_names": {
       "2.0": "A.T.L.A.S-G.L.O.B.A.L",
       "2.1": "A.T.L.A.S-G.L.O.B.A.L",
       "2.2": "A.T.L.A.S-G.L.O.B.A.L",
       "3.0": "A.T.L.A.S-G.L.O.B.A.L",
-      "3.1": "A.T.L.A.S-G.L.O.B.A.L"
+      "3.1": "A.T.L.A.S-G.L.O.B.A.L",
+      "4.0": "A.T.L.A.S-G.L.O.B.A.L"
     }
   },
   "boards": [
@@ -77,6 +78,11 @@
           "ru": "A.T.L.A.S Release 3.1 · A.T.L.A.S-G.L.O.B.A.L для Cube Orange Plus (STM32H757). Экспериментально: в полёте без GPS при включённом NOAID_WIND ветер счисления учитывает и наведение (AUTO, RTL, GUIDED, LOITER). Добавлены перенос ветра из участка с GPS (по умолчанию выключен) и ветер счисления на OSD. База ArduPlane 4.7.3. Сборка только для Cube Orange Plus; перед записью сохрани параметры.",
           "uk": "A.T.L.A.S Release 3.1 · A.T.L.A.S-G.L.O.B.A.L для Cube Orange Plus (STM32H757). Експериментально: у польоті без GPS за ввімкненого NOAID_WIND вітер лічби враховує й наведення (AUTO, RTL, GUIDED, LOITER). Додано перенесення вітру з ділянки з GPS (за замовчуванням вимкнене) та вітер лічби на OSD. База ArduPlane 4.7.3. Збірка лише для Cube Orange Plus; перед записом збережи параметри.",
           "en": "A.T.L.A.S Release 3.1 · A.T.L.A.S-G.L.O.B.A.L for Cube Orange Plus (STM32H757). Experimental: in flight without GPS with NOAID_WIND on, the guidance also uses the dead-reckoning wind (AUTO, RTL, GUIDED, LOITER). Added: carrying the wind over from a GPS leg (off by default) and the dead-reckoning wind on the OSD. ArduPlane 4.7.3 base. Built only for Cube Orange Plus; back up parameters before flashing."
+        },
+        "4.0": {
+          "ru": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L для Cube Orange Plus (STM32H757). EKF3 NoAID: точнее горизонт без GPS (NOAID_VMODEL) и восстановление горизонта и курса после бешеного вращения (NOAID_TILT_REC); оба включены по умолчанию и переключаются в полёте. Плюс переход на исправный IMU, пуск без ложных подтверждений от стука на земле и быстрый возврат горизонта после серий бочек; перед выпуском 761 полёт SITL (421 час). Проверено только в SITL. База ArduPlane 4.7.3. Сборка только для Cube Orange Plus; перед записью сохрани параметры.",
+          "uk": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L для Cube Orange Plus (STM32H757). EKF3 NoAID: точніший горизонт без GPS (NOAID_VMODEL) і відновлення горизонту й курсу після шаленого обертання (NOAID_TILT_REC); обидва ввімкнені за замовчуванням і перемикаються в польоті. Плюс перехід на справний IMU, пуск без хибних підтверджень від стукоту на землі та швидке повернення горизонту після серій бочок; перед випуском 761 політ SITL (421 година). Перевірено лише в SITL. База ArduPlane 4.7.3. Збірка лише для Cube Orange Plus; перед записом збережи параметри.",
+          "en": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L for Cube Orange Plus (STM32H757). EKF3 NoAID: a more accurate horizon without GPS (NOAID_VMODEL) and recovery of the horizon and heading after a violent spin (NOAID_TILT_REC); both are on by default and switch in flight. Plus the move to the healthy IMU, a launch not falsely confirmed by knocks on the ground and a faster return of the horizon after series of rolls; before the release 761 SITL flights (421 hours). Tested in SITL only. ArduPlane 4.7.3 base. Built only for Cube Orange Plus; back up parameters before flashing."
         }
       }
     },
@@ -142,6 +148,11 @@
           "ru": "A.T.L.A.S Release 3.1 · A.T.L.A.S-G.L.O.B.A.L для Uni-IC743 Mini (STM32H743). Экспериментально: в полёте без GPS при включённом NOAID_WIND ветер счисления учитывает и наведение (AUTO, RTL, GUIDED, LOITER). Добавлены перенос ветра из участка с GPS (по умолчанию выключен) и ветер счисления на OSD. База ArduPlane 4.7.3. Сборка только для Uni-IC743 Mini; перед записью сохрани параметры.",
           "uk": "A.T.L.A.S Release 3.1 · A.T.L.A.S-G.L.O.B.A.L для Uni-IC743 Mini (STM32H743). Експериментально: у польоті без GPS за ввімкненого NOAID_WIND вітер лічби враховує й наведення (AUTO, RTL, GUIDED, LOITER). Додано перенесення вітру з ділянки з GPS (за замовчуванням вимкнене) та вітер лічби на OSD. База ArduPlane 4.7.3. Збірка лише для Uni-IC743 Mini; перед записом збережи параметри.",
           "en": "A.T.L.A.S Release 3.1 · A.T.L.A.S-G.L.O.B.A.L for Uni-IC743 Mini (STM32H743). Experimental: in flight without GPS with NOAID_WIND on, the guidance also uses the dead-reckoning wind (AUTO, RTL, GUIDED, LOITER). Added: carrying the wind over from a GPS leg (off by default) and the dead-reckoning wind on the OSD. ArduPlane 4.7.3 base. Built only for Uni-IC743 Mini; back up parameters before flashing."
+        },
+        "4.0": {
+          "ru": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L для Uni-IC743 Mini (STM32H743). EKF3 NoAID: точнее горизонт без GPS (NOAID_VMODEL) и восстановление горизонта и курса после бешеного вращения (NOAID_TILT_REC); оба включены по умолчанию и переключаются в полёте. Плюс переход на исправный IMU, пуск без ложных подтверждений от стука на земле и быстрый возврат горизонта после серий бочек; перед выпуском 761 полёт SITL (421 час). Проверено только в SITL. База ArduPlane 4.7.3. Сборка только для Uni-IC743 Mini; перед записью сохрани параметры.",
+          "uk": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L для Uni-IC743 Mini (STM32H743). EKF3 NoAID: точніший горизонт без GPS (NOAID_VMODEL) і відновлення горизонту й курсу після шаленого обертання (NOAID_TILT_REC); обидва ввімкнені за замовчуванням і перемикаються в польоті. Плюс перехід на справний IMU, пуск без хибних підтверджень від стукоту на землі та швидке повернення горизонту після серій бочок; перед випуском 761 політ SITL (421 година). Перевірено лише в SITL. База ArduPlane 4.7.3. Збірка лише для Uni-IC743 Mini; перед записом збережи параметри.",
+          "en": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L for Uni-IC743 Mini (STM32H743). EKF3 NoAID: a more accurate horizon without GPS (NOAID_VMODEL) and recovery of the horizon and heading after a violent spin (NOAID_TILT_REC); both are on by default and switch in flight. Plus the move to the healthy IMU, a launch not falsely confirmed by knocks on the ground and a faster return of the horizon after series of rolls; before the release 761 SITL flights (421 hours). Tested in SITL only. ArduPlane 4.7.3 base. Built only for Uni-IC743 Mini; back up parameters before flashing."
         }
       }
     },
@@ -206,6 +217,11 @@
           "ru": "A.T.L.A.S Release 3.1 · A.T.L.A.S-G.L.O.B.A.L для Matek H743-WING V3 (STM32H743). Экспериментально: в полёте без GPS при включённом NOAID_WIND ветер счисления учитывает и наведение (AUTO, RTL, GUIDED, LOITER). Добавлены перенос ветра из участка с GPS (по умолчанию выключен) и ветер счисления на OSD. База ArduPlane 4.7.3. Сборка только для Matek H743-WING V3; перед записью сохрани параметры.",
           "uk": "A.T.L.A.S Release 3.1 · A.T.L.A.S-G.L.O.B.A.L для Matek H743-WING V3 (STM32H743). Експериментально: у польоті без GPS за ввімкненого NOAID_WIND вітер лічби враховує й наведення (AUTO, RTL, GUIDED, LOITER). Додано перенесення вітру з ділянки з GPS (за замовчуванням вимкнене) та вітер лічби на OSD. База ArduPlane 4.7.3. Збірка лише для Matek H743-WING V3; перед записом збережи параметри.",
           "en": "A.T.L.A.S Release 3.1 · A.T.L.A.S-G.L.O.B.A.L for Matek H743-WING V3 (STM32H743). Experimental: in flight without GPS with NOAID_WIND on, the guidance also uses the dead-reckoning wind (AUTO, RTL, GUIDED, LOITER). Added: carrying the wind over from a GPS leg (off by default) and the dead-reckoning wind on the OSD. ArduPlane 4.7.3 base. Built only for Matek H743-WING V3; back up parameters before flashing."
+        },
+        "4.0": {
+          "ru": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L для Matek H743-WING V3 (STM32H743). EKF3 NoAID: точнее горизонт без GPS (NOAID_VMODEL) и восстановление горизонта и курса после бешеного вращения (NOAID_TILT_REC); оба включены по умолчанию и переключаются в полёте. Плюс переход на исправный IMU, пуск без ложных подтверждений от стука на земле и быстрый возврат горизонта после серий бочек; перед выпуском 761 полёт SITL (421 час). Проверено только в SITL. База ArduPlane 4.7.3. Сборка только для Matek H743-WING V3; перед записью сохрани параметры.",
+          "uk": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L для Matek H743-WING V3 (STM32H743). EKF3 NoAID: точніший горизонт без GPS (NOAID_VMODEL) і відновлення горизонту й курсу після шаленого обертання (NOAID_TILT_REC); обидва ввімкнені за замовчуванням і перемикаються в польоті. Плюс перехід на справний IMU, пуск без хибних підтверджень від стукоту на землі та швидке повернення горизонту після серій бочок; перед випуском 761 політ SITL (421 година). Перевірено лише в SITL. База ArduPlane 4.7.3. Збірка лише для Matek H743-WING V3; перед записом збережи параметри.",
+          "en": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L for Matek H743-WING V3 (STM32H743). EKF3 NoAID: a more accurate horizon without GPS (NOAID_VMODEL) and recovery of the horizon and heading after a violent spin (NOAID_TILT_REC); both are on by default and switch in flight. Plus the move to the healthy IMU, a launch not falsely confirmed by knocks on the ground and a faster return of the horizon after series of rolls; before the release 761 SITL flights (421 hours). Tested in SITL only. ArduPlane 4.7.3 base. Built only for Matek H743-WING V3; back up parameters before flashing."
         }
       }
     },
@@ -227,6 +243,11 @@
           "ru": "A.T.L.A.S. Release 3.1 для CUAV X25 MEGA на базе ArduPlane 4.7.3. Экспериментальные алгоритмы EKF3 NOAID и оценки ветра. Сборка только для соответствующей платы; перед прошивкой сохрани параметры и подготовь восстановление загрузчика.",
           "uk": "A.T.L.A.S. Release 3.1 для CUAV X25 MEGA на базі ArduPlane 4.7.3. Експериментальні алгоритми EKF3 NOAID та оцінки вітру. Збірка лише для відповідної плати; перед записом збережи параметри та підготуй відновлення завантажувача.",
           "en": "A.T.L.A.S. Release 3.1 for CUAV X25 MEGA, based on ArduPlane 4.7.3. Experimental EKF3 NOAID and wind-estimation algorithms. Use only on the exact board; back up parameters and prepare bootloader recovery before flashing."
+        },
+        "4.0": {
+          "ru": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L для CUAV X25 MEGA (STM32H743). EKF3 NoAID: точнее горизонт без GPS (NOAID_VMODEL) и восстановление горизонта и курса после бешеного вращения (NOAID_TILT_REC); оба включены по умолчанию и переключаются в полёте. Плюс переход на исправный IMU, пуск без ложных подтверждений от стука на земле и быстрый возврат горизонта после серий бочек; перед выпуском 761 полёт SITL (421 час). Проверено только в SITL. База ArduPlane 4.7.3. Сборка только для CUAV X25 MEGA; перед записью сохрани параметры.",
+          "uk": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L для CUAV X25 MEGA (STM32H743). EKF3 NoAID: точніший горизонт без GPS (NOAID_VMODEL) і відновлення горизонту й курсу після шаленого обертання (NOAID_TILT_REC); обидва ввімкнені за замовчуванням і перемикаються в польоті. Плюс перехід на справний IMU, пуск без хибних підтверджень від стукоту на землі та швидке повернення горизонту після серій бочок; перед випуском 761 політ SITL (421 година). Перевірено лише в SITL. База ArduPlane 4.7.3. Збірка лише для CUAV X25 MEGA; перед записом збережи параметри.",
+          "en": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L for CUAV X25 MEGA (STM32H743). EKF3 NoAID: a more accurate horizon without GPS (NOAID_VMODEL) and recovery of the horizon and heading after a violent spin (NOAID_TILT_REC); both are on by default and switch in flight. Plus the move to the healthy IMU, a launch not falsely confirmed by knocks on the ground and a faster return of the horizon after series of rolls; before the release 761 SITL flights (421 hours). Tested in SITL only. ArduPlane 4.7.3 base. Built only for CUAV X25 MEGA; back up parameters before flashing."
         }
       }
     },
@@ -248,6 +269,11 @@
           "ru": "A.T.L.A.S. Release 3.1 для TBS Lucid H7 Wing 12S на базе ArduPlane 4.7.3. Экспериментальные алгоритмы EKF3 NOAID и оценки ветра. Сборка только для соответствующей платы; перед прошивкой сохрани параметры и подготовь восстановление загрузчика.",
           "uk": "A.T.L.A.S. Release 3.1 для TBS Lucid H7 Wing 12S на базі ArduPlane 4.7.3. Експериментальні алгоритми EKF3 NOAID та оцінки вітру. Збірка лише для відповідної плати; перед записом збережи параметри та підготуй відновлення завантажувача.",
           "en": "A.T.L.A.S. Release 3.1 for TBS Lucid H7 Wing 12S, based on ArduPlane 4.7.3. Experimental EKF3 NOAID and wind-estimation algorithms. Use only on the exact board; back up parameters and prepare bootloader recovery before flashing."
+        },
+        "4.0": {
+          "ru": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L для TBS Lucid H7 Wing 12S (STM32H743). EKF3 NoAID: точнее горизонт без GPS (NOAID_VMODEL) и восстановление горизонта и курса после бешеного вращения (NOAID_TILT_REC); оба включены по умолчанию и переключаются в полёте. Плюс переход на исправный IMU, пуск без ложных подтверждений от стука на земле и быстрый возврат горизонта после серий бочек; перед выпуском 761 полёт SITL (421 час). Проверено только в SITL. База ArduPlane 4.7.3. Сборка только для TBS Lucid H7 Wing 12S; перед записью сохрани параметры.",
+          "uk": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L для TBS Lucid H7 Wing 12S (STM32H743). EKF3 NoAID: точніший горизонт без GPS (NOAID_VMODEL) і відновлення горизонту й курсу після шаленого обертання (NOAID_TILT_REC); обидва ввімкнені за замовчуванням і перемикаються в польоті. Плюс перехід на справний IMU, пуск без хибних підтверджень від стукоту на землі та швидке повернення горизонту після серій бочок; перед випуском 761 політ SITL (421 година). Перевірено лише в SITL. База ArduPlane 4.7.3. Збірка лише для TBS Lucid H7 Wing 12S; перед записом збережи параметри.",
+          "en": "A.T.L.A.S Release 4.0 · A.T.L.A.S-G.L.O.B.A.L for TBS Lucid H7 Wing 12S (STM32H743). EKF3 NoAID: a more accurate horizon without GPS (NOAID_VMODEL) and recovery of the horizon and heading after a violent spin (NOAID_TILT_REC); both are on by default and switch in flight. Plus the move to the healthy IMU, a launch not falsely confirmed by knocks on the ground and a faster return of the horizon after series of rolls; before the release 761 SITL flights (421 hours). Tested in SITL only. ArduPlane 4.7.3 base. Built only for TBS Lucid H7 Wing 12S; back up parameters before flashing."
         }
       }
     }

@@ -1,0 +1,20 @@
+/* AI-assisted. sitl-demo-40.html: the choice of the three recordings and the tables; the rest comes from control21.css, control30.css and control31.css */
+.c40-pick{margin:14px 0 4px;padding:12px 14px;border:1px solid #55785c;background:linear-gradient(140deg,#11231b,#0c1713)}
+.c40-pick h2{margin:0 0 8px;font-size:17px}
+.c40-chips{display:flex;flex-wrap:wrap;gap:10px}
+.c40-chips button{cursor:pointer;display:flex;gap:9px;align-items:flex-start;border:1px solid #55785c;background:#0f1d16;color:#dfe8d2;font:12px/1.45 'IBM Plex Mono',monospace;padding:8px 11px;text-align:left;max-width:360px}
+.c40-chips button:hover{border-color:#9ee5cc}
+.c40-chips button:focus-visible{outline:2px solid #ece5ae;outline-offset:1px}
+.c40-chips button[aria-pressed="true"]{background:#18301f}
+.c40-chips button[aria-pressed="false"]{opacity:.55}
+.c40-chips button i{flex:0 0 12px;height:12px;margin-top:2px}
+.c40-chips button b{display:block;font-size:14px}
+.c40-chips button small{display:block;color:#a7bda6;font-size:11px}
+.c40-table th,.c40-table td{font-size:12px;padding:6px 8px}
+.c40-table th{line-height:1.4}
+.c40-table td:first-child{white-space:nowrap}
+.c40-table tbody tr{cursor:pointer}
+.c40-table tr.c40-on td{background:#17271c}
+.c40-sw{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.c40-now{color:#ece5ae}
+.c21-legend .c30-run{white-space:normal}

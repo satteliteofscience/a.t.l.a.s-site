@@ -41,7 +41,7 @@ assert.ok(i18nSource.includes('"API Плагин": "API Плагін",')&&i18nSo
 const siteCss=fs.readFileSync('css/styles.css','utf8');
 assert.ok(siteCss.includes('@media(max-width:1559.98px){.desktop-nav{display:none!important}.menu-toggle{display:flex!important}}'),'the burger menu shows where the whole bar does not fit (no gap for fractional widths)');
 assert.ok(siteCss.includes('@media(min-width:1560px) and (max-width:1859.98px){.site-header{max-width:none}}'),'the bar uses the full width where the 1216 px column is too narrow (no gap for fractional widths)');
-assert.ok(html.includes('i18n.js?v=release-3.1-nav')&&html.includes('styles.css?v=nav-api-1'),'the changed assets carry new cache tags');
+assert.ok(html.includes('i18n.js?v=release-4.0-nav')&&html.includes('styles.css?v=nav-api-1'),'the changed assets carry new cache tags');
 // the small header bars of the FAQ, the changelog and the NoAID parameter page carry the same link to the panel section; their own scripts translate it
 for(const [page,id,script] of [['faq.html','faqApiPlugin','js/site/faq.js'],['changelog.html','chApiPlugin','js/site/changelog.js'],['noaid-parameters.html','apiPluginLink','js/site/noaid-parameters.js']]){
  const pageHtml=fs.readFileSync(page,'utf8'),code=fs.readFileSync(script,'utf8');

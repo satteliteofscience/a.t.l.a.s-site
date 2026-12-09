@@ -4,9 +4,9 @@
   const tr = (key) => window.AtlasI18n?.t(key) ?? key;
   function localText(key) {
     const data = {
-      ru: {history:'Архив и откат к предыдущим версиям',source:'Исходный код',choose:'ВЫБОР ВЕРСИИ',pending:'Сборка ещё не опубликована',current:'НОВАЯ',archive:'АРХИВ',soon:'СКОРО'},
-      uk: {history:'Архів і повернення до попередніх версій',source:'Вихідний код',choose:'ВИБІР ВЕРСІЇ',pending:'Збірку ще не опубліковано',current:'НОВА',archive:'АРХІВ',soon:'НЕЗАБАРОМ'},
-      en: {history:'Release history and rollback',source:'Source code',choose:'SELECT RELEASE',pending:'Build not published yet',current:'LATEST',archive:'ARCHIVE',soon:'SOON'}
+      ru: {history:'Архив и откат к предыдущим версиям',source:'Исходный код',choose:'ВЫБОР ВЕРСИИ',pending:'Сборка ещё не опубликована',current:'НОВАЯ',archive:'АРХИВ',soon:'СКОРО',ready:'ГОТОВА'},
+      uk: {history:'Архів і повернення до попередніх версій',source:'Вихідний код',choose:'ВИБІР ВЕРСІЇ',pending:'Збірку ще не опубліковано',current:'НОВА',archive:'АРХІВ',soon:'НЕЗАБАРОМ',ready:'ГОТОВА'},
+      en: {history:'Release history and rollback',source:'Source code',choose:'SELECT RELEASE',pending:'Build not published yet',current:'LATEST',archive:'ARCHIVE',soon:'SOON',ready:'READY'}
     };
     return (data[window.AtlasI18n?.lang] || data.ru)[key];
   }
@@ -261,6 +261,17 @@
     const latest = String(data.project?.latest_release || '2.0');
     const name = data.project?.release_names?.[latest];
     el('releaseIndicator').textContent = `RELEASE ${latest}` + (name ? ` · ${name}` : '');
+    // The 4.0 block: which of its boards already has a 4.0 file in the catalogue.
+    for (const item of document.querySelectorAll('[data-r40-board]')) {
+      const board = (data.boards || []).find(entry => entry.id === item.dataset.r40Board);
+      const ready = !!board && board.status === 'available' && downloadItems(board).some(file => String(file.version) === '4.0');
+      const mark = item.querySelector('em');
+      mark.textContent = localText(ready ? 'ready' : 'soon');
+      mark.classList.toggle('is-ready', ready);
+    }
+    // The 4.0 launch button comes with the first published file; ?r40=preview shows it ahead of time.
+    const boom = el('r40Boom');
+    if (boom) boom.hidden = !(document.querySelector('[data-r40-board] em.is-ready') || /[?&]r40=preview\b/.test(window.location.search));
   }
 
   async function loadData() {

@@ -10,12 +10,18 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n/g,'\n');
 const pages=fs.readdirSync(root).filter(f=>f.endsWith('.html'));
 
 // ids built by script: the changelog releases (js/site/changelog.js links them as '#'+release.id) and the FAQ items
-const releaseIds=new Set([...['data/changelog/1.1.js','data/changelog/1.2.js','data/changelog/2.0.js','data/changelog/2.1.js','data/changelog/2.2.js','data/changelog/3.0.js','data/changelog/3.1.js','js/site/changelog.js'].flatMap(f=>[...read(f).matchAll(/["']?\bid["']?:\s*['"](release-[\w-]+)['"]/g)].map(m=>m[1]))]);
+const releaseIds=new Set([...['data/changelog/1.1.js','data/changelog/1.2.js','data/changelog/2.0.js','data/changelog/2.1.js','data/changelog/2.2.js','data/changelog/3.0.js','data/changelog/3.1.js','data/changelog/4.0.js','js/site/changelog.js'].flatMap(f=>[...read(f).matchAll(/["']?\bid["']?:\s*['"](release-[\w-]+)['"]/g)].map(m=>m[1]))]);
 assert.ok(releaseIds.has('release-2-2')&&releaseIds.has('release-2-1')&&releaseIds.has('release-2-0')&&releaseIds.has('release-1-2'),'release ids found in data/changelog: '+[...releaseIds]);
 const staticIds=file=>new Set([...read(file).matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
+// the NoAID parameter page builds its groups and rows from the data (js/site/noaid-parameters.js) and opens the row of the hash itself
+const parameterIds=(()=>{const w={};require('node:vm').runInNewContext(read('data/noaid-parameters.js'),{window:w});return Object.entries(w.AtlasNoaidParameters).flatMap(([group,rows])=>[group,...rows.map(row=>row[0].split(' / ')[0].toLowerCase())]);})();
+const parameterJs=read('js/site/noaid-parameters.js');
+assert.match(parameterJs,/details\.id = names\.split\(' \/ '\)\[0\]\.toLowerCase\(\);/,'row ids as the check expects them');
+assert.match(parameterJs,/apply\(language\);\n  revealFragment\(\);/,'the page shows the row of the hash after building it');
 const idsOf=file=>{
  const ids=staticIds(file);
  if(file==='changelog.html')for(const id of releaseIds)ids.add(id);
+ if(file==='noaid-parameters.html')for(const id of parameterIds)ids.add(id);
  // the configurator opens a tab by its hash (#basic, #esccal, ...): the tab panels are the targets
  if(file==='configurator.html')for(const m of read(file).matchAll(/data-panel="([^"]+)"/g))ids.add(m[1]);
  return ids;

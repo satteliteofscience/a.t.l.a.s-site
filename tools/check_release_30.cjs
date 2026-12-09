@@ -33,9 +33,9 @@ for(const t of texts){
 const page=read('changelog.html'),log=read('js/site/changelog.js');
 const scripts=[...page.matchAll(/<script src="([^"?]+)/g)].map(m=>m[1]);
 assert.ok(scripts.indexOf('data/changelog/3.0.js')>scripts.indexOf('data/changelog/2.2.js'));assert.ok(scripts.indexOf('data/changelog/3.0.js')<scripts.indexOf('js/site/changelog.js'));
-assert.match(log,/const releases=\[window\.AtlasRelease31,window\.AtlasRelease30,window\.AtlasRelease22,/);
-assert.match(log,/release-\(1-\[012\]\|2-\[012\]\|3-\[01\]\)/,'#release-3-0 opens its section');
-assert.ok(page.indexOf('id="ch30Title"')>page.indexOf('ch-legacy-intro')&&page.indexOf('id="ch30Title"')<page.indexOf('ch22-banner'),'since 3.1 the 3.0 banner sits first among the earlier demonstrations, 2.2 follows it');
+assert.match(log,/const releases=\[window\.AtlasRelease40,window\.AtlasRelease31,window\.AtlasRelease30,window\.AtlasRelease22,/);
+assert.match(log,/release-\(1-\[012\]\|2-\[012\]\|3-\[01\]\|4-0\)/,'#release-3-0 opens its section');
+assert.ok(page.indexOf('id="ch30Title"')>page.indexOf('ch-legacy-intro')&&page.indexOf('id="ch30Title"')<page.indexOf('ch22-banner'),'the 3.0 banner sits among the earlier demonstrations (after 3.1), 2.2 follows it');
 assert.ok(page.includes('href="sitl-demo-30.html"')&&page.includes('css/release30.css'),'the banner links the 45-minute test');
 assert.ok(log.includes("release.version==='3.0'")&&log.includes("demo.href='sitl-demo-30.html'"),'the 3.0 section carries the link to the test');
 for(const t of ['изменения 3.0 относительно 2.2','зміни 3.0 відносно 2.2','changes 3.0 compared with 2.2'])assert.ok(log.includes(t),t);

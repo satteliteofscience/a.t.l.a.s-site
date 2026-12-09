@@ -10,7 +10,7 @@
       groupsLabel: 'Группы параметров', search: 'Найти параметр', example: 'Например, NOAID_SOFT_LAND',
       empty: 'Ничего не найдено.', count: n => `Найдено записей: ${n}`, defaults: 'по умолчанию', bitmask: 'маска',
       limitsTitle: 'Ограничения без внешнего позиционирования',
-      revisionNotice: 'Мягкий взлёт и мягкая посадка описаны для подготовленной редакции 3.1. Проверяйте наличие параметров в установленной сборке.',
+      revisionNotice: 'NOAID_VMODEL и NOAID_TILT_REC появились в прошивке 4.0, мягкий взлёт и мягкая посадка описаны для редакции 3.1. Проверяйте наличие параметров в установленной сборке.',
       limits: [
         'NoAID счисляет позицию по Пито, курсу и оценке ветра. Без внешних координат фактическое положение и путевая скорость остаются оценками. Ошибка координат растёт со временем и влияет на наведение в AUTO, GUIDED и RTL.',
         'Обучение ветру требует достоверных меток. Ошибка курса, масштаба Пито или самой метки может попасть в оценку ветра. При смене ветра без новой метки фильтр пользуется прежней оценкой до её обновления или истечения срока.',
@@ -26,7 +26,7 @@
       groupsLabel: 'Групи параметрів', search: 'Знайти параметр', example: 'Наприклад, NOAID_SOFT_LAND',
       empty: 'Нічого не знайдено.', count: n => `Знайдено записів: ${n}`, defaults: 'за замовчуванням', bitmask: 'маска',
       limitsTitle: 'Обмеження без зовнішнього позиціонування',
-      revisionNotice: 'М’які зліт і посадку описано для підготовленої редакції 3.1. Перевіряйте наявність параметрів у встановленій збірці.',
+      revisionNotice: 'NOAID_VMODEL і NOAID_TILT_REC з’явилися в прошивці 4.0, м’які зліт і посадку описано для редакції 3.1. Перевіряйте наявність параметрів у встановленій збірці.',
       limits: [
         'NoAID веде лічбу позиції за Піто, курсом і оцінкою вітру. Без зовнішніх координат фактичне положення та шляхова швидкість залишаються оцінками. Похибка координат із часом зростає й впливає на наведення в AUTO, GUIDED і RTL.',
         'Для навчання вітру потрібні достовірні мітки. Похибка курсу, масштабу Піто або самої мітки може потрапити в оцінку вітру. Якщо вітер змінюється без нової мітки, фільтр використовує попередню оцінку до її оновлення або спливу строку.',
@@ -42,7 +42,7 @@
       groupsLabel: 'Parameter groups', search: 'Find a parameter', example: 'For example, NOAID_SOFT_LAND',
       empty: 'No matching parameters.', count: n => `${n} matching entries`, defaults: 'default', bitmask: 'bitmask',
       limitsTitle: 'Limits without external positioning',
-      revisionNotice: 'Soft launch and soft landing are documented for the prepared 3.1 revision. Check the installed build for these parameters.',
+      revisionNotice: 'NOAID_VMODEL and NOAID_TILT_REC appeared in firmware 4.0; soft launch and soft landing are documented for the 3.1 revision. Check the installed build for these parameters.',
       limits: [
         'NoAID dead reckons position from Pitot airspeed, heading and estimated wind. Without external coordinates, horizontal position and groundspeed remain estimates. Position error accumulates and affects guidance in AUTO, GUIDED and RTL.',
         'Wind learning needs reliable position fixes. Heading errors, Pitot scale errors and bad fixes can be interpreted as wind. Without a new fix after a wind change, the filter uses the previous estimate until it is refreshed or expires.',
