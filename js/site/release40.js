@@ -114,19 +114,21 @@
   }
 
   function toDownloads() {
-    if (window.location.hash === '#downloads') document.getElementById('downloads')?.scrollIntoView();
-    else window.location.hash = 'downloads';
+    window.location.assign(new URL('configurator.html#firmware', document.baseURI).href);
   }
 
-  button.addEventListener('click', () => {
+  button.addEventListener('click', event => {
+    event.preventDefault();
     if (calm.matches) { toDownloads(); return; }
     if (running) return;
     running = true;
     section?.classList.add('is-boom');
     burst(originOf(button), 1.25, () => { running = false; section?.classList.remove('is-boom'); });
-    window.setTimeout(toDownloads, 950);
+    document.body.classList.add('r40-depart');
+    window.setTimeout(toDownloads, 420);
   });
 
+  window.addEventListener("pageshow", () => { document.body.classList.remove("r40-depart"); running = false; section?.classList.remove("is-boom"); });
   // one small salute when the button is first seen
   if ('IntersectionObserver' in window) {
     const seen = new IntersectionObserver(entries => {

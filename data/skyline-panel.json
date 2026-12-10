@@ -1,13 +1,13 @@
 {
-  "version": "1.15.0",
-  "date": "2026-12-03",
+  "version": "1.16.0",
+  "date": "2026-12-10",
   "platform": "Windows",
   "station": "SkyLine LRS",
   "api": "native TCP",
   "port": 45678,
-  "file": "downloads/ATLAS-SkyLine-LRS-Setup-1.15.0.exe",
-  "bytes": 330752,
-  "sha256": "8617abb3f7a33c2c8d4e4054cfccb5b4fee281da66561369617d1463e23d62ae",
+  "file": "downloads/ATLAS-SkyLine-LRS-Setup-1.16.0.exe",
+  "bytes": 373248,
+  "sha256": "4519dbb01a566f5951f92a641f72cb571c705c7c6e086b0cf5d5fc83bb749417",
   "digitallySigned": false,
   "optionalTheme": true,
   "themeLauncher": "javaw.exe",
@@ -21,5 +21,9 @@
     "circle-off",
     "rtl-off"
   ],
-  "takeoffIdleParameter": "TKOFF_THR_IDLE"
+  "takeoffIdleParameter": "TKOFF_THR_IDLE",
+  "optionalTracker": true,
+  "trackerMavlinkTcpPort": 45680,
+  "trackerUdpMirrorPort": 14552,
+  "trackerGuide": "downloads/TrackerBoardQuickStart.uk.txt"
 }

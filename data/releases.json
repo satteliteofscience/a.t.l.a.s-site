@@ -23,8 +23,19 @@
       "description": "A.T.L.A.S. для Cube Orange Plus (STM32H757). Сборка для этой аппаратной платформы с проверенными данными HEX и SHA-256. Перед полной DFU-записью сохрани параметры и подготовь способ восстановления загрузчика.",
       "status": "available",
       "target": "CubeOrangePlus — STM32H757",
-      "version": "1.0",
+      "version": "4.0",
       "downloads": [
+        {
+          "board_id": "cube-orange-plus",
+          "version": "4.0",
+          "secure_id": "cube-orange-plus-release-4-0",
+          "channel": "release",
+          "filename": "ATLAS-Cube-Orange-Plus-release-4.0.hex",
+          "sha256": "0050a34e418064a3effbd4e22f0523f6c0051418b131f9df3e7efb0fa24ac3da",
+          "bytes": 5239460,
+          "timestamp": 1796839123,
+          "label": "A.T.L.A.S. Release 4.0 · A.T.L.A.S-G.L.O.B.A.L · ArduPlane 4.7.3 · Cube Orange Plus"
+        },
         {
           "filename": "ATLAS-Cube-Orange-Plus-release-1.hex",
           "label": "A.T.L.A.S. Release 1.0 · ArduPlane 4.7.2 · Cube Orange Plus",
@@ -93,8 +104,19 @@
       "description": "A.T.L.A.S. для Uni-IC743 Mini (STM32H743). Сборка для платы Uni_IC743Mini с проверенными данными HEX и SHA-256. Перед полной DFU-записью сохрани параметры и предусмотрите восстановление загрузчика.",
       "status": "available",
       "target": "Uni_IC743Mini — STM32H743",
-      "version": "1.0",
+      "version": "4.0",
       "downloads": [
+        {
+          "board_id": "uni-ic743-mini",
+          "version": "4.0",
+          "secure_id": "uni-ic743-mini-release-4-0",
+          "channel": "release",
+          "filename": "ATLAS-Uni-IC743-Mini-release-4.0.hex",
+          "sha256": "fffab74abf98007ae7432e4188bab2f3628b855ff09a86e64804f2d775d9f6cf",
+          "bytes": 4643960,
+          "timestamp": 1796839123,
+          "label": "A.T.L.A.S. Release 4.0 · A.T.L.A.S-G.L.O.B.A.L · ArduPlane 4.7.3 · Uni-IC743 Mini"
+        },
         {
           "filename": "ATLAS-Uni-IC743-Mini-release-1.hex",
           "label": "A.T.L.A.S. Release 1.0 · ArduPlane 4.7.2 · Uni-IC743 Mini",
@@ -163,8 +185,19 @@
       "description": "A.T.L.A.S. для Matek H743-WING V3. Проверенная сборка HEX. Перед записью проверь ревизию платы и сохрани параметры.",
       "status": "available",
       "target": "Matek H743-WING V3 — STM32H743",
-      "version": "1.0",
+      "version": "4.0",
       "downloads": [
+        {
+          "board_id": "matek-h743-wing-v3",
+          "version": "4.0",
+          "secure_id": "matek-h743-v3-release-4-0",
+          "channel": "release",
+          "filename": "ATLAS-Matek-H743-V3-release-4.0.hex",
+          "sha256": "8918ae905d2df60e6cfce6eeb5fc9e6df6c6037077940a4cbd1e42141d391814",
+          "bytes": 4792196,
+          "timestamp": 1796839123,
+          "label": "A.T.L.A.S. Release 4.0 · A.T.L.A.S-G.L.O.B.A.L · ArduPlane 4.7.3 · Matek H743-WING V3"
+        },
         {
           "filename": "ATLAS-Matek-H743-V3-release-1.hex",
           "label": "A.T.L.A.S. Release 1.0 · ArduPlane 4.7.2",
@@ -230,10 +263,22 @@
       "name": "CUAV X25 MEGA",
       "family": "CUAV / X25 MEGA",
       "description": "A.T.L.A.S. для CUAV X25 MEGA на базе ArduPlane 4.7.3. Экспериментальные алгоритмы EKF3 NOAID и оценки ветра. Сборка только для соответствующей платы; перед прошивкой сохрани параметры и подготовь восстановление загрузчика.",
-      "status": "planned",
+      "status": "available",
       "target": "CUAV-X25-MEGA — STM32H743",
-      "version": "3.1",
-      "downloads": [],
+      "version": "4.0",
+      "downloads": [
+        {
+          "board_id": "cuav-x25-mega",
+          "version": "4.0",
+          "secure_id": "cuav-x25-mega-release-4-0",
+          "channel": "release",
+          "filename": "ATLAS-CUAV-X25-MEGA-release-4.0.hex",
+          "sha256": "29b4f949d749db04f49d58fdaed1d870581a2ea52bf3dec19a6f469af4c5d610",
+          "bytes": 4917744,
+          "timestamp": 1796839123,
+          "label": "A.T.L.A.S. Release 4.0 · A.T.L.A.S-G.L.O.B.A.L · ArduPlane 4.7.3 · CUAV X25 MEGA"
+        }
+      ],
       "description_uk": "A.T.L.A.S. для CUAV X25 MEGA на базі ArduPlane 4.7.3. Експериментальні алгоритми EKF3 NOAID та оцінки вітру. Збірка лише для відповідної плати; перед записом збережи параметри та підготуй відновлення завантажувача.",
       "description_en": "A.T.L.A.S. for CUAV X25 MEGA, based on ArduPlane 4.7.3. Experimental EKF3 NOAID and wind-estimation algorithms. Use only on the exact board; back up parameters and prepare bootloader recovery before flashing.",
       "target_uk": "CUAV-X25-MEGA — STM32H743",
@@ -256,10 +301,22 @@
       "name": "TBS Lucid H7 Wing 12S",
       "family": "TBS / Lucid H7 Wing",
       "description": "A.T.L.A.S. для TBS Lucid H7 Wing 12S на базе ArduPlane 4.7.3. Экспериментальные алгоритмы EKF3 NOAID и оценки ветра. Сборка только для соответствующей платы; перед прошивкой сохрани параметры и подготовь восстановление загрузчика.",
-      "status": "planned",
+      "status": "available",
       "target": "TBS_LUCID_H7_WING — STM32H743",
-      "version": "3.1",
-      "downloads": [],
+      "version": "4.0",
+      "downloads": [
+        {
+          "board_id": "tbs-lucid-h7-wing",
+          "version": "4.0",
+          "secure_id": "tbs-lucid-h7-wing-release-4-0",
+          "channel": "release",
+          "filename": "ATLAS-TBS-LUCID-H7-WING-release-4.0.hex",
+          "sha256": "b3fca329c7f2df4152b72ef75710a1539fdf4ad5f7713bbe9cd9a7544b0ffa0d",
+          "bytes": 4802712,
+          "timestamp": 1796839123,
+          "label": "A.T.L.A.S. Release 4.0 · A.T.L.A.S-G.L.O.B.A.L · ArduPlane 4.7.3 · TBS Lucid H7 Wing 12S"
+        }
+      ],
       "description_uk": "A.T.L.A.S. для TBS Lucid H7 Wing 12S на базі ArduPlane 4.7.3. Експериментальні алгоритми EKF3 NOAID та оцінки вітру. Збірка лише для відповідної плати; перед записом збережи параметри та підготуй відновлення завантажувача.",
       "description_en": "A.T.L.A.S. for TBS Lucid H7 Wing 12S, based on ArduPlane 4.7.3. Experimental EKF3 NOAID and wind-estimation algorithms. Use only on the exact board; back up parameters and prepare bootloader recovery before flashing.",
       "target_uk": "TBS_LUCID_H7_WING — STM32H743",

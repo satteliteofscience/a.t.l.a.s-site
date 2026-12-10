@@ -7,8 +7,8 @@
     'matek-h743-wing-v3':'Firmware/Matek Wing H743-V3/manifest.json',
     'cube-orange-plus':'Firmware/Cube Orange Plus/manifest.json',
     'uni-ic743-mini':'Firmware/Uni-IC743 Mini/manifest.json',
-    'cuav-x25-mega':null,
-    'tbs-lucid-h7-wing':null
+    'cuav-x25-mega':'Firmware/CUAV X25 MEGA/manifest.json',
+    'tbs-lucid-h7-wing':'Firmware/TBS Lucid H7 Wing 12S/manifest.json'
   });
   const ANNOUNCED_RELEASE='4.0'; // newest announced release; listed as "coming soon" until a build for the selected board is published
   const supportedBoard=id=>Object.prototype.hasOwnProperty.call(MANIFESTS,id);

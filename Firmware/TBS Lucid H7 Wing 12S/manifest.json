@@ -1,0 +1,20 @@
+{
+  "schema": 3,
+  "board_id": "tbs-lucid-h7-wing",
+  "board_name": "TBS Lucid H7 Wing 12S",
+  "format": "intel-hex",
+  "latest": "ATLAS-TBS-LUCID-H7-WING-release-4.0.hex",
+  "files": [
+    {
+      "board_id": "tbs-lucid-h7-wing",
+      "version": "4.0",
+      "secure_id": "tbs-lucid-h7-wing-release-4-0",
+      "channel": "release",
+      "filename": "ATLAS-TBS-LUCID-H7-WING-release-4.0.hex",
+      "sha256": "b3fca329c7f2df4152b72ef75710a1539fdf4ad5f7713bbe9cd9a7544b0ffa0d",
+      "bytes": 4802712,
+      "timestamp": 1796839123,
+      "label": "A.T.L.A.S. Release 4.0 · A.T.L.A.S-G.L.O.B.A.L · ArduPlane 4.7.3 · TBS Lucid H7 Wing 12S"
+    }
+  ]
+}

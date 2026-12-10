@@ -1,0 +1,20 @@
+{
+  "schema": 3,
+  "board_id": "cuav-x25-mega",
+  "board_name": "CUAV X25 MEGA",
+  "format": "intel-hex",
+  "latest": "ATLAS-CUAV-X25-MEGA-release-4.0.hex",
+  "files": [
+    {
+      "board_id": "cuav-x25-mega",
+      "version": "4.0",
+      "secure_id": "cuav-x25-mega-release-4-0",
+      "channel": "release",
+      "filename": "ATLAS-CUAV-X25-MEGA-release-4.0.hex",
+      "sha256": "29b4f949d749db04f49d58fdaed1d870581a2ea52bf3dec19a6f469af4c5d610",
+      "bytes": 4917744,
+      "timestamp": 1796839123,
+      "label": "A.T.L.A.S. Release 4.0 · A.T.L.A.S-G.L.O.B.A.L · ArduPlane 4.7.3 · CUAV X25 MEGA"
+    }
+  ]
+}
