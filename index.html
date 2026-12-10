@@ -29,7 +29,7 @@
   <title>Конфигуратор A.T.L.A.S. 4.0 — ArduPlane 4.7.3</title>
 <style>.nav-console-link{color:#dec96e!important}.nav-console-link:hover{color:#fff0a2!important}</style>  <meta name="atlas-page" content="index.html">
   <script src="js/site/page-meta.js?v=release-4.0" defer></script><script src="js/site/anchor-land.js?v=anchors-1" defer></script>
-<link rel="stylesheet" href="css/release21.css?v=1"><link rel="stylesheet" href="css/flight-game.css?v=flight-game-9"><link rel="stylesheet" href="css/api-panel.css?v=1.10.0"><link rel="stylesheet" href="css/dlc.css?v=1.3.2"><link rel="stylesheet" href="css/release40.css?v=home-1"></head>
+<link rel="stylesheet" href="css/release21.css?v=1"><link rel="stylesheet" href="css/flight-game.css?v=flight-game-9"><link rel="stylesheet" href="css/api-panel.css?v=1.10.0"><link rel="stylesheet" href="css/dlc.css?v=compact-sim-1"><link rel="stylesheet" href="css/release40.css?v=home-1"></head>
 <body>
   <div class="page-noise" aria-hidden="true"></div>
   <div class="site-shell">
@@ -180,22 +180,24 @@
       <section class="section api-panel-section" id="api-panel" aria-labelledby="dlcTitle">
         <div class="dlc-section-heading">
           <div><p class="kicker">A.T.L.A.S. / EXTENSIONS</p><h2 id="dlcTitle">A.T.L.A.S DLC</h2></div>
-          <p data-dlc-text="subtitle">Дополнения к A.T.L.A.S.: наземная API-панель и фирменный пакет для передатчика RadioMaster TX16S.</p>
+          <p data-dlc-text="subtitle">Дополнения к A.T.L.A.S.: наземная API-панель, фирменный комплект для RadioMaster TX16S и симулятор полёта для ПК.</p>
         </div>
         <div class="dlc-products">
-        <div class="api-panel-card">
-          <div class="api-panel-head">
-            <img src="assets/atlas-panel.png" width="76" height="76" alt="" loading="lazy" decoding="async">
-            <div><p class="kicker">A.T.L.A.S. / DESKTOP API</p><h2 id="apiPanelTitle" data-panel-copy="title">Фирменная API-панель A.T.L.A.S.</h2><p data-panel-copy="intro">Ветер, П.Р.И.К.А.З., EKF3 NoAID/DCM (выбор AHRS), запуск и посадка TAS, тангаж взлёта, пределы FBWA, защита арминга по газу — в компактной панели с кнопками и подтверждением значений с борта. Интерфейс панели — на украинском, оформление в стиле Windows 11, размер рассчитан на экран ноутбука.</p></div>
-          </div>
+        <article class="dlc-card api-panel-card" id="skyline-panel" aria-labelledby="apiPanelTitle">
+          <header class="dlc-card-head">
+            <img class="dlc-card-icon" src="assets/atlas-panel.png" width="56" height="56" alt="" loading="lazy" decoding="async">
+            <div class="dlc-card-title"><p class="kicker">01 / DESKTOP API</p><h3 id="apiPanelTitle" data-panel-copy="title">Фирменная API-панель A.T.L.A.S.</h3></div>
+          </header>
+          <p class="dlc-card-desc" data-panel-copy="intro">Ветер, П.Р.И.К.А.З., EKF3 NoAID/DCM, запуск и посадка TAS, тангаж взлёта, пределы FBWA и защита арминга по газу — в компактной панели с подтверждением значений с борта. Интерфейс на украинском, стиль Windows 11.</p>
           <div class="api-panel-meta"><span>v1.15.0</span><span>Windows 10 / 11</span><span>SkyLine LRS · TCP API</span><span data-panel-copy="themeBadge">Тема A.T.L.A.S. по выбору</span></div>
           <div class="api-panel-actions"><a class="btn btn-primary" href="downloads/ATLAS-SkyLine-LRS-Setup-1.15.0.exe" download="ATLAS-SkyLine-LRS-Setup-1.15.0.exe" data-panel-copy="download">Скачать установщик для Windows</a><a class="text-link" href="downloads/ATLAS-SkyLine-LRS-Setup-1.15.0.exe.sha256" download data-panel-copy="checksum">Файл SHA-256</a></div>
           <p class="api-panel-note" data-panel-copy="downloadNote">Если Microsoft Edge или SmartScreen пишут, что файл «редко скачивают» или «может быть опасным»: установщик пока без цифровой подписи, а файл новый. Как проверить файл и открыть его — в разделе «Установка и подключение».</p>
-          <p class="api-panel-note" data-panel-copy="news">Версия 1.15.0: на вкладке «EKF3 NoAID/DCM» под выбором EKF3 или DCM — карточка с двумя переключателями: «Модель EKF3 NoAID» (NOAID_VMODEL) и «Відновлення після штопора» (NOAID_TILT_REC). Они действуют в полёте без перезагрузки, в ARM нужен второй клик. Если параметра нет в прошивке, панель перестаёт его запрашивать и пишет «немає в цій версії»; «Оновити» проверяет ещё раз.</p>
-          <p class="api-panel-note" data-panel-copy="auto">Фирменный ярлык запускает SkyLine LRS и панель, дожидается готовности API и подключает панель автоматически. Повторный запуск открывает уже работающую панель. Когда SkyLine LRS закрывается, панель через пару секунд закрывается вместе с ним; панель, открытая вручную раньше станции, ждёт её и не закрывается, пока не встретит станцию. Подключение считывает значения открытой вкладки; запись на борт выполняется по нажатию кнопок или Enter в числовом поле. После обрыва связи панель переподключается сама; после кнопки «Відключити» сама не подключается.</p>
-          <details><summary data-panel-copy="guide">Установка и подключение</summary>
+          <details>
+            <summary data-panel-copy="guide">Установка и подключение</summary>
             <p class="api-panel-note" data-panel-copy="unsigned">Установщик пока без цифровой подписи, а файл новый, поэтому Microsoft Edge и Windows SmartScreen могут написать, что файл «редко скачивают» или «может быть опасным». Обычно это предупреждение о репутации нового файла, а не вердикт антивируса. Установщик запускается с правами обычного пользователя и не использует сеть, а панель подключается только к локальному API станции (127.0.0.1). Чтобы убедиться, что файл не подменён, сверь его SHA-256 с указанным ниже (PowerShell: Get-FileHash путь\к\файлу.exe). Если Edge блокирует загрузку, открой меню «…» у файла в списке загрузок и выбери «Сохранить» (при необходимости «Показать больше» → «Всё равно сохранить»); при запуске в окне SmartScreen нажми «Подробнее» → «Выполнить в любом случае».</p>
+            <p class="api-panel-note" data-panel-copy="news">Версия 1.15.0: на вкладке «EKF3 NoAID/DCM» под выбором EKF3 или DCM — карточка с двумя переключателями: «Модель EKF3 NoAID» (NOAID_VMODEL) и «Відновлення після штопора» (NOAID_TILT_REC). Они действуют в полёте без перезагрузки, в ARM нужен второй клик. Если параметра нет в прошивке, панель перестаёт его запрашивать и пишет «немає в цій версії»; «Оновити» проверяет ещё раз.</p>
             <ol class="api-panel-steps"><li data-panel-copy="install">Скачай и запусти установщик. По умолчанию файлы размещаются в подпапке ATLAS-Panel рядом со SkyLine LRS, а если туда нельзя записать (например, станция в Program Files) — в %LOCALAPPDATA%\Programs\ATLAS\SkylineLrsPanel. На рабочем столе создаются только ярлыки; прежние файлы панели переносятся в резервную папку установки. Если файл темы занят, закрой станцию и повтори установку.</li><li><span data-panel-copy="start">Запусти SkyLine LRS с параметром -api_port=45678. Если приложение уже работает без API, перезапусти его с этим параметром. Сохрани остальные параметры своей команды запуска.</span><code class="api-panel-command">skylinelrs.exe -api_port=45678</code></li><li data-panel-copy="open">Открой ярлык «SkyLine LRS — A.T.L.A.S.»: станция и панель запустятся вместе. Ожидание API 127.0.0.1:45678 — до 45 секунд; если API ещё не готов, панель откроется и подключится сама, когда он ответит. Если станция закрылась при запуске, появится код выхода: открой её один раз обычным ярлыком (проверка Java и обновлений). Отдельный ярлык панели тоже работает; другой порт вводится в поле API (Enter — подключить).</li><li data-panel-copy="board">Подключи SkyLine LRS к самолёту и дождись чтения параметров. Доступность кнопок зависит от параметров установленной прошивки. После изменения дождись подтверждения с борта. Пока борт в ARM или его состояние неизвестно, переключатели EK3_NOAID_POS, EK3_NOAID_AUTO, AHRS_EKF_TYPE и AHRS_OPTIONS записываются только вторым нажатием.</li></ol>
+            <p class="api-panel-note" data-panel-copy="auto">Фирменный ярлык запускает SkyLine LRS и панель, дожидается готовности API и подключает панель автоматически. Повторный запуск открывает уже работающую панель. Когда SkyLine LRS закрывается, панель через пару секунд закрывается вместе с ним; панель, открытая вручную раньше станции, ждёт её и не закрывается, пока не встретит станцию. Подключение считывает значения открытой вкладки; запись на борт выполняется по нажатию кнопок или Enter в числовом поле. После обрыва связи панель переподключается сама; после кнопки «Відключити» сама не подключается.</p>
             <p class="api-panel-note" data-panel-copy="compact">Панель узкая, а высота подстраивается под открытую вкладку. «Згорнути» (Ctrl+M) оставляет только строку состояния и прекращает опрос параметров, «Зверху» держит окно поверх других, Ctrl+1…8 открывает вкладки, F5 перечитывает открытую вкладку. Положение окна и выбранная вкладка запоминаются. Колесо мыши не меняет числа в полях.</p>
             <p class="api-panel-note" data-panel-copy="theme">В установщике можно выбрать тему A.T.L.A.S. и папку SkyLine LRS. Ярлык «SkyLine LRS — A.T.L.A.S.» запускает станцию и панель без консоли. Обычный ярлык сохраняет стандартное оформление.</p><p class="api-panel-note" data-panel-copy="look">Меню SkyLine LRS, включая меню по правому клику на карте, полностью в теме A.T.L.A.S. и со значками Windows 11. Кнопки, списки и поля — в стиле Windows 11, вкладки — «таблетки» с золотой меткой, группы элементов — закруглённые карточки, окна — с шапкой в цветах панели. Значки берутся из шрифта значков Windows; если его нет, на кнопках остаются прежние символы. Расположение элементов и действия станции не меняются. У панели и установщика свой значок, чтобы не путать их со станцией.</p><p class="api-panel-note" data-panel-copy="updates">Фирменный ярлык использует установленную редакцию SkyLine LRS через javaw.exe. Для проверки обновлений станции используй её обычный запускатель; затем снова открой фирменный ярлык.</p>
             <p class="api-panel-note" data-panel-copy="failsafe">Во вкладке «Відмова / лог» кнопки CIRCLE / LOG OFF и RTL / LOG OFF применяют те же профили, что и конфигуратор. Нужны подтверждённый DISARM и свежая связь с бортом; каждое значение проверяется по ответу. Это настройка отказа радио, а не команда смены режима. Для CIRCLE долгий отказ через 240 с задаёт GLIDE. LOG_BACKEND_TYPE полностью применяется после перезапуска контроллера.</p>
@@ -207,34 +209,50 @@
             <p class="api-panel-note" data-panel-copy="compatibility">Эта версия работает с нативным API SkyLine LRS. Поддержка других наземных станций в сборку не включена.</p>
             <div class="api-panel-hash"><span>SHA-256 · v1.15.0</span><code>8617abb3f7a33c2c8d4e4054cfccb5b4fee281da66561369617d1463e23d62ae</code></div>
           </details>
-        </div>
-        <article class="dlc-tx16s-card" id="tx16s" aria-labelledby="tx16sTitle">
-          <div class="dlc-tx16s-top"><span class="dlc-product-index">02 / RADIO</span><span class="dlc-tx16s-edition">A.T.L.A.S. EDITION · v1.3.2</span></div>
-          <div class="dlc-radio-art" aria-hidden="true">
-            <div class="dlc-radio-case">
-              <span class="dlc-radio-antenna"></span>
-              <span class="dlc-radio-switch dlc-switch-left"></span><span class="dlc-radio-switch dlc-switch-right"></span>
-              <span class="dlc-radio-display"><b>A.T.L.A.S.</b><small>TX16S / EdgeTX 2.12.6</small><i class="dlc-wave"></i></span>
-              <span class="dlc-radio-stick dlc-stick-left"></span><span class="dlc-radio-stick dlc-stick-right"></span>
-              <span class="dlc-radio-knob"></span>
-            </div>
-          </div>
-          <p class="kicker">RADIO / THEMES / SOUNDS / LUA</p>
-          <h3 id="tx16sTitle">A.T.L.A.S. TX16S <span>EdgeTX Edition</span></h3>
-          <p class="dlc-tx16s-description" data-dlc-text="description">Фирменная тема A.T.L.A.S. для RadioMaster TX16S: EdgeTX 2.12.6, полный SD-пакет, графика, Lua-скрипты, украинская озвучка и две демонстрационные модели.</p>
-          <div class="dlc-tx16s-spec"><span>EdgeTX <b>2.12.6</b></span><span>ATLAS <b>1.3.2</b></span><span>ZIP <b>24.3 MiB</b></span></div>
+        </article>
+        <article class="dlc-card dlc-tx16s-card" id="tx16s" aria-labelledby="tx16sTitle">
+          <header class="dlc-card-head">
+            <svg class="dlc-card-icon" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><defs><linearGradient id="dlcGoldRadio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd97c"/><stop offset="1" stop-color="#b9a24a"/></linearGradient></defs><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="url(#dlcGoldRadio)" stroke="#6f6a30" stroke-width="2.5"/><g fill="none" stroke="#17210f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 10v7"/><rect x="11" y="17" width="34" height="27" rx="8"/><path d="M19 17v-4M37 17v-4"/></g><rect x="19" y="22" width="18" height="8" rx="1.5" fill="#17210f"/><circle cx="19" cy="37" r="3" fill="#17210f"/><circle cx="37" cy="37" r="3" fill="#17210f"/></svg>
+            <div class="dlc-card-title"><p class="kicker">02 / RADIO · EDGETX</p><h3 id="tx16sTitle">A.T.L.A.S. TX16S <span>EdgeTX Edition</span></h3></div>
+          </header>
+          <p class="dlc-card-desc dlc-tx16s-description" data-dlc-text="description">Фирменный комплект A.T.L.A.S. для RadioMaster TX16S: EdgeTX 2.12.6, полная SD-карта, оформление, Lua-скрипты, украинская озвучка и модели ATLPlane / ATL-FG.</p>
+          <div class="api-panel-meta dlc-tx16s-spec"><span>v1.3.2</span><span>EdgeTX 2.12.6</span><span>ZIP 24.3 MiB</span></div>
           <div class="dlc-tx16s-downloads">
             <a id="tx16sDownload" class="btn btn-primary" href="downloads/ATLAS_TX16S_1.3.2_FULL_SD.zip" download="ATLAS_TX16S_1.3.2_FULL_SD.zip" hidden data-dlc-text="download">Скачать ZIP · полный комплект</a>
-            <span id="tx16sPending" class="dlc-tx16s-pending" role="status" data-dlc-text="pending">Пакет готовится к публикации на GitHub</span>
+            <span id="tx16sPending" class="dlc-pending dlc-tx16s-pending" role="status" data-dlc-text="pending">Пакет готовится к публикации на GitHub</span>
           </div>
-          <div class="dlc-tx16s-sha"><span>SHA-256 · ATLAS_TX16S_1.3.2_FULL_SD.zip</span><code>2f0da2abc76fe7d09087fe5a537aad2868422b6423e5fc5b4bf9d993f0da2c94</code></div>
-          <p class="dlc-tx16s-warning" data-dlc-text="warning">Для TX16S / SE / Hall / MKII. НЕ подходит для TX16S MK3. Архив рассчитан на чистую SD-карту: сохрани RADIO и MODELS, затем откалибруй стики, слайдеры и 6POS. Перед полётом проверь каналы и RF-модуль.</p>
+          <p class="dlc-card-warning dlc-tx16s-warning" data-dlc-text="warning">Для TX16S / SE / Hall / MKII. НЕ подходит для TX16S MK3. Архив рассчитан на чистую SD-карту: сохрани RADIO и MODELS, затем откалибруй стики, слайдеры и 6POS. Перед полётом проверь каналы и RF-модуль.</p>
           <details class="dlc-tx16s-help"><summary data-dlc-text="guideTitle">Установка и состав пакета</summary>
             <ol class="api-panel-steps"><li data-dlc-text="step1">Сохрани содержимое SD-карты, модели и настройки пульта. Если установлен EdgeTX 2.12.6, повторная запись BIN не нужна.</li>
               <li data-dlc-text="step2">Скопируй содержимое ZIP в корень чистой SD-карты, без дополнительной папки. FIRMWARE/tx16s.bin — отдельно прошиваемый файл, остальные папки — SD-данные.</li>
               <li data-dlc-text="step3">После включения выполни SYS → Hardware → Calibration, включая все положения 6POS. Проверь выбранную модель, направления, выключенный RF и собственную привязку.</li></ol>
-            <p data-dlc-text="details">В комплект входят тема A.T.L.A.S., splash/изображения, Lua-скрипты, звуки на украинском и модели ATLPlane и ATL-FG. Звуковые сообщения ARM/DISARM реагируют на жест стиков, а не подтверждают реальное состояние автопилота.</p>
+            <p class="api-panel-note" data-dlc-text="details">В комплект входят тема A.T.L.A.S., splash/изображения, Lua-скрипты, звуки на украинском и модели ATLPlane и ATL-FG. Звуковые сообщения ARM/DISARM реагируют на жест стиков, а не подтверждают реальное состояние автопилота.</p>
             <p class="dlc-tx16s-official"><a href="https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6" target="_blank" rel="noopener noreferrer" data-dlc-text="official">Официальный EdgeTX 2.12.6 ↗</a></p>
+            <div class="api-panel-hash dlc-tx16s-sha"><span>SHA-256 · ATLAS_TX16S_1.3.2_FULL_SD.zip</span><code>2f0da2abc76fe7d09087fe5a537aad2868422b6423e5fc5b4bf9d993f0da2c94</code></div>
+          </details>
+        </article>
+        <article class="dlc-card dlc-sim-card" id="atlas-sim" aria-labelledby="simTitle">
+          <header class="dlc-card-head">
+            <svg class="dlc-card-icon" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><defs><linearGradient id="dlcGoldSim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd97c"/><stop offset="1" stop-color="#b9a24a"/></linearGradient></defs><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="url(#dlcGoldSim)" stroke="#6f6a30" stroke-width="2.5"/><g fill="#17210f"><path d="M28 9c2 0 3 1.5 3 4v9l15 9v4l-15-3v8l5 4v3l-8-2-8 2v-3l5-4v-8l-15 3v-4l15-9v-9c0-2.5 1-4 3-4z"/></g></svg>
+            <div class="dlc-card-title"><p class="kicker">03 / FLIGHT SIM</p><h3 id="simTitle" data-sim-text="title">Симулятор полёта A.T.L.A.S. Sim</h3></div>
+          </header>
+          <p class="dlc-card-desc" data-sim-text="description">Полёт на нашей модели с прошивкой A.T.L.A.S. (NoAID) прямо на ПК: FlightGear, управление с TX16S, Xbox 360 или клавиатуры, панель SkyLine и Mission Planner с плагином позиции — в одном окне управления.</p>
+          <div class="api-panel-meta"><span id="simVersion">v1.0.0</span><span data-sim-text="os">Windows 10 / 11 · 64 бит</span><span>FlightGear 2024.1</span><span id="simSize">≈ 95 MiB</span></div>
+          <div class="dlc-sim-downloads">
+            <button id="simDownload" class="btn btn-primary" type="button" hidden data-sim-text="download">Скачать установщик · по PIN</button>
+            <span id="simPending" class="dlc-pending" role="status" data-sim-text="pending">Установщик готовится к публикации</span>
+          </div>
+          <p class="dlc-card-note" data-sim-text="pinNote">Скачивание защищено PIN-кодом проекта — тем же, что для прошивок. После загрузки сверь SHA-256.</p>
+          <p class="api-panel-note" data-sim-text="downloadNote">Установщик пока без цифровой подписи, а файл новый: Microsoft Edge и SmartScreen могут написать, что файл «редко скачивают». Как его открыть — в разделе «Установка, управление и состав».</p>
+          <details class="dlc-tx16s-help"><summary data-sim-text="guideTitle">Установка, управление и состав</summary>
+            <p class="api-panel-note" data-sim-text="unsigned">Это предупреждение о репутации нового файла, а не вердикт антивируса. Чтобы убедиться, что файл не подменён, сверь его SHA-256 с указанным ниже (PowerShell: Get-FileHash путь\к\файлу.exe). Если Edge блокирует загрузку, открой меню «…» у файла в списке загрузок и выбери «Сохранить» (при необходимости «Показать больше» → «Всё равно сохранить»); при запуске в окне SmartScreen нажми «Подробнее» → «Выполнить в любом случае».</p>
+            <ol class="api-panel-steps"><li data-sim-text="step1">Скачай установщик по PIN и запусти его. Установка идёт в папку пользователя; по желанию отметь Mission Planner с нашим плагином позиции и автоматическую установку FlightGear.</li>
+              <li data-sim-text="step2">FlightGear 2024.1 (установщик ≈ 79 МиБ и данные ≈ 1,8 ГиБ) скачивается с официальных серверов flightgear.org. Нужны интернет и около 5 ГБ места на время установки; загрузка продолжается после обрыва. Права администратора Windows запрашивает только установщик FlightGear.</li>
+              <li data-sim-text="step3">Открой «A.T.L.A.S. Sim»: окно управления запускает симулятор и FlightGear вместе. Выбери устройство — TX16S, Xbox 360 или клавиатура; схема его управления показана на странице «Управление».</li></ol>
+            <p class="api-panel-note" data-sim-text="controls">ARM и DISARM — удержание 1 с: Xbox — RT и LT (Start — оба действия), клавиатура — Enter и Backspace, TX16S — жест руля направления. DISARM срабатывает на земле; в воздухе борт его отклонит, а окно покажет причину. Спуск с катапульты: Xbox — RB, клавиатура — Space, TX16S — USB-кнопка 1 (CH9, нужен микс на тумблер). Любые кнопки можно переназначить.</p>
+            <p class="api-panel-note" data-sim-text="network">Сам симулятор ничего не отправляет: его части общаются только внутри ПК (127.0.0.1). Интернет нужен для загрузки FlightGear, а FlightGear и Mission Planner используют его для сцен и карт.</p>
+            <p class="api-panel-note" data-sim-text="license">Программа собрана из открытых компонентов (ArduPlane и Mission Planner — GPL v3, FlightGear — GPL); тексты лицензий лежат в папке программы. Исходный код частей на основе ArduPlane выдаётся лично по запросу: напиши через «Как запросить поддержку» в разделе загрузок.</p>
+            <div class="api-panel-hash"><span id="simShaLabel">SHA-256 · ATLAS-Sim-Setup</span><code id="simSha">—</code></div>
           </details>
         </article>
         </div>
@@ -318,8 +336,8 @@
   <script src="js/site/i18n.js?v=release-4.0-nav" defer></script>
   <script src="js/site/api-panel.js?v=1.15.0" defer></script><script src="js/site/tx16s-dlc.js?v=1.3.2" defer></script>
   <script src="js/site/contact-support.js" defer></script>
-  <script src="js/site/firmware-access.js" defer></script>
-  <script src="js/site/firmware-catalog.js?v=boards-x25-tbs-1" defer></script>
+  <script src="js/site/firmware-access.js?v=app-1" defer></script>
+  <script src="js/site/firmware-catalog.js?v=boards-x25-tbs-apps-1" defer></script><script src="js/site/sim-dlc.js?v=1.0.0" defer></script>
   <script src="js/site/app.js?v=boards-carousel-1-release-4.0" defer></script>
   <script src="js/site/release40.js?v=1" defer></script>
   <script src="js/site/support.js" defer></script>

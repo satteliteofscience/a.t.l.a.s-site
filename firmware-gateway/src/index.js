@@ -4,6 +4,9 @@ const ORIGIN='https://satteliteofscience.github.io';
 const MANIFEST_KEY='_internal/firmware-index.json';
 const HEX_ID=/^[a-z0-9][a-z0-9-]{2,90}$/;
 const SHA256=/^[a-f0-9]{64}$/i;
+const HEX_KEY=/^([a-z0-9-]+\/)+[a-zA-Z0-9_.-]+\.hex$/,HEX_FILE=/^[a-zA-Z0-9_.() +\-]{1,180}\.hex$/i;
+const APP_KEY=/^apps\/[a-z0-9-]+\/[a-zA-Z0-9_.-]+\.exe$/,APP_FILE=/^[a-zA-Z0-9_.() +\-]{1,180}\.exe$/i;
+const APP_ID=/^[a-z0-9][a-z0-9-]{1,40}$/,APP_VERSION=/^[0-9]+([.][0-9]+){1,2}$/;
 // Shortest accepted PIN or tester key: the documented minimum. An older, shorter release PIN can be kept working by setting the plain variable
 // MIN_PIN_LENGTH (for example "8") in the Worker settings; the better fix is a new PIN of at least 12 random characters.
 const MIN_PIN_LENGTH=12;
@@ -52,8 +55,13 @@ function checkBuild(index,id){
  const build=index?.builds?.[id];
  if(!build||!['release','early'].includes(build.channel))return null;
  const key=build.object_key;
- if(typeof key!=='string'||!/^([a-z0-9-]+\/)+[a-zA-Z0-9_.-]+\.hex$/.test(key)||key.startsWith('_internal/'))return null;
- if(typeof build.filename!=='string'||!/^[a-zA-Z0-9_.() +\-]{1,180}\.hex$/i.test(build.filename))return null;
+ if(typeof key!=='string'||key.startsWith('_internal/'))return null;
+ // A firmware is a .hex anywhere under its own folders; an add-on program (kind "app", for example the simulator installer) is a .exe under apps/<name>/ only.
+ if(build.kind==='app'){
+  if(!APP_KEY.test(key)||typeof build.filename!=='string'||!APP_FILE.test(build.filename))return null;
+ }else{
+  if(!HEX_KEY.test(key)||typeof build.filename!=='string'||!HEX_FILE.test(build.filename))return null;
+ }
  if(!SHA256.test(build.sha256||''))return null;
  return {...build,id};
 }
@@ -75,7 +83,16 @@ async function buildCatalog(env){
   const build=checkBuild(index,id);
   if(build)candidates.push({id,entry,build});
  }
- const heads=await Promise.all(candidates.map(c=>Promise.resolve(env.FIRMWARE.head(c.build.object_key)).catch(()=>null)));
+ // Add-on programs (kind "app") are listed next to the firmware, in a separate array, under the same rules: published, release channel, a well formed entry and an object of the exact size.
+ const appCandidates=[];
+ for(const [id,entry] of Object.entries(index?.builds||{}).slice(0,100)){
+  if(entry?.kind!=='app'||entry.published!==true||entry.channel!=='release'||!APP_ID.test(entry.app_id||'')||
+     !APP_VERSION.test(entry.version||'')||!Number.isSafeInteger(entry.bytes)||entry.bytes<=0)continue;
+  const build=checkBuild(index,id);
+  if(build)appCandidates.push({id,entry,build});
+ }
+ const head=c=>Promise.resolve(env.FIRMWARE.head(c.build.object_key)).catch(()=>null);
+ const [heads,appHeads]=await Promise.all([Promise.all(candidates.map(head)),Promise.all(appCandidates.map(head))]);
  const published=[];
  candidates.forEach((c,i)=>{
   const head=heads[i];
@@ -87,7 +104,18 @@ async function buildCatalog(env){
    label:typeof c.entry.label==='string'?c.entry.label.slice(0,160):'A.T.L.A.S. Release '+c.entry.version
   });
  });
- return {schema:1,builds:published};
+ const apps=[];
+ appCandidates.forEach((c,i)=>{
+  const head=appHeads[i];
+  if(!head||head.size!==c.entry.bytes)return;
+  apps.push({
+   app_id:c.entry.app_id,version:c.entry.version,secure_id:c.id,channel:'release',kind:'app',
+   filename:c.build.filename,sha256:c.build.sha256.toLowerCase(),bytes:c.entry.bytes,
+   timestamp:Number.isSafeInteger(c.entry.timestamp)?c.entry.timestamp:0,
+   label:typeof c.entry.label==='string'?c.entry.label.slice(0,160):'A.T.L.A.S. '+c.entry.app_id+' '+c.entry.version
+  });
+ });
+ return {schema:1,builds:published,apps};
 }
 export default {
  async fetch(request,env,ctx){

@@ -25,6 +25,7 @@ This is the server-side component for PIN/key-controlled downloads and site-init
 - `GET /health`: non-sensitive health response.
 - `GET /api/catalog`: the public, metadata-only list of published releases (no object keys). The index is read once per request, the object sizes are checked side by side, and the answer is cached at the edge for 60 seconds (`Cache-Control: public, max-age=60`); only a cache miss reads the bucket and counts against `CATALOG_LIMITER`.
 - `POST /api/firmware/<build-id>`: JSON `{"pin":"your-code"}`; successful response is an attachment body with `X-ATLAS-SHA256` and `Cache-Control: no-store`.
+- **Add-on programs** (for example the simulator installer) use the same two endpoints. Their index record has `"kind": "app"`, an `app_id`, `channel: "release"`, a `.exe` object key under `apps/<name>/` and `published: true`; they are listed in the `apps` array of `/api/catalog` (never mixed into `builds`) and are downloaded with the same release PIN. A firmware record can never be turned into an app, nor the other way round.
 - `OPTIONS /api/firmware/<build-id>`: CORS preflight for the published GitHub Pages origin.
 - There are **no public asset GET** or upload endpoints.
 

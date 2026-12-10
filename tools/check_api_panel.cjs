@@ -83,4 +83,42 @@ for(const lang of ['ru','uk','en','ru']){
 }
 assert.equal(new Set(titles).size,3);
 assert.equal(titles[0],titles[3]);
-console.log('PASS: public panel installer hash/size, downloadable link, collapsed setup guide and RU/UA/EN switching.');
+// the simulator card: it stands in the DLC section next to the panel and the radio kit, has no direct file link (the installer is only served by the PIN gateway),
+// keeps everything long folded and has a wording in all three languages; the button stays hidden until the gateway catalogue lists the installer
+const dlcSection=html.slice(html.indexOf('id="api-panel"'),html.indexOf('id="guide"'));
+const simCard=dlcSection.slice(dlcSection.indexOf('id="atlas-sim"'));
+assert.ok(dlcSection.includes('id="skyline-panel"')&&dlcSection.includes('id="tx16s"')&&simCard.length>200,'three cards in the DLC section');
+assert.equal((dlcSection.match(/<article class="dlc-card/g)||[]).length,3);
+assert.ok(!/href="[^"#]*\.exe"/.test(simCard)&&!/<a [^>]*download=/.test(simCard),'no direct public link to the simulator installer');
+assert.ok(/<button id="simDownload"[^>]* hidden/.test(simCard),'the simulator button is hidden until the catalogue offers the file');
+assert.ok(/<details class="[^"]*">/.test(simCard)&&!/<details[^>]* open/.test(simCard),'the simulator guide is folded');
+assert.ok(html.includes('js/site/sim-dlc.js')&&html.indexOf('js/site/sim-dlc.js')>html.indexOf('js/site/firmware-catalog.js'),'sim-dlc.js runs after the catalogue script');
+{
+ const simKeys=[...new Set([...html.matchAll(/data-sim-text="([^"]+)"/g)].map(m=>m[1]))];
+ const simNodes=simKeys.map(simText=>({dataset:{simText},textContent:''}));
+ const byId={simDownload:{hidden:true,addEventListener(){}},simPending:{hidden:false},simVersion:{},simSize:{},simShaLabel:{},simSha:{}};
+ const simHandlers={};
+ const simWindow={AtlasI18n:{lang:'ru'},addEventListener:(name,fn)=>{simHandlers[name]=fn;},
+  AtlasFirmwareCatalog:{apps:async()=>[{app_id:'atlas-sim',version:'1.0.0',secure_id:'atlas-sim-1-0-0',filename:'ATLAS-Sim-Setup-1.0.0.exe',sha256:'a'.repeat(64),bytes:104857600,timestamp:1}]},AtlasFirmwareAccess:{download:async()=>{}}};
+ const simDocument={documentElement:{lang:'ru'},getElementById:id=>byId[id],querySelectorAll:()=>simNodes,addEventListener(){}};
+ vm.runInNewContext(fs.readFileSync('js/site/sim-dlc.js','utf8'),{window:simWindow,document:simDocument});
+ const simTitles=[];
+ for(const lang of ['ru','uk','en','ru']){
+  simWindow.AtlasI18n.lang=lang;simHandlers['atlas:languagechange']();
+  for(const node of simNodes)assert.ok(node.textContent.trim(),`${lang}: missing simulator text ${node.dataset.simText}`);
+  const of=key=>simNodes.find(node=>node.dataset.simText===key).textContent;
+  simTitles.push(of('title'));
+  for(const word of ['Edge','SmartScreen'])assert.ok(of('downloadNote').includes(word),`${lang}: the simulator notice names ${word}`);
+  assert.ok(of('unsigned').includes('SHA-256')&&of('step2').includes('FlightGear'),`${lang}: checksum and FlightGear are explained`);
+  assert.ok(of('controls').includes('CH9')&&of('controls').includes('RB'),`${lang}: the controls note names the catapult buttons`);
+ }
+ assert.equal(new Set(simTitles).size,3);assert.equal(simTitles[0],simTitles[3]);
+ // the catalogue answer is applied after the first tick: the button appears and the numbers come from the catalogue
+ setImmediate(()=>{
+  assert.equal(byId.simDownload.hidden,false,'the button appears when the catalogue offers the installer');
+  assert.equal(byId.simPending.hidden,true);
+  assert.equal(byId.simVersion.textContent,'v1.0.0');assert.equal(byId.simSize.textContent,'100,0 MiB');
+  assert.equal(byId.simSha.textContent,'a'.repeat(64));
+ });
+}
+console.log('PASS: public panel installer hash/size, downloadable link, collapsed setup guide, RU/UA/EN switching and the simulator DLC card.');

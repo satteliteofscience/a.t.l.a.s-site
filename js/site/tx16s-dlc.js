@@ -3,7 +3,7 @@
 'use strict';
 const versions={
 ru:{
- subtitle:'Дополнения к A.T.L.A.S.: наземная API-панель и фирменный комплект для RadioMaster TX16S.',
+ subtitle:'Дополнения к A.T.L.A.S.: наземная API-панель, фирменный комплект для RadioMaster TX16S и симулятор полёта для ПК.',
  description:'Фирменный комплект A.T.L.A.S. для RadioMaster TX16S: EdgeTX 2.12.6, полная SD-карта, оформление, Lua-скрипты, украинская озвучка и модели ATLPlane / ATL-FG.',
  download:'Скачать ZIP · полный комплект',
  pending:'ZIP готовится к публикации на GitHub',
@@ -16,7 +16,7 @@ ru:{
  official:'Официальный EdgeTX 2.12.6 ↗'
 },
 uk:{
- subtitle:'Доповнення до A.T.L.A.S.: наземна API-панель і фірмовий комплект для RadioMaster TX16S.',
+ subtitle:'Доповнення до A.T.L.A.S.: наземна API-панель, фірмовий комплект для RadioMaster TX16S і симулятор польоту для ПК.',
  description:'Фірмовий комплект A.T.L.A.S. для RadioMaster TX16S: EdgeTX 2.12.6, повна SD-карта, оформлення, Lua-скрипти, українське озвучення та моделі ATLPlane / ATL-FG.',
  download:'Завантажити ZIP · повний комплект',
  pending:'ZIP готується до публікації на GitHub',
@@ -29,7 +29,7 @@ uk:{
  official:'Офіційний EdgeTX 2.12.6 ↗'
 },
 en:{
- subtitle:'A.T.L.A.S. add-ons: the ground-station API panel and a themed RadioMaster TX16S package.',
+ subtitle:'A.T.L.A.S. add-ons: the ground-station API panel, a themed RadioMaster TX16S package and a flight simulator for the PC.',
  description:'A.T.L.A.S. TX16S edition: EdgeTX 2.12.6 firmware, full SD card pack, custom theme, Lua scripts, Ukrainian voice prompts, and ATLPlane / ATL-FG models.',
  download:'Download ZIP · full package',
  pending:'ZIP release is pending on GitHub',

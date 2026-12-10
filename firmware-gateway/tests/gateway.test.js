@@ -162,6 +162,81 @@ test('after the first answer the catalog comes from the edge cache: only a miss 
  }finally{delete globalThis.caches;}
 });
 
+const appEntry=(over={})=>({
+ channel:'release',kind:'app',app_id:'atlas-sim',version:'1.0.0',
+ object_key:'apps/atlas-sim/ATLAS-Sim-Setup-1.0.0.exe',filename:'ATLAS-Sim-Setup-1.0.0.exe',
+ sha256:'f'.repeat(64),bytes:6,timestamp:1796000000,label:'A.T.L.A.S. Sim 1.0.0',published:true,...over
+});
+function appEnv(env,builds,sizes={}){
+ const idx={schema:1,builds};
+ env.FIRMWARE.get=async key=>key==='_internal/firmware-index.json'?{text:async()=>JSON.stringify(idx)}:
+  key==='apps/atlas-sim/ATLAS-Sim-Setup-1.0.0.exe'?{body:new Uint8Array([77,90,1,2,3,4]),size:6}:null;
+ env.FIRMWARE.head=async key=>key in sizes?{size:sizes[key]}:null;
+ return env;
+}
+test('an add-on program (.exe under apps/) is served behind the same release PIN and is never reachable as firmware',async()=>{
+ const env=appEnv(await fakeEnv(),{'atlas-sim-1-0-0':appEntry()});
+ const ok=await call(env,'atlas-sim-1-0-0','Shared-PIN-123456');
+ assert.equal(ok.status,200);
+ assert.equal(ok.headers.get('X-ATLAS-SHA256'),'f'.repeat(64));
+ assert.match(ok.headers.get('Content-Disposition'),/ATLAS-Sim-Setup-1\.0\.0\.exe/);
+ assert.equal((await ok.arrayBuffer()).byteLength,6);
+ assert.equal((await call(env,'atlas-sim-1-0-0','wrong-pin-123456')).status,401);
+ // an early tester key is limited to its own builds, so it does not open the program either
+ assert.equal((await call(env,'atlas-sim-1-0-0','PERSONAL-KEY-EXAMPLE-1')).status,401);
+});
+test('app entries must be well formed: .exe only with kind app and only under apps/<name>/; a .hex entry cannot become an app',async()=>{
+ const bad={
+  'exe-without-kind':appEntry({kind:undefined}),
+  'app-hex-key':appEntry({object_key:'apps/atlas-sim/x.hex',filename:'x.hex'}),
+  'app-other-folder':appEntry({object_key:'release/ATLAS-Sim-Setup-1.0.0.exe'}),
+  'app-deep-folder':appEntry({object_key:'apps/atlas-sim/sub/ATLAS-Sim-Setup-1.0.0.exe'}),
+  'app-internal':appEntry({object_key:'_internal/ATLAS-Sim-Setup-1.0.0.exe'}),
+  'app-bad-name':appEntry({filename:'../evil.exe'}),
+  'app-hex-name':appEntry({filename:'ATLAS-Sim.hex'}),
+  'app-bad-sha':appEntry({sha256:'xyz'}),
+  'hex-with-app-kind':{channel:'release',kind:'app',object_key:'release/test-1.hex',filename:'test-1.hex',sha256:'a'.repeat(64)}
+ };
+ const env=appEnv(await fakeEnv(),bad,{'apps/atlas-sim/ATLAS-Sim-Setup-1.0.0.exe':6});
+ for(const id of Object.keys(bad))assert.equal((await call(env,id,'Shared-PIN-123456')).status,401,id);
+});
+test('the public catalog lists published, correctly sized apps in a separate array and keeps the firmware list as it was',async()=>{
+ const key='apps/atlas-sim/ATLAS-Sim-Setup-1.0.0.exe';
+ const builds={
+  'atlas-sim-1-0-0':appEntry(),
+  'atlas-sim-draft':appEntry({published:false,object_key:'apps/atlas-sim/draft.exe',filename:'draft.exe'}),
+  'atlas-sim-early':appEntry({channel:'early',object_key:'apps/atlas-sim/early.exe',filename:'early.exe'}),
+  'atlas-sim-wrong-size':appEntry({object_key:'apps/atlas-sim/size.exe',filename:'size.exe'}),
+  'atlas-sim-no-id':appEntry({app_id:'',object_key:'apps/atlas-sim/noid.exe',filename:'noid.exe'}),
+  'atlas-sim-bad-version':appEntry({version:'one',object_key:'apps/atlas-sim/ver.exe',filename:'ver.exe'}),
+  'matek-h743-v3-release-1-2':{channel:'release',board_id:'matek-h743-wing-v3',version:'1.2',object_key:'release/matek-h743-v3-release-1-2.hex',filename:'ATLAS-Matek-H743-V3-release-1.2.hex',sha256:'c'.repeat(64),bytes:11,timestamp:1794480000,published:true}
+ };
+ const env=appEnv(await fakeEnv(),builds,{[key]:6,'apps/atlas-sim/size.exe':7,'apps/atlas-sim/draft.exe':6,'apps/atlas-sim/early.exe':6,'apps/atlas-sim/noid.exe':6,'apps/atlas-sim/ver.exe':6,'release/matek-h743-v3-release-1-2.hex':11});
+ const body=await (await askCatalog(env)).json();
+ assert.equal(body.schema,1);
+ assert.equal(body.builds.length,1);assert.equal(body.builds[0].secure_id,'matek-h743-v3-release-1-2');
+ assert.equal(body.apps.length,1);
+ const app=body.apps[0];
+ assert.deepEqual(Object.keys(app).sort(),['app_id','bytes','channel','filename','kind','label','secure_id','sha256','timestamp','version']);
+ assert.equal(app.secure_id,'atlas-sim-1-0-0');assert.equal(app.app_id,'atlas-sim');assert.equal(app.bytes,6);assert.equal(app.version,'1.0.0');
+ assert.equal('object_key' in app,false);
+ // a missing object takes the app out of the list, the firmware stays
+ env.FIRMWARE.head=async k=>k==='release/matek-h743-v3-release-1-2.hex'?{size:11}:null;
+ const without=await (await askCatalog(env)).json();
+ assert.equal(without.apps.length,0);assert.equal(without.builds.length,1);
+ // a head() that throws only drops that entry
+ env.FIRMWARE.head=async k=>{if(k===key)throw new Error('bucket hiccup');return {size:11};};
+ const hiccup=await (await askCatalog(env)).json();
+ assert.equal(hiccup.apps.length,0);assert.equal(hiccup.builds.length,1);
+});
+test('the catalog of an index without any app still has an empty apps array',async()=>{
+ const env=await fakeEnv();
+ env.FIRMWARE.get=async key=>key==='_internal/firmware-index.json'?{text:async()=>JSON.stringify(catalogOf(2))}:null;
+ env.FIRMWARE.head=async()=>({size:11});
+ const body=await (await askCatalog(env)).json();
+ assert.equal(body.builds.length,2);assert.deepEqual(body.apps,[]);
+});
+
 test('a catalog miss over the limit gets 429 with Retry-After; without the binding the catalog still works',async()=>{
  const env=await fakeEnv();
  env.FIRMWARE.get=async key=>key==='_internal/firmware-index.json'?{text:async()=>JSON.stringify({schema:1,builds:{}})}:null;
