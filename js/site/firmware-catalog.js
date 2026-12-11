@@ -59,7 +59,7 @@ async function remote(){
    board_id:item.board_id,secure_id:item.secure_id,filename:item.filename,
    version:item.version,channel:'release',sha256:item.sha256.toLowerCase(),
    bytes:item.bytes,timestamp:Number(item.timestamp)||0,
-   label:typeof item.label==='string'?item.label.slice(0,160):'A.T.L.A.S. Release '+item.version
+   label:typeof item.label==='string'?item.label.replace(/(?:\u00c2|\u0412)\u00b7/g,'\u00b7').slice(0,160):'A.T.L.A.S. Release '+item.version
   }));
  }catch{return [];} // Existing gateway without /api/catalog: retain 1.0.
 }
