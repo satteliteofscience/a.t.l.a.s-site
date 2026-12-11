@@ -39,8 +39,10 @@ assert.match(matek.version_descriptions['1.0'].ru,/ArduPlane 4\.7\.2/,'the Matek
 assert.match(matek.description,/Matek H743-WING V3/,'Matek catalog description must name the target board');
 assert.match(matek.downloads[0].sha256,/^[a-f0-9]{64}$/i,'firmware SHA-256 must remain intact');
 assert.equal(matek.downloads[0].channel,'release','firmware download channel must remain release');
-assert.equal(matek.downloads[0].source_verified,false,'do not imply GPL corresponding source is already verified');
-assert.equal(matek.downloads[0].source_url,'','do not invent a source URL');
+const legacy=matek.downloads.find(f=>f.secure_id==='matek-h743-v3-release-1');
+assert.ok(legacy);
+assert.equal(legacy.source_verified,false,'do not imply GPL corresponding source is already verified');
+assert.equal(legacy.source_url,'','do not invent a source URL');
 const history=JSON.parse(read('data/firmware-history.json'));
 assert.equal(history.releases[0].label,'A.T.L.A.S. Release 1.0 · ArduPlane 4.7.2');
 const changelog=JSON.parse(read('data/changelog.json'));

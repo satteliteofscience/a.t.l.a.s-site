@@ -17,16 +17,20 @@ let memo=null,memoAt=0;
 async function catalogue(){
  if(memo&&Date.now()-memoAt<30000)return memo;
  const pending=(async()=>{
-  const r=await fetch(new URL('data/firmware-access.json',document.baseURI),{cache:'no-store'});
+  const controller=new AbortController();
+  const deadline=setTimeout(()=>controller.abort(),8000);
+  try{
+  const r=await fetch(new URL('data/firmware-access.json',document.baseURI),{cache:'no-store',signal:controller.signal});
   if(!r.ok)return null;
   const config=await r.json();
   if(config.enabled!==true)return null;
   const url=new URL(config.gateway_url);
   if(url.protocol!=='https:'||url.pathname!=='/'||url.username||url.password||url.search||url.hash)return null;
-  const response=await fetch(url.origin+'/api/catalog',{cache:'no-store',credentials:'omit'});
+  const response=await fetch(url.origin+'/api/catalog',{cache:'no-store',credentials:'omit',signal:controller.signal});
   if(!response.ok)return null;
   const data=await response.json();
   return data.schema===1&&Array.isArray(data.builds)?data:null;
+  }finally{clearTimeout(deadline);}
  })();
  memo=pending;memoAt=Date.now();
  try{if(await pending)return pending;}catch{}

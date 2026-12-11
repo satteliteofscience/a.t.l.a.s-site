@@ -80,7 +80,7 @@ function render(){
   }
  }
  const list=$('globalChanges');list.replaceChildren();
- if(st.state==='noparams'||st.state==='unsupported'||!st.changes.length){const li=document.createElement('li');li.textContent=tr('nothing');list.append(li);}
+ if(st.state==='noparams'||st.state==='unsupported'||!st.changes.length){const li=document.createElement('li');li.textContent=tr(st.state==='noparams'?'noparams':st.state==='unsupported'?'unsupported':'nothing');list.append(li);}
  else for(const c of st.changes){const li=document.createElement('li');li.textContent=`${c.name}: ${c.current??'—'} → ${c.target}`;list.append(li);}
  const writable=ready&&api.canWrite()&&st.state!=='unsupported';
  $('globalApply').disabled=busy||!writable||st.state==='active';

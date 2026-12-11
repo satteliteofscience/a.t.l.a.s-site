@@ -10,7 +10,7 @@ ru:{
  description:'Полёт на нашей модели с прошивкой A.T.L.A.S. (NoAID) прямо на ПК: FlightGear, управление с TX16S, Xbox 360 или клавиатуры, панель SkyLine LRS и Mission Planner с плагином позиции — в одном окне управления.',
  os:'Windows 10 / 11 · 64 бит',
  download:'Скачать установщик · по PIN',
- pending:'Установщик готовится к публикации',
+ pending:'Установщик пока недоступен. Попробуй обновить страницу.',
  pinNote:'Скачивание защищено PIN-кодом проекта — тем же, что для прошивок. После загрузки сверь SHA-256.',
  downloadNote:'Установщик пока без цифровой подписи, а файл новый: Microsoft Edge и SmartScreen могут написать, что файл «редко скачивают». Как его открыть — в разделе «Установка, управление и состав».',
  guideTitle:'Установка, управление и состав',
@@ -18,9 +18,9 @@ ru:{
  step1:"Скачай установщик по PIN и запусти его. По желанию отметь Mission Planner, FlightGear и «Следящая антенна». Эта галочка добавляет управление и карту антенны во встроенную панель.",
  step2:'FlightGear 2024.1 (установщик ≈ 79 МиБ и данные ≈ 1,8 ГиБ) скачивается с официальных серверов flightgear.org. Нужны интернет и около 5 ГБ места на время установки; загрузка продолжается после обрыва. Права администратора Windows запрашивает только установщик FlightGear.',
  step3:'Открой «A.T.L.A.S. Sim»: окно управления запускает симулятор и FlightGear вместе. Выбери устройство — TX16S, Xbox 360 или клавиатура; схема его управления показана на странице «Управление».',
- controls:'ARM и DISARM — удержание 1 с: Xbox — RT и LT (Start — оба действия), клавиатура — Enter и Backspace, TX16S — руль вправо/влево на 2 с при минимальном газе; сначала верни руль в центр. DISARM срабатывает на земле; в воздухе борт его отклонит, а окно покажет причину. Спуск с катапульты: Xbox — RB, клавиатура — Space, TX16S — USB-кнопка 1 (CH9, нужен микс на тумблер). Любые кнопки можно переназначить.',
+ controls:'ARM и DISARM — удержание 1 с: Xbox — RT и LT (Start — оба действия), клавиатура — Enter и Backspace, TX16S — руль вправо/влево на 2 с при минимальном газе; сначала верни руль в центр. DISARM срабатывает на земле; в воздухе борт его отклонит, а окно покажет причину. Спуск с катапульты: Xbox — RB, клавиатура — Space, TX16S — SH / CH9 в обновлённой ATL-FG: −100% ожидание, +100% спуск (USB-кнопка 1). Любые кнопки можно переназначить.',
  network:"Полётная симуляция работает внутри ПК. Карта антенны использует OpenStreetMap и общий кэш с мини-картой FlightGear; для новой местности нужен интернет. Реальная антенна подключается по Ethernet только после отдельного выбора.",
- antenna:"1.0.3 · Компактная антенна: четыре кнопки настроек, карта отдельно от прокрутки, центрирование по борту. Исправлены обрыв панели через 30 секунд без команд и мигание кнопок ARM/DISARM. В установщике отметь «Следящая антенна»: доступны виртуальное устройство, ручной поворот, север и AUTO, источники NAV и SIM. При потере координат AUTO прекращается; повторно его включает оператор. Виртуальная модель не проверяет механику и радиолинию настоящей антенны.",
+ antenna:"1.0.4 · SH / CH9 запускает катапульту только перед взлётом; удержание и переподключение USB не повторяют импульс. Снятые назначения сохраняются после перезапуска, состояние связи панели обновляется сразу. Компактная антенна: четыре кнопки настроек, карта отдельно от прокрутки, центрирование по борту. Исправлены обрыв панели через 30 секунд без команд и мигание кнопок ARM/DISARM. В установщике отметь «Следящая антенна»: доступны виртуальное устройство, ручной поворот, север и AUTO, источники NAV и SIM. При потере координат AUTO прекращается; повторно его включает оператор. Виртуальная модель не проверяет механику и радиолинию настоящей антенны.",
  license:'Программа собрана из открытых компонентов (ArduPlane и Mission Planner — GPL v3, FlightGear — GPL); тексты лицензий лежат в папке программы. Исходный код частей на основе ArduPlane выдаётся лично по запросу: напиши через «Как запросить поддержку» в разделе загрузок.'
 },
 uk:{
@@ -28,7 +28,7 @@ uk:{
  description:'Політ на нашій моделі з прошивкою A.T.L.A.S. (NoAID) просто на ПК: FlightGear, керування з TX16S, Xbox 360 або клавіатури, панель SkyLine LRS і Mission Planner з плагіном позиції — в одному вікні керування.',
  os:'Windows 10 / 11 · 64 біт',
  download:'Завантажити інсталятор · за PIN',
- pending:'Інсталятор готується до публікації',
+ pending:'Інсталятор поки недоступний. Спробуй оновити сторінку.',
  pinNote:'Завантаження захищене PIN-кодом проєкту — тим самим, що для прошивок. Після завантаження звір SHA-256.',
  downloadNote:'Інсталятор поки без цифрового підпису, а файл новий: Microsoft Edge і SmartScreen можуть написати, що файл «рідко завантажують». Як його відкрити — у розділі «Встановлення, керування та склад».',
  guideTitle:'Встановлення, керування та склад',
@@ -36,9 +36,9 @@ uk:{
  step1:"Завантаж інсталятор за PIN і запусти його. За бажанням познач Mission Planner, FlightGear і «Стежна антена». Ця галочка додає керування та мапу антени у вбудовану панель.",
  step2:'FlightGear 2024.1 (інсталятор ≈ 79 МіБ і дані ≈ 1,8 ГіБ) завантажується з офіційних серверів flightgear.org. Потрібні інтернет і близько 5 ГБ місця на час встановлення; завантаження продовжується після обриву. Права адміністратора Windows запитує лише інсталятор FlightGear.',
  step3:'Відкрий «A.T.L.A.S. Sim»: вікно керування запускає симулятор і FlightGear разом. Обери пристрій — TX16S, Xbox 360 або клавіатура; схема його керування показана на сторінці «Керування».',
- controls:'ARM і DISARM — утримання 1 с: Xbox — RT і LT (Start — обидві дії), клавіатура — Enter і Backspace, TX16S — кермо вправо/вліво на 2 с при мінімальному газі; спочатку поверни кермо в центр. DISARM спрацьовує на землі; в повітрі борт його відхилить, а вікно покаже причину. Спуск із катапульти: Xbox — RB, клавіатура — Space, TX16S — USB-кнопка 1 (CH9, потрібен мікс на тумблер). Будь-які кнопки можна перепризначити.',
+ controls:'ARM і DISARM — утримання 1 с: Xbox — RT і LT (Start — обидві дії), клавіатура — Enter і Backspace, TX16S — кермо вправо/вліво на 2 с при мінімальному газі; спочатку поверни кермо в центр. DISARM спрацьовує на землі; в повітрі борт його відхилить, а вікно покаже причину. Спуск із катапульти: Xbox — RB, клавіатура — Space, TX16S — SH / CH9 в оновленій ATL-FG: −100% очікування, +100% спуск (USB-кнопка 1). Будь-які кнопки можна перепризначити.',
  network:"Польотна симуляція працює всередині ПК. Мапа антени використовує OpenStreetMap і спільний кеш із мінікартою FlightGear; для нової місцевості потрібен інтернет. Справжня антена підключається через Ethernet лише після окремого вибору.",
- antenna:"1.0.3 · Компактна антена: чотири кнопки налаштувань, мапа окремо від прокрутки, центрування за бортом. Виправлені розрив панелі через 30 секунд без команд і мерехтіння кнопок ARM/DISARM. В інсталяторі познач «Стежна антена»: доступні віртуальний пристрій, ручний поворот, північ і AUTO, джерела NAV та SIM. При втраті координат AUTO припиняється; повторно його вмикає оператор. Віртуальна модель не перевіряє механіку та радіолінію справжньої антени.",
+ antenna:"1.0.4 · SH / CH9 запускає катапульту лише перед зльотом; утримання й перепідключення USB не повторюють імпульс. Зняті призначення зберігаються після перезапуску, стан зв’язку панелі оновлюється одразу. Компактна антена: чотири кнопки налаштувань, мапа окремо від прокрутки, центрування за бортом. Виправлені розрив панелі через 30 секунд без команд і мерехтіння кнопок ARM/DISARM. В інсталяторі познач «Стежна антена»: доступні віртуальний пристрій, ручний поворот, північ і AUTO, джерела NAV та SIM. При втраті координат AUTO припиняється; повторно його вмикає оператор. Віртуальна модель не перевіряє механіку та радіолінію справжньої антени.",
  license:'Програма зібрана з відкритих компонентів (ArduPlane і Mission Planner — GPL v3, FlightGear — GPL); тексти ліцензій лежать у папці програми. Вихідний код частин на основі ArduPlane видається особисто на запит: напиши через «Як запросити підтримку» у розділі завантажень.'
 },
 en:{
@@ -46,7 +46,7 @@ en:{
  description:'Fly our model with the A.T.L.A.S. (NoAID) firmware on a PC: FlightGear, control from a TX16S, an Xbox 360 pad or the keyboard, the SkyLine panel and Mission Planner with the position plugin — in one control window.',
  os:'Windows 10 / 11 · 64-bit',
  download:'Download installer · PIN',
- pending:'The installer is being prepared for release',
+ pending:'The installer is not available yet. Try refreshing the page.',
  pinNote:'The download is protected by the project PIN — the same one as for the firmware. Compare the SHA-256 after downloading.',
  downloadNote:'The installer has no digital signature yet and the file is new: Microsoft Edge and SmartScreen may say it is “not commonly downloaded”. How to open it is in “Installation, controls and contents”.',
  guideTitle:'Installation, controls and contents',
@@ -54,9 +54,9 @@ en:{
  step1:"Download the installer with the PIN and run it. Optionally select Mission Planner, FlightGear and Tracking antenna. The antenna checkbox adds its controls and map to the embedded panel.",
  step2:'FlightGear 2024.1 (installer ≈ 79 MiB and data ≈ 1.8 GiB) is downloaded from the official flightgear.org servers. You need internet access and about 5 GB of free space during setup; an interrupted download resumes. Only the FlightGear installer asks Windows for administrator rights.',
  step3:'Open “A.T.L.A.S. Sim”: the control window starts the simulator and FlightGear together. Pick a device — TX16S, Xbox 360 or keyboard; its control scheme is shown on the “Controls” page.',
- controls:'ARM and DISARM take a 1 s hold: Xbox — RT and LT (Start does both), keyboard — Enter and Backspace, TX16S — hold rudder right/left for 2 s at idle throttle, centering it first. DISARM works on the ground; in the air the aircraft refuses it and the window shows why. Catapult release: Xbox — RB, keyboard — Space, TX16S — USB button 1 (CH9, needs a mix on a switch). Every button can be reassigned.',
+ controls:'ARM and DISARM take a 1 s hold: Xbox — RT and LT (Start does both), keyboard — Enter and Backspace, TX16S — hold rudder right/left for 2 s at idle throttle, centering it first. DISARM works on the ground; in the air the aircraft refuses it and the window shows why. Catapult release: Xbox — RB, keyboard — Space, TX16S — SH / CH9 in the updated ATL-FG: −100% idle, +100% release (USB button 1). Every button can be reassigned.',
  network:"Flight simulation runs inside the PC. The antenna map uses OpenStreetMap and shares the FlightGear mini-map cache; new areas need internet access. Real antenna Ethernet access requires an explicit device selection.",
- antenna:"1.0.3 · Compact antenna controls: four settings buttons, a separately pinned map and centring on the aircraft. Fixes panel disconnections after 30 seconds without commands and flickering ARM/DISARM buttons. Tick Tracking antenna in setup for the virtual device, manual rotation, north calibration, AUTO and separate NAV/SIM sources. Stale coordinates stop AUTO; the operator must restart it. The virtual model does not verify real antenna mechanics or radio performance.",
+ antenna:"1.0.4 · SH / CH9 releases the catapult only before takeoff; holding it or reconnecting USB does not repeat the pulse. Cleared bindings persist after restarting, and the panel shows disconnections immediately. Compact antenna controls: four settings buttons, a separately pinned map and centring on the aircraft. Fixes panel disconnections after 30 seconds without commands and flickering ARM/DISARM buttons. Tick Tracking antenna in setup for the virtual device, manual rotation, north calibration, AUTO and separate NAV/SIM sources. Stale coordinates stop AUTO; the operator must restart it. The virtual model does not verify real antenna mechanics or radio performance.",
  license:'The program is built from open components (ArduPlane and Mission Planner — GPL v3, FlightGear — GPL); the licence texts are in the program folder. The source code of the ArduPlane-based parts is handed out personally on request: write through “Request board support” in the downloads section.'
 }};
 const $=id=>document.getElementById(id);

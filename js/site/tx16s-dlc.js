@@ -12,7 +12,7 @@ ru:{
  step1:'Сохрани RADIO, MODELS и всю SD-карту. При уже установленной EdgeTX 2.12.6 повторная запись BIN не нужна.',
  step2:'Скопируй всё содержимое ZIP в корень чистой SD-карты. FIRMWARE/tx16s.bin — отдельная прошивка; остальные папки — данные SD.',
  step3:'После запуска выполни SYS → Hardware → Calibration, включая все положения 6POS. Проверь модель, направления каналов, RF-модуль и привязку.',
- details:'В архив входят тема A.T.L.A.S., splash и изображения, Lua-скрипты, украинские звуки, модели ATLPlane и ATL-FG. Озвучка ARM/DISARM реагирует на жест стиков, а не подтверждает фактический ARM автопилота.',
+ details:'В архив входят тема A.T.L.A.S., splash и изображения, Lua-скрипты, украинские звуки, модели ATLPlane и ATL-FG. В модели ATL-FG добавлен спуск катапульты на SH / CH9 (−100% ожидание, +100% спуск). Озвучка ARM/DISARM реагирует на жест стиков, а не подтверждает фактический ARM автопилота.',
  official:'Официальный EdgeTX 2.12.6 ↗'
 },
 uk:{
@@ -25,7 +25,7 @@ uk:{
  step1:'Збережи RADIO, MODELS і всю SD-карту. Якщо EdgeTX 2.12.6 вже встановлено, повторно записувати BIN не потрібно.',
  step2:'Скопіюй увесь вміст ZIP у корінь чистої SD-карти. FIRMWARE/tx16s.bin — окрема прошивка; решта папок — дані SD.',
  step3:'Після запуску виконай SYS → Hardware → Calibration, зокрема всі положення 6POS. Перевір модель, напрямки каналів, RF-модуль та прив’язку.',
- details:'В архіві є тема A.T.L.A.S., splash і зображення, Lua-скрипти, українські звуки, моделі ATLPlane та ATL-FG. Озвучення ARM/DISARM реагує на жест стіків, а не підтверджує реальний ARM автопілота.',
+ details:'В архіві є тема A.T.L.A.S., splash і зображення, Lua-скрипти, українські звуки, моделі ATLPlane та ATL-FG. У моделі ATL-FG додано спуск катапульти на SH / CH9 (−100% очікування, +100% спуск). Озвучення ARM/DISARM реагує на жест стіків, а не підтверджує реальний ARM автопілота.',
  official:'Офіційний EdgeTX 2.12.6 ↗'
 },
 en:{
@@ -38,7 +38,7 @@ en:{
  step1:'Back up RADIO, MODELS and the entire SD card. If EdgeTX 2.12.6 is already installed, there is no need to flash the BIN again.',
  step2:'Copy the ZIP contents directly to the root of a clean SD card. FIRMWARE/tx16s.bin is the separate firmware image; other folders hold SD data.',
  step3:'After boot, run SYS → Hardware → Calibration, including every 6POS position. Check the selected model, channel directions, RF module and binding.',
- details:'Includes A.T.L.A.S. theme, splash and images, Lua scripts, Ukrainian sounds, and ATLPlane / ATL-FG models. ARM/DISARM sound prompts detect a stick gesture, not the actual flight-controller ARM state.',
+ details:'Includes A.T.L.A.S. theme, splash and images, Lua scripts, Ukrainian sounds, and ATLPlane / ATL-FG models. ATL-FG adds SH / CH9 catapult release (−100% idle, +100% release). ARM/DISARM sound prompts detect a stick gesture, not the actual flight-controller ARM state.',
  official:'Official EdgeTX 2.12.6 ↗'
 }
 };
@@ -62,7 +62,7 @@ async function updateAvailability(){
    const type=(response.headers.get('Content-Type')||'').toLowerCase();
    const rawSize=response.headers.get('Content-Length');
    const size=rawSize!==null?Number(rawSize):null;
-   const available=response.ok&&!type.includes('text/html')&&(size===null||size===25519454);
+   const available=response.ok&&!type.includes('text/html')&&(size===null||size===25521674);
    download.hidden=!available;
    pending.hidden=available;
  }catch{

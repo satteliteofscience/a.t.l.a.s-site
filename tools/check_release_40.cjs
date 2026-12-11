@@ -9,11 +9,11 @@ const L = ['ru', 'uk', 'en'];
 const r = load('data/changelog/4.0.js', 'AtlasRelease40');
 assert.equal(r.version, '4.0'); assert.equal(r.id, 'release-4-0'); assert.equal(r.channel, 'GLOBAL UPDATE');
 const titles = {
-  ru: [/NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стук и качание/, /серии бочек/, /После штопора/, /400 часов SITL/, /где 4\.0 может быть хуже/, /Что без GPS исправить нельзя/, /1\.15\.0/, /пяти поддерживаемых плат/, /Проверки 4\.0/],
-  uk: [/NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стукіт і хитання/, /серії бочок/, /Після штопора/, /400 годин SITL/, /де 4\.0 може бути гіршою/, /Що без GPS виправити неможливо/, /1\.15\.0/, /п’яти підтримуваних плат/, /Перевірки 4\.0/],
-  en: [/NOAID_VMODEL/, /NOAID_TILT_REC/, /one IMU/, /launch: knocks and swinging/, /series of rolls/, /After a spin/, /400 hours of SITL/, /where 4\.0 can be worse/, /cannot be fixed without GPS/, /1\.15\.0/, /five supported boards/, /4\.0 checks/]
+  ru: [/4\.0 коротко/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стук и качание/, /серии бочек/, /После штопора/, /400 часов SITL/, /где 4\.0 может быть хуже/, /Что без GPS исправить нельзя/, /1\.15\.0/, /пяти поддерживаемых плат/, /Проверки 4\.0/],
+  uk: [/4\.0 коротко/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стукіт і хитання/, /серії бочок/, /Після штопора/, /400 годин SITL/, /де 4\.0 може бути гіршою/, /Що без GPS виправити неможливо/, /1\.15\.0/, /п’яти підтримуваних плат/, /Перевірки 4\.0/],
+  en: [/4\.0 in short/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /one IMU/, /launch: knocks and swinging/, /series of rolls/, /After a spin/, /400 hours of SITL/, /where 4\.0 can be worse/, /cannot be fixed without GPS/, /1\.15\.0/, /five supported boards/, /4\.0 checks/]
 };
-assert.equal(r.changes.length, titles.ru.length, 'twelve entries: the filter changes, the two fixes of the 400-hour test, the test itself, the caveats and the limits');
+assert.equal(r.changes.length, titles.ru.length, 'thirteen entries: the filter changes, the two fixes of the 400-hour test, the test itself, the caveats and the limits');
 const texts = [];
 for (const lang of L) {
   for (const label of ['baseLabel', 'modLabel', 'sourceLabel']) assert.ok(r[label][lang].length > 3, label + ' ' + lang);

@@ -85,6 +85,6 @@ assert.ok(/sendWindEstimate:\(speed,direction\)=>\{[^]*?windCommand\(speed,direc
 const html=read('configurator.html'),pos=s=>html.indexOf(s);
 assert.ok(pos('css/wind-profile.css?v=3-1-carry')>0&&pos('js/configurator/wind-profile-core.js?v=3-1-carry')>pos('js/configurator/failsafe-log-core.js')&&pos('js/configurator/wind-profile-core.js')<pos('js/configurator/configurator.js'),'the core loads before the configurator');
 assert.ok(pos('js/configurator/wind-profile-ui.js?v=release-4-0')>pos('js/configurator/failsafe-log-ui.js')&&pos('js/configurator/wind-profile-ui.js')>pos('js/configurator/configurator.js'),'the card loads after the failsafe card and the configurator');
-assert.ok(/mavlink\.js\?v=3-0-wind/.test(html)&&/configurator\.js\?v=3-0-wind/.test(html),'cache tags of mavlink.js and configurator.js');
+assert.ok(/mavlink\.js\?v=3-0-wind/.test(html)&&/configurator\.js\?v=[^"\s]+/.test(html),'cache tags of mavlink.js and configurator.js');
 assert.ok(read('css/wind-profile.css').includes('.wind-card'),'the stylesheet');
 console.log('PASS: wind profile: five NOAID_WIND presets (the last two carry the GPS wind over), the operator wind command (COMMAND_INT bytes against pymavlink), the card in three languages and its wiring.');

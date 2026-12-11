@@ -1,0 +1,25 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const original=JSON.parse(fs.readFileSync('data/releases.json','utf8'));
+async function stalled(stage){
+ const timers=new Map();let timerId=0,requests=0,healthy=false;
+ const window={},ctx={window,document:{baseURI:'https://example.test/'},URL,AbortController,
+  setTimeout:(fn,ms)=>{assert.equal(ms,8000);timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id),
+  fetch:async(url,options)=>{requests++;const endpoint=String(url),config=endpoint.includes('firmware-access.json');
+   if(!healthy&&((stage==='config'&&config)||(stage==='gateway'&&!config)))return new Promise((resolve,reject)=>options.signal.addEventListener('abort',()=>reject(new Error('aborted')),{once:true}));
+   return {ok:true,json:async()=>config?{enabled:true,gateway_url:'https://gateway.test/'}:{schema:1,builds:[],apps:[]}};
+  }};
+ vm.runInNewContext(fs.readFileSync('js/site/firmware-catalog.js','utf8'),ctx);
+ const api=window.AtlasFirmwareCatalog;
+ const merged=api.mergeSiteCatalog(original),apps=api.apps();
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(timers.size,1,'concurrent cards share one deadline');
+ for(const fn of [...timers.values()])fn();
+ const result=await merged;assert.equal((await apps).length,0);
+ assert.equal(JSON.stringify(result.boards),JSON.stringify(original.boards),'timeout retains all bundled firmware cards');
+ assert.equal(timers.size,0,'deadline is cleaned up');
+ const before=requests;healthy=true;await api.apps();assert.ok(requests>before,'timed-out catalogue is retried');
+ const after=requests;await api.apps();assert.equal(requests,after,'successful response is reused');
+ assert.equal(timers.size,0);
+}
+(async()=>{await stalled('config');await stalled('gateway');console.log('PASS: stalled config/catalogue deadlines, shared requests, bundled fallback, cleanup and recovery.');})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -13,10 +13,10 @@ assert.equal(config.enabled,true,'PIN-gate must be enabled after verified 200/40
 assert.equal(config.gateway_url,'https://atlas-firmware-gateway.gamingchanel57.workers.dev/');
 const board=catalog.boards.find(b=>b.id==='matek-h743-wing-v3');
 assert.equal(board.status,'available');
-assert.equal(board.downloads.length,1);
-const siteRelease=board.downloads[0];
-const dfuRelease=manifest.files[0];
-for(const data of [siteRelease,dfuRelease,history.releases[0]]){
+assert.ok(board.downloads.length>=1);
+const siteRelease=board.downloads.find(f=>f.secure_id===id);
+const dfuRelease=manifest.files.find(f=>f.secure_id===id);
+for(const data of [siteRelease,dfuRelease,history.releases.find(f=>f.secure_id===id)]){
  assert.equal(data.secure_id,id,'Only allow verified private R2 object ID');
  assert.equal(data.channel,'release');
  assert.equal(data.sha256,sha);
@@ -25,7 +25,8 @@ for(const data of [siteRelease,dfuRelease,history.releases[0]]){
  assert.ok(!('url' in data),'Direct public HEX URL is forbidden');
  assert.ok(!('path' in data),'Direct public HEX path is forbidden');
 }
-assert.equal(manifest.latest,siteRelease.filename);
+assert.ok(board.downloads.some(f=>f.filename===manifest.latest));
+assert.ok(manifest.files.some(f=>f.filename===manifest.latest));
 assert.ok(!('latest_path' in manifest));
 assert.equal(siteRelease.source_verified,false,'Corresponding GPL source not yet verified; cannot claim it is');
 assert.ok(!siteRelease.source_url,'Corresponding source link must not be invented');

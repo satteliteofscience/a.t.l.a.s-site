@@ -7,8 +7,8 @@ const boards=json('data/releases.json').boards;
 assert.ok(!boards.some(b=>b.id==='other-boards'),'redundant Other controllers placeholder should not occupy space on the homepage');
 assert.deepEqual(
   boards.filter(b=>b.status==='available').map(b=>b.id).sort(),
-  ['cube-orange-plus','matek-h743-wing-v3','uni-ic743-mini'],
-  'all three protected releases must remain visible in the homepage catalog'
+  ['cuav-x25-mega','cube-orange-plus','matek-h743-wing-v3','tbs-lucid-h7-wing','uni-ic743-mini'],
+  'all five supported boards must remain visible in the homepage catalog'
 );
 const home=fs.readFileSync('index.html','utf8'),app=fs.readFileSync('js/site/app.js','utf8');
 assert.match(home,/id="boardSearch"/,'search by controller must be preserved');
@@ -21,10 +21,10 @@ const index=json('firmware-gateway/firmware-index.json').builds;
 const id='uni-ic743-mini-release-1',digest='647029f6835f4af59a5ea32cf081acf67394721341ed8482b4923a99dca1c375';
 const board=boards.find(b=>b.id==='uni-ic743-mini');
 assert.equal(board.status,'available');
-assert.equal(board.downloads.length,1);
+assert.ok(board.downloads.length>=1);
 assert.equal(manifest.board_id,'uni-ic743-mini');
-assert.equal(manifest.latest,'ATLAS-Uni-IC743-Mini-release-1.hex');
-const items=[board.downloads[0],manifest.files[0],history.find(h=>h.secure_id===id)];
+assert.ok(manifest.files.some(f=>f.filename===manifest.latest));
+const items=[board.downloads.find(f=>f.secure_id===id),manifest.files.find(f=>f.secure_id===id),history.find(h=>h.secure_id===id)];
 items.forEach(item=>{
  assert.ok(item);
  assert.equal(item.secure_id,id);
@@ -49,7 +49,7 @@ const expectedOriginals={
 };
 for(const [k,sha] of Object.entries(expectedOriginals)){
  assert.equal(index[k].sha256,sha);
- assert.equal(boards.find(b=>b.downloads.some(x=>x.secure_id===k)).downloads[0].sha256,sha);
+ assert.equal(boards.flatMap(b=>b.downloads).find(x=>x.secure_id===k).sha256,sha);
 }
 function walk(dir){
  return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(dir+'/'+e.name):[dir+'/'+e.name]);
