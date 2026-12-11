@@ -1,13 +1,13 @@
 {
-  "version": "1.17.0",
-  "date": "2026-12-10",
+  "version": "1.18.0",
+  "date": "2026-12-11",
   "platform": "Windows",
   "station": "SkyLine LRS",
   "api": "native TCP",
   "port": 45678,
-  "file": "downloads/ATLAS-SkyLine-LRS-Setup-1.17.0.exe",
-  "bytes": 409088,
-  "sha256": "15ac27ad4efd211b4285cf2251af1f107b783ccc1d6964c6ee6d77e60b8023ae",
+  "file": "downloads/ATLAS-SkyLine-LRS-Setup-1.18.0.exe",
+  "bytes": 412160,
+  "sha256": "a3fb13812d68ec06ab9c1b07270b62e31db0e9745f8f73c28c5449c956f02b05",
   "digitallySigned": false,
   "optionalTheme": true,
   "themeLauncher": "javaw.exe",
@@ -29,5 +29,8 @@
   "resizableWindow": true,
   "adaptiveCards": true,
   "trackerMap": "OpenStreetMap",
-  "trackerMapDraftConfirmation": true
+  "trackerMapDraftConfirmation": true,
+  "compactCategoryGrid": true,
+  "pinnedTrackerMap": true,
+  "trackerCentreAircraft": true
 }
