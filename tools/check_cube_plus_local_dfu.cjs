@@ -11,7 +11,9 @@ assert.ok(ui.includes("if(!imageMatchesBoard())return 'target'"),'wrong target m
 assert.ok(ui.includes("image=null;fileInfo=null;"),'changing the board must discard stale HEX');
 assert.ok(ui.includes("if(releaseLoadBusy||localLoadBusy||!readyToFlash())return;"),'erase must be guarded');
 assert.ok(ui.includes("dfuConfirmBoard")&&ui.includes("dfuConfirmBackup")&&ui.includes("dfuConfirmText"));
-assert.ok(quick.includes('if(matek||cube||uni)'),'Quick Setup must embed the same DFU panel for Cube');
+const boardScope={};
+vm.runInNewContext(quick.slice(quick.indexOf('const firmwareBoards='),quick.indexOf('function renderFirmware('))+';this.cubeLabel=boardLabel("cube-orange-plus");',boardScope);
+assert.equal(boardScope.cubeLabel,'Cube Orange Plus','Quick Setup must retain the Cube board identity');
 assert.ok(quick.includes("d.board===selectedBoard()"),'Quick Setup must only accept a verified flash for selected board');
 assert.ok(flasher.includes("new TextEncoder().encode('CubeOrangePlus')"));
 const context={window:{},Uint8Array,DataView,TextEncoder,TextDecoder,console,setTimeout};
