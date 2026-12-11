@@ -11,21 +11,23 @@ assert.ok(['planned','available'].includes(uni.status),'invalid Uni release stat
 if(uni.status==='planned'){
  assert.deepEqual(uni.downloads,[],'do not enable protected download before uploading the HEX to private R2');
 }else{
- assert.equal(uni.downloads.length,1);
- assert.equal(uni.downloads[0].secure_id,'uni-ic743-mini-release-1');
- assert.equal(uni.downloads[0].sha256,'647029f6835f4af59a5ea32cf081acf67394721341ed8482b4923a99dca1c375');
- assert.equal(uni.downloads[0].source_verified,false);
+ const legacy=uni.downloads.find(file=>file.secure_id==='uni-ic743-mini-release-1');
+ assert.ok(legacy,'the protected legacy Uni release must remain available');
+ assert.equal(legacy.sha256,'647029f6835f4af59a5ea32cf081acf67394721341ed8482b4923a99dca1c375');
+ assert.equal(legacy.source_verified,false);
 }
 assert.ok(uni.target.includes('Uni_IC743Mini'));
 const miniManifest=JSON.parse(read('Firmware/Uni-IC743 Mini/manifest.json'));
 assert.equal(miniManifest.board_id,'uni-ic743-mini');
 if(uni.status==='planned')assert.equal(miniManifest.files.length,0,'placeholder manifest must not offer a broken URL');
-else assert.equal(miniManifest.files[0].secure_id,'uni-ic743-mini-release-1');
+else assert.ok(miniManifest.files.some(file=>file.secure_id==='uni-ic743-mini-release-1'));
 const cfg=read('js/configurator/configurator.js'),quick=read('js/configurator/quick-setup.js'),dfu=read('js/configurator/dfu-ui.js'),flash=read('js/configurator/dfu-flasher.js');
 assert.ok(cfg.includes("'uni-ic743-mini'"),'configurator needs a new controller');
 assert.ok(cfg.includes("HEX · LOCAL"),'local HEX must be clearly labelled');
 assert.ok(quick.includes("['uni-ic743-mini','Uni-IC743 Mini']"),'Quick Setup firmware stage must list custom target');
-assert.ok(quick.includes('if(matek||cube||uni)'),'Quick Setup must use one verified DFU component for all 3 targets');
+const boardScope={};
+vm.runInNewContext(quick.slice(quick.indexOf('const firmwareBoards='),quick.indexOf('function renderFirmware('))+';this.uniLabel=boardLabel("uni-ic743-mini");',boardScope);
+assert.equal(boardScope.uniLabel,'Uni-IC743 Mini','Quick Setup must retain the Uni board identity');
 assert.ok(dfu.includes("'uni-ic743-mini':'Firmware/Uni-IC743 Mini/manifest.json'"));
 assert.ok(dfu.includes("image.detectedTarget==='uni-ic743-mini'"));
 assert.ok(dfu.includes("parsed.detectedTarget!=='uni-ic743-mini'"));
@@ -76,4 +78,4 @@ for(let i=0;i<6;i++)stream.set(good,corrupt.length+i*good.length);
 parser.push(stream);
 assert.ok(parser.invalid>=1,'corrupted framing must be detected');
 assert.ok(received.length>=1,'parser must recover and receive good HEARTBEAT after corrupt length');
-console.log('PASS: Uni local HEX catalog, strict 3-board matching, FLASH safety and MAVLink recovery.');
+console.log('PASS: Uni local HEX catalog, strict board-target matching, FLASH safety and MAVLink recovery.');

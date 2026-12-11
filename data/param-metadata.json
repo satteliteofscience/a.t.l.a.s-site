@@ -1,6 +1,8 @@
 {
  "source": "A.T.L.A.S. Parameters.cpp source comments (partial metadata only; not an official full Plane pdef)",
  "parameters": {
+  "NOAID_VMODEL": {"DisplayName":"NoAID 4.0 horizon model","Description":"Selects the NoAID attitude model. 1 enables the 4.0 forward-flight model, including its IMU lane and repeated-roll handling, when flying without GPS with a healthy airspeed sensor. 0 uses the earlier attitude model. Launch confirmation is independent. Can be changed without rebooting. Does not measure wind or absolute position.","Values":{"0":"Earlier model","1":"4.0 model"},"User":"Advanced","Default":"1"},
+  "NOAID_TILT_REC": {"DisplayName":"NoAID horizon and heading recovery","Description":"Enables attitude estimate recovery after violent rotations in NoAID once flight is calm again. Requires a healthy airspeed sensor; heading recovery also needs a compass. This restores the estimate, not the aircraft or its accumulated position. Can be changed without rebooting.","Values":{"0":"Disabled","1":"Enabled"},"User":"Advanced","Default":"1"},
   "FORMAT_VERSION": {
    "DisplayName": "Eeprom format version number",
    "Description": "This value is incremented when changes are made to the eeprom format",

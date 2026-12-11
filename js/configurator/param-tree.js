@@ -35,7 +35,7 @@ async function fetchBundled(){
  try{
   if(window.AtlasMetadataInline)localMeta=normalize(window.AtlasMetadataInline);
   else{
-   const response=await fetch('data/param-metadata.json?v=order-1');
+   const response=await fetch('data/param-metadata.json?v=release-4-0-recovery');
    if(!response.ok)throw Error('HTTP '+response.status);
    localMeta=normalize(await response.json());
   }

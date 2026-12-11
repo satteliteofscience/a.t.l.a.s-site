@@ -32,7 +32,7 @@ assert.deepEqual(core.search('ветер',head),['windPanel'],'a word that anoth
 const orderCore=require('../js/configurator/capri-core.js'),failsafe=require('../js/configurator/failsafe-log-core.js'),globalCore=require('../js/configurator/global-profile-core.js'),wind=require('../js/configurator/wind-profile-core.js');
 for(const [name] of orderCore.PRESET)assert.ok(find(name).includes('orderPanel'),'the O.R.D.E.R. card is found by '+name);
 for(const name of [...failsafe.NAMES,...failsafe.INFO])assert.ok(find(name).includes('fslogPanel'),'the failsafe card is found by '+name);
-for(const name of [...globalCore.CORRECTION,'EK3_NOAID_POS','EK3_NOAID_GPS','EK3_NOAID_AUTO','EK3_SRC1_POSXY','EK3_SRC2_POSXY'])assert.ok(find(name).includes('globalPanel'),'the G.L.O.B.A.L. card is found by '+name);
+for(const name of [...globalCore.CORRECTION,...globalCore.RECOVERY,'EK3_NOAID_POS','EK3_NOAID_GPS','EK3_NOAID_AUTO','EK3_SRC1_POSXY','EK3_SRC2_POSXY'])assert.ok(find(name).includes('globalPanel'),'the G.L.O.B.A.L. card is found by '+name);
 for(const name of ['NOAID_WIND','NOAID_SLEW','NOAID_WAGE'])assert.ok(find(name).includes('windPanel'),'the wind card is found by '+name);
 assert.ok(['NOAID_WIND',wind.SLEW].every(n=>core.KEYWORDS.windPanel.includes(n))&&find('BUZ_CSTM_SONG').join()==='songPanel');
 

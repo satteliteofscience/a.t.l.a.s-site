@@ -9,7 +9,7 @@ const full=Object.fromEntries(core.PROFILE.map(([k,v])=>[k,v]));
 
 // the profile is the EKF3 block of atlas.param shipped with the 2.0 firmware (flown in the one-hour SITL test) plus the two station-correction parameters of 2.2
 assert.deepEqual(Object.fromEntries(core.PROFILE),{
- AHRS_EKF_TYPE:3,AHRS_GPS_USE:1,EK3_NOAID_AUTO:1,EK3_NOAID_POS:1,EK3_NOAID_GPS:1,EK3_NOAID_M_NSE:5,EK3_MAV_POS:1,EK3_MAV_HGT:1,
+ NOAID_VMODEL:1,NOAID_TILT_REC:1,AHRS_EKF_TYPE:3,AHRS_GPS_USE:1,EK3_NOAID_AUTO:1,EK3_NOAID_POS:1,EK3_NOAID_GPS:1,EK3_NOAID_M_NSE:5,EK3_MAV_POS:1,EK3_MAV_HGT:1,
  EK3_SRC1_POSXY:0,EK3_SRC1_POSZ:1,EK3_SRC1_VELXY:0,EK3_SRC1_VELZ:0,EK3_SRC1_YAW:1,
  EK3_SRC2_POSXY:3,EK3_SRC2_POSZ:1,EK3_SRC2_VELXY:3,EK3_SRC2_VELZ:3,EK3_SRC2_YAW:1});
 // the firmware requires the GPS set to use GPS for the horizontal position and the same yaw source as the NoAID set
@@ -36,7 +36,7 @@ assert.deepEqual(core.disableUpdates(),{EK3_NOAID_AUTO:0,EK3_NOAID_GPS:0,EK3_NOA
 assert.deepEqual(core.CORRECTION,['EK3_MAV_POS','EK3_MAV_HGT']);
 const names=core.PROFILE.map(x=>x[0]);
 for(const n of core.CORRECTION)assert.ok(names.indexOf(n)>=0&&names.indexOf(n)<names.indexOf('EK3_NOAID_POS'),n+' must be written before the options');
-const legacy=Object.fromEntries(core.PROFILE.filter(([k])=>!core.CORRECTION.includes(k)));
+const legacy=Object.fromEntries(core.PROFILE.filter(([k])=>![...core.CORRECTION,...core.RECOVERY].includes(k)));
 assert.equal(core.status(P(legacy)).state,'active','a 2.0/2.1 board with the whole old profile is active');
 assert.deepEqual(core.applyUpdates(P(legacy)),{});
 assert.deepEqual(Object.keys(core.applyUpdates(P({...legacy,EK3_NOAID_POS:0,EK3_NOAID_GPS:0,EK3_NOAID_AUTO:0}))),['EK3_NOAID_POS','EK3_NOAID_GPS','EK3_NOAID_AUTO'],'the correction parameters are never written to a board that lacks them');
@@ -48,6 +48,17 @@ const blank=Object.fromEntries(core.PROFILE.map(([k])=>[k,k==='EK3_SRC2_POSXY'?7
 const writeOrder=Object.keys(core.applyUpdates(P(blank)));
 assert.ok(writeOrder.indexOf('EK3_MAV_POS')<writeOrder.indexOf('EK3_NOAID_POS')&&writeOrder.indexOf('EK3_MAV_HGT')<writeOrder.indexOf('EK3_NOAID_POS'),'a full write puts the correction parameters before the options');
 assert.deepEqual(writeOrder.slice(-3),['EK3_NOAID_POS','EK3_NOAID_GPS','EK3_NOAID_AUTO'],'the three options stay last');
+// Firmware 4.0 recovery is optional on older boards; both binary values are validated.
+assert.deepEqual(core.RECOVERY,['NOAID_VMODEL','NOAID_TILT_REC']);
+const before40=Object.fromEntries(core.PROFILE.filter(([k])=>!core.RECOVERY.includes(k)));
+assert.equal(core.status(P(before40)).state,'active');
+assert.deepEqual(core.applyUpdates(P(before40)),{});
+assert.deepEqual(core.applyUpdates(P({...full,NOAID_VMODEL:0,NOAID_TILT_REC:0})),{NOAID_VMODEL:1,NOAID_TILT_REC:1});
+for(const name of core.RECOVERY){
+ assert.ok(core.valid(name,0));assert.ok(core.valid(name,1));
+ for(const bad of [-1,0.5,2,NaN])assert.equal(core.valid(name,bad),false);
+ assert.ok(names.indexOf(name)<names.indexOf('EK3_NOAID_POS'));
+}
 // a board that lacks some of the parameters is only diffed on the ones it has
 assert.equal(core.diff(P({...full,EK3_SRC2_YAW:undefined})).some(x=>x.name==='EK3_SRC2_YAW'),true);
 
@@ -91,8 +102,13 @@ assert.match(ui,/globalCmpLink[^;]*sitl-demo-global\.html|href="sitl-demo-global
 assert.match(ui,/<details class="global-details" open>/,'the explanation is open by default');
 // metadata of the new options is in the configurator's parameter table
 const meta=JSON.parse(read('data/param-metadata.json')).parameters;
-for(const name of ['EK3_NOAID_POS','EK3_NOAID_GPS','EK3_NOAID_AUTO','EK3_NOAID_M_NSE','EK3_MAV_POS','EK3_MAV_HGT']){assert.ok(meta[name]&&meta[name].DisplayName&&meta[name].Description,'metadata for '+name);}
+for(const name of ['EK3_NOAID_POS','EK3_NOAID_GPS','EK3_NOAID_AUTO','EK3_NOAID_M_NSE','EK3_MAV_POS','EK3_MAV_HGT','NOAID_VMODEL','NOAID_TILT_REC']){assert.ok(meta[name]&&meta[name].DisplayName&&meta[name].Description,'metadata for '+name);}
 assert.deepEqual(Object.keys(meta.EK3_NOAID_AUTO.Values),['0','1']);
 assert.deepEqual(Object.keys(meta.EK3_MAV_POS.Values),['0','1']);assert.deepEqual(Object.keys(meta.EK3_MAV_HGT.Values),['0','1']);
 assert.ok(!/Altitude is not changed/.test(meta.EK3_NOAID_POS.Description),'EK3_NOAID_POS text follows the 2.2 behaviour: the altitude comes from the same EKF3 solution');
+for(const name of core.RECOVERY){
+ assert.deepEqual(Object.keys(meta[name].Values),['0','1']);assert.equal(meta[name].Default,'1');
+}
+assert.ok(ui.includes('core.RECOVERY.filter(n=>params.has(n))'));
+for(const key of ['vmodel','tiltrec','recoveryHelp'])assert.equal((ui.match(new RegExp('\\b'+key+':','g'))||[]).length,3,key+' in all three languages');
 console.log('PASS: EKF3 G.L.O.B.A.L. profile, status/diff logic, configurator card and parameter metadata.');
