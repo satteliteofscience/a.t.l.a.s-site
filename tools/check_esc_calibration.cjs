@@ -205,7 +205,19 @@ function harness({language='ru',params=P(base),failWrite=null,kind=null}={}){
   const group=html.slice(html.indexOf('data-t="calgroup"'),html.indexOf('cc-osd-menu'));
   assert.match(group,/data-tab="esccal"[^>]*>[^]*?data-qs-t="escCalNav"/);assert.ok(group.indexOf('data-tab="servos"')<group.indexOf('data-tab="esccal"')&&group.indexOf('data-tab="esccal"')<group.indexOf('data-tab="battery"'));
   assert.match(html,/<section class="cc-tab" data-panel="esccal"[^>]*>[^]*?id="escCalContent"[^]*?<\/section>/);
-  assert.equal((cfgText.match(/'servos','esccal','battery'/g)||[]).length,3);assert.ok(cfgText.includes("['servos','esccal','osd'"));
+  // The menu, direct links and history share the same list of panels.
+  const routes=cfgText.match(/const\s+navigationTabs\s*=\s*new Set\(\[([\s\S]*?)\]\)/);
+  assert.ok(routes,'shared navigation list');
+  const names=[...routes[1].matchAll(/'([^']+)'/g)].map(m=>m[1]).sort();
+  const markup=pattern=>[...html.matchAll(pattern)].map(m=>m[1]).sort();
+  assert.equal(new Set(names).size,names.length,'unique routes');
+  assert.deepEqual(names,markup(/data-tab="([^"]+)"/g),'every menu entry has a route');
+  assert.deepEqual(names,markup(/data-panel="([^"]+)"/g),'every route has a panel');
+  assert.ok(names.includes('esccal') && names.includes('dronecan'));
+  assert.match(cfgText,/function navigate\(tab\)\s*\{\s*if\(!navigationTabs\.has\(tab\)\)return/);
+  assert.match(cfgText,/navigate\(navigationTabs\.has\(firstTab\)\?firstTab:'dashboard'\)/);
+  assert.match(cfgText,/if\(tab!==state\.selectedTab&&navigationTabs\.has\(tab\)\)navigate\(tab\)/);
+  assert.ok(cfgText.includes("['servos','esccal','osd'"));
   assert.match(calibration,/\[\[36,200000\]/,'the output telemetry (SERVO_OUTPUT_RAW) is requested on connect');
   assert.match(wizard,/if\(escTabActive\)renderEscTab\(\)/);
  }
