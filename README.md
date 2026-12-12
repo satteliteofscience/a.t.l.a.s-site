@@ -4,25 +4,25 @@
 
 # A.T.L.A.S. — Control Center
 
-**Independent ArduPlane 4.7.3 Release 4.0 · A.T.L.A.S-G.L.O.B.A.L · Browser-based configurator · Flight-controller tooling**
+**Release 4.0 · A.T.L.A.S-G.L.O.B.A.L · Based on ArduPlane 4.7.3**
 
 ![Status](https://img.shields.io/badge/CHANNEL-RELEASE%204.0-86ac64?style=flat-square&labelColor=152010)
 ![Base](https://img.shields.io/badge/ARDUPLANE-4.7.3-b7c56b?style=flat-square&labelColor=152010)
 ![Languages](https://img.shields.io/badge/LANG-RU%20%7C%20UA%20%7C%20EN-dbc980?style=flat-square&labelColor=152010)
 ![License](https://img.shields.io/badge/FIRMWARE-GPLv3--or--later-90ac64?style=flat-square&labelColor=152010)
 
-**[Website](index.html) · [Configurator](configurator.html) · [FAQ](faq.html) · [Changelog](changelog.html) · [Support](index.html#support)**
+**[Website](https://satteliteofscience.github.io/a.t.l.a.s-site/) · [Configurator](https://satteliteofscience.github.io/a.t.l.a.s-site/configurator.html) · [Firmware catalog](https://satteliteofscience.github.io/a.t.l.a.s-site/#downloads) · [SkyLine LRS](https://satteliteofscience.github.io/a.t.l.a.s-site/#api-panel) · [FAQ](https://satteliteofscience.github.io/a.t.l.a.s-site/faq.html) · [Changelog](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html) · [Support](https://satteliteofscience.github.io/a.t.l.a.s-site/#support)**
 
 </div>
 
 > [!IMPORTANT]
-> **A.T.L.A.S. Release 4.0 (A.T.L.A.S-G.L.O.B.A.L) is published per board as each build is verified: Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA and TBS Lucid H7 Wing 12S. A board without a 4.0 build yet keeps offering 3.1.** Select the exact hardware revision, back up existing parameters and remove the propeller for bench configuration. GPS-denied navigation can accumulate position drift; verify sensor health, failsafes and aircraft-specific settings before flight.
+> **Release 4.0 covers five boards** — Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA and TBS Lucid H7 Wing 12S. Select the exact hardware revision, back up existing parameters and remove the propeller for bench configuration. GPS-denied navigation can accumulate position drift. Verify sensor health, failsafes and aircraft-specific settings before flight.
 
 ## What is A.T.L.A.S.?
 
-A.T.L.A.S. is an independently developed and tested modification of **ArduPlane 4.7.3**, accompanied by the **Control Center** website. Release 4.0 makes the horizon and the heading more accurate in flight without GPS, brings them back after a violent spin, moves to the healthy IMU when one fails, no longer takes knocks on the ground for a catapult launch and brings the horizon back faster after series of rolls (tested in SITL: 761 flights, 421 hours), on top of the GPS-denied EKF3/NOAID estimation with the G.L.O.B.A.L. options (dead-reckoned map position, automatic switch to GPS and back, display-only GPS marker), launch without GPS, adapted TAKEOFF and CRUISE logic, the O.R.D.E.R. protocol, position correction from the ground station, a custom startup melody, navigation features, telemetry, calibration tools, a web-based firmware catalog and an EKF3 G.L.O.B.A.L. activation profile in the configurator.
+A.T.L.A.S. is an independent project based on ArduPlane 4.7.3. Control Center brings the browser configurator, firmware catalog and documentation together in Ukrainian, English and Russian. The [release notes](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html#release-4-0) describe the changes in 4.0 and their limitations. The [SITL replay](https://satteliteofscience.github.io/a.t.l.a.s-site/sitl-demo-40.html) shows recorded simulator data.
 
-The public repository is for the **website and published artifacts**. The developer's private working repository is not linked. Recipients of GPL-covered firmware must nonetheless have access to the corresponding firmware source for each distributed binary.
+This repository hosts the public website, documentation and downloadable tools. For firmware distribution and corresponding source requirements, see [Firmware releases and source compliance](#firmware-releases-and-source-compliance).
 
 ### Key areas
 
@@ -33,7 +33,8 @@ The public repository is for the **website and published artifacts**. The develo
 | Calibration | Accelerometer, compass, INS temperature compensation, radio, analog battery monitor |
 | Video | Onboard OSD layout editor, gimbal configuration |
 | Firmware | PIN-protected Intel HEX catalog (any number of versions per board), SHA-256 verification, web-DFU loading and a Windows installer for the STM32 DFU driver |
-| Documentation | FAQ and release-by-release changelog, translated to RU / UA / EN |
+| Desktop tools | [SkyLine LRS panel and simulator](https://satteliteofscience.github.io/a.t.l.a.s-site/#api-panel) with installation guides and release information |
+| Documentation | FAQ, parameter reference and release notes in three languages |
 | Community | Voluntary monobank Jar donations and Tally Early Tester applications |
 
 ### Website languages
@@ -65,20 +66,20 @@ Early Tester applications now use the public [Tally form](https://tally.so/r/ArK
 
 Firmware binaries are now downloaded through a private Cloudflare R2 bucket and server-side PIN-checking Worker. GitHub Pages contains catalog metadata only. The ordinary release uses a shared PIN; Early Tester firmware uses individual revocable keys. **Already-public Git history and redistributed binaries cannot be made private retroactively.**
 
-**Corresponding Source warning:** A.T.L.A.S. is derived from ArduPlane under GNU GPLv3-or-later, so recipients must have access to the Corresponding Source and retain their GPL redistribution rights. The current 1.0 build does not have a verified source URL in the public catalog. Supply the exact corresponding source and required notices before broad distribution.
+**Corresponding Source** — A.T.L.A.S. is derived from ArduPlane under GNU GPLv3-or-later. Recipients must have access to the corresponding source and retain their GPL redistribution rights. Verify the exact source and required notices for each distributed build.
 
 The repository cover under `assets/github-social-preview.jpg` may be uploaded in **Settings → Social preview**. The public repository should not contain private API credentials, bank API tokens, subscriber databases, SMTP credentials or server passwords.
 
 ## Repository resources
 
-- [FAQ](faq.html) — modified flight modes and minimum NOAID sensor requirements.
+- [FAQ](https://satteliteofscience.github.io/a.t.l.a.s-site/faq.html) — modified flight modes and minimum NOAID sensor requirements.
 - [Post-hardware configurator audit](docs/POST-HARDWARE-AUDIT-2026-11-09.md) — actual real-FC checks, MAVLink hardening and software regression coverage.
-- [Changelog](changelog.html) — Release 4.0 (A.T.L.A.S-G.L.O.B.A.L) and earlier updates.
+- [Changelog](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html) — Release 4.0 (A.T.L.A.S-G.L.O.B.A.L) and earlier updates.
 - [Release process](docs/RELEASE-DEPLOYMENT.md) — private R2 uploads, version catalog, keys and matching GPL source.
-- [Publishing 2.2 to R2](firmware-gateway/RELEASE-2.2-UPLOAD.md) — `tools/r2_publish_release.cjs` validates the HEX, writes the index additions and the upload script.
+- [Archived deployment example for 2.2](firmware-gateway/RELEASE-2.2-UPLOAD.md) — historical reference for that release.
 - [Suggested commits](docs/GITHUB-COMMITS.md) — ready-to-use commit titles and short descriptions.
 - [History](docs/LEGACY-README.md) — archived development documentation.
-- SITL replays: [6.3 kg model](sitl-demo.html), [7.2 kg model](sitl-demo-72.html), the [7.2 kg stress test, EKF3 and DCM](sitl-demo-stress.html) and the [one-hour EKF3 NoAID G.L.O.B.A.L. / DCM flight from Dnipro airport (UKDD) with satellite position maps](sitl-demo-global.html) (update 2.0) — recorded simulation data, not live telemetry. The map page loads Esri World Imagery tiles from the internet (the grid still works without them).
+- [Release 4.0 simulation](https://satteliteofscience.github.io/a.t.l.a.s-site/sitl-demo-40.html) and [earlier replays](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html) use recorded data. Map views may request tiles from external services.
 
 ## Repository layout
 
