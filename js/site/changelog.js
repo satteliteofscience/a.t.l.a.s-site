@@ -19,11 +19,14 @@ const EXPERIMENTAL={
 };
 const openReleases=new Map();
 function renderRelease(release,u){
+  // The previous release still exists while translations are being prepared.
+  const previous=$(release.id);
+  if(previous)openReleases.set(release.id,previous.open);
+  const previousChanges=previous?.querySelectorAll('.ch-change');
   const group=add('details','ch-release');
   group.id=release.id;
   group.setAttribute('aria-label',u.label+' '+release.version);
   group.open=openReleases.get(release.id) ?? release===releases[0];
-  group.addEventListener('toggle',()=>openReleases.set(release.id,group.open));
   const head=add('summary','ch-release-head');
   const version=add('div','ch-release-id');
   version.append(add('span','',u.label+' '+release.version),add('b','',release.channel));
@@ -49,6 +52,7 @@ function renderRelease(release,u){
   for(const item of release.changes){
     const entry=item[lang],li=add('li');
     const change=add('details','ch-change'),title=add('summary','ch-change-toggle'),body=add('div','ch-change-body');
+    change.open=previousChanges?.[list.childElementCount]?.open ?? false;
     title.append(add('h2','ch-compare-title',entry[0]));change.append(title,body);li.append(change);
     for(const [label,value,kind] of [[release.baseLabel?.[lang] ?? u.base,entry[1],'base'],[release.modLabel?.[lang] ?? u.mod,entry[2],'atlas']]){
       const row=add('div','ch-comparison '+kind);
@@ -60,7 +64,7 @@ function renderRelease(release,u){
   content.append(list);
   if(release.sources){
     const details=add('details','ch-sources'),files=add('ul');
-    details.open=$('chReleases').querySelector('.ch-sources')?.open ?? false;
+    details.open=previous?.querySelector('.ch-sources')?.open ?? false;
     details.append(add('summary','',release.sourceLabel[lang]),files);
     for(const path of release.sources){
       const item=add('li');
@@ -142,5 +146,13 @@ function render(){
   try{localStorage.setItem('atlas-language',lang);}catch{}
 }
 for(const b of document.querySelectorAll('[data-language]'))b.addEventListener('click',()=>{lang=b.dataset.language;render();});render();
-if(/^#release-(1-[012]|2-[012]|3-[01]|4-0)$/.test(location.hash)) {const target=$(location.hash.slice(1));if(target){target.open=true;target.scrollIntoView();}}
+function revealRelease(){
+  if(!/^#release-(1-[012]|2-[012]|3-[01]|4-0)$/.test(location.hash))return;
+  const target=$(location.hash.slice(1));
+  if(!target?.classList.contains('ch-release'))return;
+  target.open=true;
+  target.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',revealRelease);
+revealRelease();
 })();

@@ -98,8 +98,14 @@ function setLang(next){if(!words[next])return;lang=next;try{localStorage.setItem
  updateNetworkLabels();
  updateConnectionUI();renderBasic();renderParams();renderBoards();renderReleases();updateTelemetryUI();renderImportDiff();renderCategoryNav();showProgress();window.dispatchEvent(new Event('atlas:language'));
 }
+// Use the same public panels for clicks, direct links and browser history.
+const navigationTabs=new Set([
+ 'dashboard','quicksetup','basic','params','firmware','accelerometer','servos','esccal',
+ 'battery','compass','temperature','osd','tuning','mavftp','dronecan','modes','radio',
+ 'joystick','gimbal','parachute'
+]);
 function navigate(tab){
- if(!['dashboard','quicksetup','basic','params','firmware','accelerometer','servos','esccal','battery','compass','temperature','osd','tuning','mavftp','dronecan','modes','radio','joystick','gimbal','parachute'].includes(tab))return;
+ if(!navigationTabs.has(tab))return;
  const previous=state.selectedTab;
  state.selectedTab=tab;
  document.body.classList.toggle('cc-quick-setup',tab==='quicksetup');
@@ -1164,7 +1170,11 @@ function wire(){
  $('apjDropzone').addEventListener('dragover',ev=>{ev.preventDefault();$('apjDropzone').classList.add('dragging');});$('apjDropzone').addEventListener('dragleave',()=>$('apjDropzone').classList.remove('dragging'));$('apjDropzone').addEventListener('drop',ev=>{ev.preventDefault();$('apjDropzone').classList.remove('dragging');parseApj(ev.dataTransfer?.files?.[0]);});
  document.querySelectorAll('[data-group]').forEach(btn=>btn.addEventListener('click',()=>{state.group=btn.dataset.group;document.querySelectorAll('[data-group]').forEach(n=>n.classList.toggle('active',n===btn));renderBasic();}));
  $('closeEdit').addEventListener('click',()=>$('editDialog').close());$('cancelEdit').addEventListener('click',()=>$('editDialog').close());$('editForm').addEventListener('submit',saveEdit);
- window.addEventListener('hashchange',()=>{const tab=location.hash.replace('#','');if(['dashboard','quicksetup','basic','params','firmware','accelerometer','servos','esccal','battery','compass','temperature','osd','tuning','mavftp','modes','radio','joystick','gimbal','parachute'].includes(tab))navigate(tab);});
+ window.addEventListener('hashchange',()=>{
+  const tab=location.hash.slice(1)||'dashboard';
+  // A click has already activated this panel before the hashchange is dispatched.
+  if(tab!==state.selectedTab&&navigationTabs.has(tab))navigate(tab);
+ });
  const leavePage=()=>{cleanupForNavigation().catch(()=>{});};
  window.addEventListener('pagehide',leavePage,{capture:true});
  window.addEventListener('beforeunload',leavePage,{capture:true});
@@ -1175,6 +1185,10 @@ function wire(){
  window.addEventListener('pageshow',ev=>{if(ev.persisted){state.pageLeaving=false;state.hudLoopActive=true;state.lastHeartbeat=0;updateConnectionUI();scheduleHorizon();}});
 }
 const oneClickToken=consumeOneClickTcpToken();
-wire();setLang(lang);loadCatalog();const firstTab=location.hash.replace('#','');navigate(['dashboard','quicksetup','basic','params','firmware','accelerometer','servos','esccal','battery','compass','temperature','osd','tuning','mavftp','modes','radio','joystick','gimbal','parachute'].includes(firstTab)?firstTab:'dashboard');toast('A.T.L.A.S. Control Center · Release 4.0 A.T.L.A.S-G.L.O.B.A.L');state.hudLoopActive=true;scheduleHorizon();
+wire();setLang(lang);loadCatalog();
+const firstTab=location.hash.slice(1);
+if(!navigationTabs.has(firstTab))window.history.replaceState(window.history.state,'','#dashboard');
+navigate(navigationTabs.has(firstTab)?firstTab:'dashboard');
+toast('A.T.L.A.S. Control Center · Release 4.0 A.T.L.A.S-G.L.O.B.A.L');state.hudLoopActive=true;scheduleHorizon();
 if(oneClickToken)startOneClickTcp(oneClickToken);
 })();

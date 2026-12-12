@@ -71,10 +71,14 @@
     return node;
   }
 
+  let searching = false;
+  let expanded = new Set();
   function renderEntries() {
     const t = local[language];
     const query = input.value.trim().toLowerCase();
-    const open = new Set([...rows.querySelectorAll('details[open]')].map(row => row.id));
+    // Auto-expanded search hits must not replace the user's own selection.
+    if (!searching) expanded = new Set([...rows.querySelectorAll('details[open]')].map(row => row.id));
+    searching = Boolean(query);
     const sections = document.createDocumentFragment();
     const links = document.createDocumentFragment();
     let count = 0;
@@ -90,7 +94,7 @@
         if (query && !searchText.includes(query) && !melodySlot) continue;
         const details = element('details', null, 'noaid-row');
         details.id = names.split(' / ')[0].toLowerCase();
-        details.open = open.has(details.id) || location.hash === `#${details.id}` || Boolean(query);
+        details.open = searching || expanded.has(details.id);
         const summary = element('summary');
         summary.append(element('code', names));
         if (range) summary.append(element('small', range.replace(/\bdefaults?\b/, t.defaults).replace('bitmask', t.bitmask)));
@@ -144,7 +148,15 @@
   }
 
   function revealFragment() {
-    const target = $(location.hash.slice(1));
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    let target = $(id);
+    if (!target && searching && (Object.hasOwn(content, id) ||
+        Object.values(content).some(entries => entries.some(([names]) => names.split(' / ')[0].toLowerCase() === id)))) {
+      input.value = '';
+      renderEntries();
+      target = $(id);
+    }
     if (!target || !rows.contains(target)) return;
     if (target.tagName === 'DETAILS') target.open = true;
     target.scrollIntoView({ block: 'start' });

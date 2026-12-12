@@ -328,17 +328,30 @@
     });
     renderBoards();
   }));
-  const menu = el('menuToggle');
-  menu.addEventListener('click', () => {
-    const isOpen = menu.getAttribute('aria-expanded') === 'true';
-    menu.setAttribute('aria-expanded', String(!isOpen));
-    menu.setAttribute('aria-label', tr(isOpen ? 'Открыть меню' : 'Закрыть меню'));
-    el('mobileNav').hidden = isOpen;
+  const menu = el('menuToggle'), mobileNav = el('mobileNav');
+  function setMenuOpen(open) {
+    mobileNav.hidden = !open;
+    menu.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-label',tr(open ? 'Закрыть меню' : 'Открыть меню'));
+  }
+  menu.addEventListener('click',()=>setMenuOpen(mobileNav.hidden));
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape'||mobileNav.hidden||event.defaultPrevented)return;
+    event.preventDefault();
+    setMenuOpen(false);
+    menu.focus({preventScroll:true});
   });
-  document.querySelectorAll('#mobileNav a').forEach(link => link.addEventListener('click', () => {
-    el('mobileNav').hidden = true; menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', tr('Открыть меню'));
-  }));
+  document.addEventListener('click',event=>{
+    if(mobileNav.hidden||menu.contains(event.target))return;
+    if(!mobileNav.contains(event.target)||event.target.closest('a'))setMenuOpen(false);
+  });
+  function syncMenu() {
+    setMenuOpen(!mobileNav.hidden && menu.getClientRects().length>0);
+  }
+  window.addEventListener('resize',()=>{if(!mobileNav.hidden)syncMenu();},{passive:true});
+  window.addEventListener('pageshow',syncMenu);
   window.addEventListener('atlas:languagechange', () => {
+    syncMenu();
     carouselLanguage(); renderBoards();
     if (state.data) bindPublicCatalog(state.data);
   });

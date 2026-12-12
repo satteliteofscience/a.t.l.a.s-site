@@ -56,16 +56,43 @@ const rank=item=>{const c=X?X.order.indexOf(catOf(item)):0;return (c<0?99:c)*100
 let query='',activeCat='all';
 const $=id=>document.getElementById(id);
 const profile=$('faqProfile').textContent.trim();let language='ru';try{const saved=localStorage.getItem('atlas-language');if(UI[saved])language=saved;}catch{}
-function render(){const u=UI[language];document.documentElement.lang=language;window.dispatchEvent(new CustomEvent('atlas:languagechange',{detail:{lang:language}}));
+const opened=new Set();
+function questionHash(){
+ let hashId='';
+ try{hashId=decodeURIComponent(location.hash.slice(1));}catch{}
+ return FAQ.some(item=>item.id===hashId)?hashId:'';
+}
+function render(targetId=''){const u=UI[language];document.documentElement.lang=language;window.dispatchEvent(new CustomEvent('atlas:languagechange',{detail:{lang:language}}));
 const bindings={faqHome:u.home,faqConfigurator:u.cfg,faqApiPlugin:({ru:'A.T.L.A.S DLC',uk:'A.T.L.A.S DLC',en:'A.T.L.A.S DLC'})[language],faqDownloads:u.build,faqChanges:u.changes,faqKicker:u.kicker,faqTitle:u.title,faqIntro:u.intro,faqMinTitle:u.minTitle,faqMinSubtitle:u.minSubtitle,faqMinFoot:u.minFoot,faqSteps:u.steps,faqCodeCaption:u.codeCaption,faqTip:u.tip,faqFooter:u.footer};
 for(const [id,value] of Object.entries(bindings))$(id).textContent=value;
 const frag=document.createDocumentFragment();for(const name of u.sensors){const li=document.createElement('li');li.textContent=name;frag.append(li);}$('faqSensors').replaceChildren(frag);
-const opened=new Set([...document.querySelectorAll('details.faq-item[open]')].map(n=>n.dataset.id));const firstPaint=!document.querySelector('details.faq-item');let hashId='';try{hashId=decodeURIComponent(location.hash.slice(1));}catch{}
+// Preserve answers hidden by search or a category. Only a new link should reopen a closed answer.
+for(const detail of document.querySelectorAll('details.faq-item')){
+ if(detail.open)opened.add(detail.dataset.id);else opened.delete(detail.dataset.id);
+}
+if(targetId)opened.add(targetId);
 const cx=(X&&X[language])||{search:'',all:'',none:'',shown:'',of:'',cats:{}};const needle=query.trim().toLowerCase();
 const visible=FAQ.filter(item=>(activeCat==='all'||catOf(item)===activeCat)&&(!needle||(item[language][0]+' '+item[language][1]).toLowerCase().includes(needle))).sort((a,b)=>rank(a)-rank(b));
-if(X){$('faqSearch').placeholder=cx.search;$('faqSearch').setAttribute('aria-label',cx.search);const chips=document.createDocumentFragment();for(const key of ['all',...X.order]){const total=key==='all'?FAQ.length:FAQ.filter(item=>catOf(item)===key).length;const chip=document.createElement('button');chip.type='button';chip.className='faq-chip'+(key===activeCat?' is-active':'');chip.dataset.cat=key;chip.setAttribute('aria-pressed',String(key===activeCat));chip.textContent=(key==='all'?cx.all:cx.cats[key])+' · '+total;chip.addEventListener('click',()=>{activeCat=key;render();});chips.append(chip);}$('faqCats').replaceChildren(chips);$('faqCount').textContent=`${cx.shown} ${visible.length} ${cx.of} ${FAQ.length}`;}
-const cards=document.createDocumentFragment();let lastCat=null;for(const faq of visible){const cat=catOf(faq);if(X&&activeCat==='all'&&cat!==lastCat){const heading=document.createElement('h2');heading.className='faq-group';heading.textContent=cx.cats[cat]||cat;cards.append(heading);lastCat=cat;}const detail=document.createElement('details');detail.className='faq-item';detail.id=faq.id;detail.dataset.id=faq.id;detail.open=opened.has(faq.id)||faq.id===hashId||(firstPaint&&!hashId&&!needle&&faq.id==='whatis');const summary=document.createElement('summary');summary.textContent=faq[language][0];const answer=document.createElement('div');answer.className='faq-answer';const p=document.createElement('p');p.textContent=faq[language][1];answer.append(p);detail.append(summary,answer);cards.append(detail);}
-if(!visible.length){const empty=document.createElement('p');empty.className='faq-empty';empty.textContent=cx.none;cards.append(empty);}$('faqList').replaceChildren(cards);if(firstPaint&&hashId){const target=document.getElementById(hashId);if(target)setTimeout(()=>target.scrollIntoView({block:'start'}),0);}
+if(X){$('faqSearch').placeholder=cx.search;$('faqSearch').setAttribute('aria-label',cx.search);const chips=document.createDocumentFragment();for(const key of ['all',...X.order]){const total=key==='all'?FAQ.length:FAQ.filter(item=>catOf(item)===key).length;const chip=document.createElement('button');chip.type='button';chip.className='faq-chip'+(key===activeCat?' is-active':'');chip.dataset.cat=key;chip.setAttribute('aria-pressed',String(key===activeCat));chip.textContent=(key==='all'?cx.all:cx.cats[key])+' · '+total;chip.addEventListener('click',()=>{
+ if(activeCat===key)return;
+ activeCat=key;render();
+ $('faqCats').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+});chips.append(chip);}$('faqCats').replaceChildren(chips);$('faqCount').textContent=`${cx.shown} ${visible.length} ${cx.of} ${FAQ.length}`;}
+const cards=document.createDocumentFragment();let lastCat=null;for(const faq of visible){const cat=catOf(faq);if(X&&activeCat==='all'&&cat!==lastCat){const heading=document.createElement('h2');heading.className='faq-group';heading.textContent=cx.cats[cat]||cat;cards.append(heading);lastCat=cat;}const detail=document.createElement('details');detail.className='faq-item';detail.id=faq.id;detail.dataset.id=faq.id;detail.open=opened.has(faq.id);const summary=document.createElement('summary');summary.textContent=faq[language][0];const answer=document.createElement('div');answer.className='faq-answer';const p=document.createElement('p');p.textContent=faq[language][1];answer.append(p);detail.append(summary,answer);cards.append(detail);}
+if(!visible.length){const empty=document.createElement('p');empty.className='faq-empty';empty.textContent=cx.none;cards.append(empty);}$('faqList').replaceChildren(cards);if(targetId){
+ const target=document.getElementById(targetId);
+ if(target)requestAnimationFrame(()=>{if(target.isConnected)target.scrollIntoView({block:'start'});});
+}
 for(const b of document.querySelectorAll('[data-language]')){const active=b.dataset.language===language;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));}try{localStorage.setItem('atlas-language',language);}catch{}}
-for(const b of document.querySelectorAll('[data-language]'))b.addEventListener('click',()=>{language=b.dataset.language;render();});if($('faqSearch'))$('faqSearch').addEventListener('input',event=>{query=event.target.value;render();});$('faqCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(profile);$('faqCopy').textContent='✓';}catch{$('faqCopy').textContent='COPY';}});render();
+for(const b of document.querySelectorAll('[data-language]'))b.addEventListener('click',()=>{language=b.dataset.language;render();});if($('faqSearch'))$('faqSearch').addEventListener('input',event=>{query=event.target.value;render();});$('faqCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(profile);$('faqCopy').textContent='✓';}catch{$('faqCopy').textContent='COPY';}});
+function followQuestion(){
+ const id=questionHash();
+ if(!id)return;
+ query='';activeCat='all';
+ if($('faqSearch'))$('faqSearch').value='';
+ render(id);
+}
+window.addEventListener('hashchange',followQuestion);
+if(questionHash())followQuestion();
+else{opened.add('whatis');render();}
 })();
