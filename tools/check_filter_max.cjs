@@ -3,9 +3,13 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const read=f=>fs.readFileSync(f,'utf8');
 const page=read('sitl-filter-max.html');
-assert.equal(read('index.html').split('href="sitl-filter-max.html"').length,2);
-for(const f of ['css/filter-max.css','js/site/filter-max.js','data/sitl/filter-max.csv','data/sitl/filter-max.json']){
-  assert.ok(page.includes('"'+f+'"') && fs.existsSync(f),f);
+const landing=read('index.html');
+assert.equal(landing.split('href="sitl-filter-max.html"').length,2);
+const pair=landing.match(/<div class="r40-featured">([\s\S]*?)<\/div>/)[1];
+assert.ok(pair.includes('href="sitl-filter-max.html"') && pair.includes('id="r40Boom" href="#downloads"'));
+assert.ok(!/<a[^>]*\bhidden\b/.test(pair) && !read('js/site/app.js').includes('boom.hidden'));
+for(const f of ['css/filter-max.css?v=2','js/site/filter-max.js?v=2','css/replay72.css?v=1','js/site/replay72.js?v=1','data/sitl/filter-max.csv','data/sitl/filter-max.json']){
+  assert.ok(page.includes('"'+f+'"') && fs.existsSync(f.split('?')[0]),f);
 }
 const summary=JSON.parse(read('data/sitl/filter-max.json'));
 const [header,...lines]=read('data/sitl/filter-max.csv').trim().split(/\r?\n/).map(l=>l.split(','));

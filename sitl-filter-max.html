@@ -8,8 +8,10 @@
   <meta name="description" content="ATLAS 7,2 кг в SITL. Сравнение горизонта NoAID, EKF3 GPS и DCM на 21 записи симулятора.">
   <title>Максимальный тест всех моделей фильтра · A.T.L.A.S.</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/filter-max.css">
-  <script src="js/site/filter-max.js" defer></script>
+  <link rel="stylesheet" href="css/filter-max.css?v=2">
+  <link rel="stylesheet" href="css/replay72.css?v=1">
+  <script src="js/site/replay72.js?v=1" defer></script>
+  <script src="js/site/filter-max.js?v=2" defer></script>
 </head>
 <body>
 <header><div class="bar">
@@ -34,6 +36,45 @@
         <a class="download" href="data/sitl/filter-max.csv" download data-t="download"></a></div>
       <div id="phases" class="switch" role="group" aria-labelledby="phase"></div>
       <p class="hint" id="what"></p>
+      <div id="replay72" class="replay" role="group" aria-labelledby="replayTitle" hidden>
+        <div class="section-head">
+          <h3 data-r="title" id="replayTitle"></h3>
+          <label class="r-select"><span data-r="run"></span>
+            <select id="rep"><option>1</option><option>2</option><option>3</option></select>
+          </label>
+        </div>
+        <p id="r-status" role="status"></p>
+        <button type="button" id="r-reload" data-r="retry" hidden></button>
+        <div id="replayContent" hidden>
+          <div class="r-layout">
+            <div id="instruments">
+              <div id="dials"></div>
+              <div class="r-key"><span data-r="att"></span><span data-r="ref"></span></div>
+            </div>
+            <div class="r-map">
+              <div class="r-map-head">
+                <label class="r-select"><span data-r="map"></span>
+                  <select id="plane"><option value="0">NoAID</option><option value="1">EKF3 GPS</option><option value="2">DCM</option></select>
+                </label>
+                <button type="button" id="wide" data-r="overview" aria-pressed="false"></button>
+              </div>
+              <canvas id="route" role="img"></canvas>
+              <div class="r-meter"><span id="r-height"></span><span id="r-length"></span></div>
+            </div>
+          </div>
+          <div class="r-controls">
+            <button type="button" id="r-play"></button>
+            <button type="button" id="r-back" aria-label="Restart">↺</button>
+            <button type="button" id="r-zero" data-r="zero"></button>
+            <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+            <label class="r-all"><input id="fullFlight" type="checkbox"><span data-r="all"></span></label>
+            <output id="r-clock" for="r-time"></output>
+          </div>
+          <div id="r-track"><input type="range" id="r-time" min="-4" max="30" step="0.01" value="-4"></div>
+          <div class="r-bounds"><span id="r-from"></span><span id="r-state"></span><span id="r-until"></span></div>
+          <p class="sub" data-r="note"></p>
+        </div>
+      </div>
       <div class="cards" id="cards" aria-live="polite"></div>
       <div class="chart">
         <div class="section-head"><h3 data-t="recover"></h3><button type="button" id="zoom" aria-pressed="false" data-t="zoom"></button></div>

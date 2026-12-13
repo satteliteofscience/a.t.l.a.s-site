@@ -27,9 +27,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Russo+One&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css?v=atlas-selector-1"><link rel="stylesheet" href="css/support.css"><link rel="stylesheet" href="css/firmware-access.css"><link rel="stylesheet" href="css/contact-support.css">
   <title>Конфигуратор A.T.L.A.S. 4.0 — ArduPlane 4.7.3</title>
-<style>.hero-copy .filter-max-link{display:inline-flex;align-items:center;gap:12px;margin:18px 0 8px;background:#292918;border:1px solid #9d904f;color:#f6df89;font-size:clamp(13px,1.15vw,15px);white-space:normal;height:auto;max-width:100%;line-height:1.35;text-align:center;padding-block:14px}.hero-copy .filter-max-link:hover,.hero-copy .filter-max-link:focus-visible{color:#11170d;background:#e9ce7f}html[lang="ru"] .filter-max-link [lang]:not([lang="ru"]),html[lang="uk"] .filter-max-link [lang]:not([lang="uk"]),html[lang="en"] .filter-max-link [lang]:not([lang="en"]){display:none}.nav-console-link{color:#dec96e!important}.nav-console-link:hover{color:#fff0a2!important}.atlas-skip-link{position:fixed;top:12px;left:12px;z-index:10000;background:#091008;color:#fff0a2;padding:10px 14px;border:2px solid currentColor}.atlas-skip-link:not(:focus),.atlas-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}#main-content:focus-visible{outline:2px solid #e5d271;outline-offset:-2px}</style>  <meta name="atlas-page" content="index.html">
+<style>.nav-console-link{color:#dec96e!important}.nav-console-link:hover{color:#fff0a2!important}.atlas-skip-link{position:fixed;top:12px;left:12px;z-index:10000;background:#091008;color:#fff0a2;padding:10px 14px;border:2px solid currentColor}.atlas-skip-link:not(:focus),.atlas-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}#main-content:focus-visible{outline:2px solid #e5d271;outline-offset:-2px}</style>  <meta name="atlas-page" content="index.html">
   <script src="js/site/page-meta.js?v=audit-metadata-1" defer></script><script src="js/site/anchor-land.js?v=anchors-1" defer></script>
-<link rel="stylesheet" href="css/release21.css?v=1"><link rel="stylesheet" href="css/flight-game.css?v=flight-game-9"><link rel="stylesheet" href="css/api-panel.css?v=1.10.0"><link rel="stylesheet" href="css/dlc.css?v=compact-sim-1"><link rel="stylesheet" href="css/release40.css?v=burst-route-5"><link rel="stylesheet" href="css/landing-motion.css?v=1"><link rel="stylesheet" href="css/atlas-navigation.css?v=1"></head>
+<link rel="stylesheet" href="css/release21.css?v=1"><link rel="stylesheet" href="css/flight-game.css?v=flight-game-9"><link rel="stylesheet" href="css/api-panel.css?v=1.10.0"><link rel="stylesheet" href="css/dlc.css?v=compact-sim-1"><link rel="stylesheet" href="css/release40.css?v=sitl-replay-1"><link rel="stylesheet" href="css/landing-motion.css?v=1"><link rel="stylesheet" href="css/atlas-navigation.css?v=1"></head>
 <body class="atlas-motion-page atlas-cursor-page">
   <div class="atlas-scroll-line" aria-hidden="true"></div>
   <a class="atlas-skip-link" href="#main-content">К основному содержанию</a>
@@ -64,7 +64,6 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="pulse-dot"></span><span>A.T.L.A.S. CONTROL CENTER</span></div>
           <div class="version-strip"><span class="inline-label">ARDUPLANE BASE</span><span class="mono">4.7.3</span><span class="vertical-rule"></span><span id="releaseIndicator" class="release-indicator">RELEASE 4.0 · A.T.L.A.S-G.L.O.B.A.L</span></div>
-          <a class="btn btn-secondary filter-max-link" href="sitl-filter-max.html"><span lang="ru">Максимальный тест всех моделей фильтра</span><span lang="uk">Максимальний тест усіх моделей фільтра</span><span lang="en">Ultimate test of all three filters</span><span aria-hidden="true">↗</span></a>
           <h1 class="block-blueprint-title hero-pixel" id="heroTitle"><span class="atlas-visually-hidden" data-headline-text="hero">ПОЛЁТ. БЕЗ ГРАНИЦ ПРИВЫЧНОГО.</span><img data-headline="hero" src="assets/headline-hero.png" alt="" decoding="async" loading="eager" fetchpriority="high"></h1>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#downloads"><span>Выбрать прошивку</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
@@ -119,7 +118,14 @@
             </ul>
           </div>
           <div class="r40-actions">
-            <a class="r40-boom" id="r40Boom" href="#downloads" hidden><span class="r40-boom-face"><b>4.0</b><em>Скачать глобальное обновление</em></span></a>
+            <div class="r40-featured">
+              <a class="r40-boom" id="r40Boom" href="#downloads"><span class="r40-boom-face"><b>4.0</b><em class="r40-catalog"><span lang="ru">Каталог прошивок</span><span lang="uk">Каталог прошивок</span><span lang="en">Firmware catalogue</span></em><em class="r40-ready">Скачать глобальное обновление</em></span></a>
+              <a class="filter-max-link" href="sitl-filter-max.html">
+                <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" fill="none"><circle cx="24" cy="24" r="21" stroke="currentColor" stroke-opacity=".55"/><path d="M7 18a18 18 0 0 1 34 0M9 34a18 18 0 0 0 30 0" stroke="currentColor" stroke-width="2"/><path d="M5 29l10-3M33 21l10-3M24 5v4M24 39v4" stroke="currentColor" stroke-width="2.2"/><path fill="currentColor" d="M20 15.5 33 24l-13 8.5z"/></svg>
+                <span class="r40-test-copy"><small>SITL &nbsp; / &nbsp; NoAID · GPS · DCM</small><strong><span lang="ru">Максимальный тест всех моделей фильтра</span><span lang="uk">Максимальний тест усіх моделей фільтра</span><span lang="en">Ultimate test of all three filters</span></strong></span>
+                <span class="r40-test-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
             <a class="btn btn-primary" href="changelog.html#release-4-0">Что изменено, почему лучше и что не исправить</a>
             <a class="btn btn-secondary" href="sitl-demo-40.html">Час без GPS: 3.1 и 4.0 ↗</a>
             <a class="btn btn-secondary" href="noaid-parameters.html#noaid_vmodel">Новые параметры</a>
@@ -341,7 +347,7 @@
   <script src="js/site/contact-support.js" defer></script>
   <script src="js/site/firmware-access.js?v=app-1" defer></script>
   <script src="js/site/firmware-catalog.js?v=catalog-audit-2" defer></script><script src="js/site/sim-dlc.js?v=1.0.4" defer></script>
-  <script src="js/site/app.js?v=boards-carousel-1-release-4.0-ui2" defer></script>
+  <script src="js/site/app.js?v=boards-carousel-1-release-4.0-ui3" defer></script>
   <script src="js/site/release40.js?v=burst-route-5" defer></script>
   <script src="js/site/support.js" defer></script>
   <script src="js/site/flight-demo.js?v=flight-game-9-hud-1" defer></script>

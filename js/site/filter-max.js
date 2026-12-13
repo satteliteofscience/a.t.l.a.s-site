@@ -132,6 +132,7 @@
       stat(detail,t('after'),deg(row.after));
     });
     draw(false);
+    window.AtlasReplay?.select(phase,lang);
   }
   function draw(wind) {
     if (!data || $('results').hidden) return;
@@ -225,14 +226,21 @@
     render();
   });
   $('zoom').onclick=()=>{zoom=!zoom;$('zoom').setAttribute('aria-pressed',zoom);draw(false);};
-  $('time').oninput=()=>draw(false);
+  $('time').oninput=()=>{
+    draw(false);
+    window.AtlasReplay?.seek((Number($('time').value)+.5)/2);
+  };
+  window.addEventListener('atlas:replay-bin',event=>{
+    const bin=String(event.detail);
+    if($('time').value!==bin){$('time').value=bin;draw(false);}
+  });
   function seek(e){
     const rect=$('plot').getBoundingClientRect();
     const i=Math.floor((e.clientX-rect.left-40)*60/(rect.width-58));
-    $('time').value=String(Math.min(59,Math.max(0,i)));draw(false);
+    $('time').value=String(Math.min(59,Math.max(0,i)));$('time').oninput();
   }
   $('plot').onpointerdown=seek;
-  $('plot').onpointermove=e=>{if(e.pointerType==='mouse')seek(e);};
+  $('plot').onpointermove=e=>{if(e.buttons===1)seek(e);};
   const redraw=()=>{draw(false);draw(true);};
   if('ResizeObserver' in window)new ResizeObserver(redraw).observe(document.querySelector('main'));
   else window.addEventListener('resize',redraw);

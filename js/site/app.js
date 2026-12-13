@@ -269,9 +269,9 @@
       mark.textContent = localText(ready ? 'ready' : 'soon');
       mark.classList.toggle('is-ready', ready);
     }
-    // The 4.0 launch button comes with the first published file; ?r40=preview shows it ahead of time.
+    // Keep the catalogue reachable even while the remote list is loading or unavailable.
     const boom = el('r40Boom');
-    if (boom) boom.hidden = !(document.querySelector('[data-r40-board] em.is-ready') || /[?&]r40=preview\b/.test(window.location.search));
+    if (boom) boom.classList.toggle('has-release', !!document.querySelector('[data-r40-board] em.is-ready'));
   }
 
   async function loadData() {
