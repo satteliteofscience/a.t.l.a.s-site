@@ -322,7 +322,9 @@
  }
 };
  // Release picker labels refer to A.T.L.A.S., independently of the ArduPlane base.
+ Object.assign(dictionary.uk, {"К основному содержанию":"До основного вмісту","Результаты получены в симуляторе (SITL). Лётных испытаний версии 4.0 пока не было.":"Результати отримані в симуляторі (SITL). Льотних випробувань версії 4.0 ще не було."});
  Object.assign(dictionary.uk, {'Версия ':'Версія '});
+ Object.assign(dictionary.en, {"К основному содержанию":"Skip to main content","Результаты получены в симуляторе (SITL). Лётных испытаний версии 4.0 пока не было.":"The results are from simulation (SITL). Version 4.0 has not been flight-tested yet."});
  Object.assign(dictionary.en, {'Версия ':'Version '});
  const headlines = {"hero": {"ru": "ПОЛЁТ. БЕЗ ГРАНИЦ ПРИВЫЧНОГО.", "uk": "ПОЛІТ. ПОЗА МЕЖАМИ ЗВИЧНОГО.", "en": "FLIGHT. BEYOND THE ORDINARY."}, "features": {"ru": "Больше, чем обычная прошивка.", "uk": "Більше ніж звичайна прошивка.", "en": "More than just firmware."}, "downloads": {"ru": "Выбери свою платформу.", "uk": "Обери свою платформу.", "en": "Choose your controller."}, "guide": {"ru": "От выбора платы до первого старта.", "uk": "Від вибору плати до першого запуску.", "en": "From board to first flight."}, "safety": {"ru": "Экспериментальная прошивка. Ответственная эксплуатация.", "uk": "Експериментальна прошивка. Безпека.", "en": "Experimental firmware. Fly safely."}, "project": {"ru": "Исходники открыты для сообщества.", "uk": "Відкритий код для спільноти.", "en": "Open source. Built for community."}};
  const valid = ['ru', 'uk', 'en'];
@@ -360,7 +362,9 @@
    for(const a of attributes) a.element.setAttribute(a.name,t(a.key));
    for (const name of Object.keys(headlines)) {
      const image=document.querySelector(`img[data-headline="${name}"]`);
-     if(image){image.src=`assets/headline-${name}${lang==='ru'?'':'-'+lang}.png`;image.alt=headlines[name][lang];}
+     const heading=document.querySelector(`[data-headline-text="${name}"]`);
+     if(heading) heading.textContent=headlines[name][lang];
+     if(image){image.src=`assets/headline-${name}${lang==='ru'?'':'-'+lang}.png`;image.alt=heading?'':headlines[name][lang];}
    }
    for(const b of document.querySelectorAll('[data-lang]')) {
      const active=b.dataset.lang===lang;

@@ -4,9 +4,9 @@
   'use strict';
   const pages = {
     'index.html': {
-      ru: {title:'Конфигуратор A.T.L.A.S. 4.0 — ArduPlane 4.7.3', description:'A.T.L.A.S. Release 4.0 A.T.L.A.S-G.L.O.B.A.L для Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA и TBS Lucid H7 Wing 12S: PIN-загрузки прошивок, EKF3 NoAID G.L.O.B.A.L. без GPS и веб-конфигуратор с USB/MAVLink, мастером настройки и профилем активации.'},
-      uk: {title:'Конфігуратор A.T.L.A.S. 4.0 — ArduPlane 4.7.3', description:'A.T.L.A.S. Release 4.0 A.T.L.A.S-G.L.O.B.A.L для Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA і TBS Lucid H7 Wing 12S: прошивки з PIN-захистом, EKF3 NoAID G.L.O.B.A.L. без GPS і вебконфігуратор з USB/MAVLink, майстром налаштування та профілем активації.'},
-      en: {title:'Configurator A.T.L.A.S. 4.0 — ArduPlane 4.7.3', description:'A.T.L.A.S. Release 4.0 A.T.L.A.S-G.L.O.B.A.L for Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA and TBS Lucid H7 Wing 12S; PIN-protected HEX downloads, EKF3 NoAID G.L.O.B.A.L. GPS-denied navigation, and a browser configurator with USB/MAVLink, guided setup and the activation profile.'}
+      ru: {title:'Конфигуратор A.T.L.A.S. 4.0 — ArduPlane 4.7.3', description:'A.T.L.A.S. 4.0 на базе ArduPlane 4.7.3. Результаты испытаний версии 4.0 получены только в симуляторе (SITL).'},
+      uk: {title:'Конфігуратор A.T.L.A.S. 4.0 — ArduPlane 4.7.3', description:'A.T.L.A.S. 4.0 на базі ArduPlane 4.7.3. Результати випробувань версії 4.0 отримані лише в симуляторі (SITL).'},
+      en: {title:'Configurator A.T.L.A.S. 4.0 — ArduPlane 4.7.3', description:'A.T.L.A.S. 4.0 is based on ArduPlane 4.7.3. Test results for version 4.0 are from simulation (SITL) only.'}
     },
     'configurator.html': {
       ru: {title:'A.T.L.A.S. — Конфигуратор полётного контроллера', description:'A.T.L.A.S. — конфигуратор 4.0: USB/MAVLink, протокол П.Р.И.К.А.З, профиль EKF3 G.L.O.B.A.L., параметры, калибровки и OSD.'},
@@ -19,9 +19,9 @@
       en: {title:'A.T.L.A.S. — Questions & Answers', description:'Answers about EKF3 NOAID, required sensors and A.T.L.A.S. modified flight modes.'}
     },
     'changelog.html': {
-      ru: {title:'A.T.L.A.S. — Список изменений', description:'История A.T.L.A.S.: обновление 4.0 — точнее горизонт без GPS и восстановление после штопора; обновление 3.1 (экспериментально) — ветер в наведении без GPS; обновление 3.0 — ветер и ошибки датчиков в счислении, мягкая метка, удержание на площадке, сторож Pitot, вкладка DroneCAN; обновление 2.2 и ранние версии ниже; сравнение с ArduPlane 4.7.3.'},
-      uk: {title:'A.T.L.A.S. — Список змін', description:'Історія A.T.L.A.S.: оновлення 4.0 — точніший горизонт без GPS і відновлення після штопора; оновлення 3.1 (експериментально) — вітер у наведенні без GPS; оновлення 3.0 — вітер і похибки датчиків у лічбі, м’яка мітка, утримання на майданчику, сторож Піто, вкладка DroneCAN; оновлення 2.2 і ранні версії нижче; порівняння з ArduPlane 4.7.3.'},
-      en: {title:'A.T.L.A.S. — Changelog', description:'A.T.L.A.S. 4.0: a more accurate horizon without GPS and recovery after a spin; A.T.L.A.S. 3.1 (experimental): the wind in the navigation without GPS; 3.0: wind and sensor errors in dead reckoning, soft fix, pad hold, Pitot watch, a DroneCAN tab; the 2.2 update and earlier versions below; comparison with ArduPlane 4.7.3.'}
+      ru: {title:'A.T.L.A.S. — Список изменений', description:'История изменений A.T.L.A.S. Актуальный релиз 4.0 основан на ArduPlane 4.7.3; результаты испытаний 4.0 получены только в симуляторе (SITL).'},
+      uk: {title:'A.T.L.A.S. — Список змін', description:'Історія змін A.T.L.A.S. Поточний випуск 4.0 базується на ArduPlane 4.7.3; результати випробувань 4.0 отримані лише в симуляторі (SITL).'},
+      en: {title:'A.T.L.A.S. — Changelog', description:'A.T.L.A.S. changelog. The current 4.0 release is based on ArduPlane 4.7.3; test results for 4.0 are from simulation (SITL) only.'}
     },
     'privacy.html': {
       ru: {title:'A.T.L.A.S. — Конфиденциальность и подписки', description:'Как A.T.L.A.S. использует email и данные о полётном контроллере для добровольных рассылок прошивок и новостей.'},
