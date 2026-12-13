@@ -26,8 +26,8 @@ for(const page of pages){
  assert.ok(!/\son[a-z]+\s*=\s*["']/i.test(html),page+': no inline event handlers');assert.ok(!/href\s*=\s*["']\s*javascript:/i.test(html),page+': no javascript: links');
  const rest=Object.fromEntries(Object.entries(p).filter(([k])=>k!=='script-src'));
  if(baseline===null)baseline=rest;
- if(page==='noaid-parameters.html'){
-  // The standalone reference page has no firmware access, remote images, or inline styles.
+ if(page==='noaid-parameters.html'||page==='sitl-filter-max.html'){
+  // The standalone pages have no firmware access, remote images, or inline styles.
   assert.deepEqual(rest,{...baseline,'style-src':baseline['style-src'].filter(value=>value!=="'unsafe-inline'"),'img-src':["'self'"],'connect-src':["'self'"]},page);
  }else{
   assert.deepEqual(rest,baseline,page+': same policy as the other pages');

@@ -57,7 +57,10 @@ assert.doesNotMatch(styles,/scroll-margin-top:\d+px\}[^]*scroll-margin-top:\d+px
 assert.match(styles,/\.metrics\{scroll-margin-top:20px\}\.safety-block\{scroll-margin-top:24px\}/);
 // each link target on the landing page is a section the rules above cover
 const classOf=id=>{const m=index.match(new RegExp(`<(\\w+)[^>]*\\sid="${id}"[^>]*>`));assert.ok(m,id);return (m[0].match(/class="([^"]*)"/)||[,''])[1].split(/\s+/);};
-for(const id of byTarget.keys()){const c=classOf(id);assert.ok(id==='top'||c.includes('section')||c.includes('metrics')||c.includes('safety-block')||c.includes('site-header'),`#${id} is not a section the anchor rules know: ${c}`);}
+// The skip link focuses the main element itself, outside the padded sections.
+assert.match(index,/<a class="atlas-skip-link" href="#main-content">/);
+assert.match(index,/<main id="main-content" tabindex="-1">/);
+for(const id of byTarget.keys()){const c=classOf(id);assert.ok(id==='main-content'||id==='top' ||c.includes('section')||c.includes('metrics')||c.includes('safety-block')||c.includes('site-header'),`#${id} is not a section the anchor rules know: ${c}`);}
 for(const id of ['overview','features','downloads','guide','support','top'])assert.ok(byTarget.has(id)||id==='top'||id==='overview',id+' is linked');
 
 // ---- the changelog and FAQ pages: a sticky header whose real height drives the offset, no extra margins on the targets

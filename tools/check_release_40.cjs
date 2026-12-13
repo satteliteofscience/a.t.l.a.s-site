@@ -61,14 +61,17 @@ assert.ok(home.includes('css/release40.css') && home.includes('js/site/release40
 const config = read('configurator.html'), code = read('js/configurator/configurator.js'), meta = read('js/site/page-meta.js'), i18n = read('js/site/i18n.js');
 assert.match(config, /CONFIGURATOR 4\.0/); assert.ok(!/CONFIGURATOR (2\.0|3\.[01])|КОНФИГУРАТОР (2\.0|3\.[01])|КОНФІГУРАТОР (2\.0|3\.[01])/.test(config + code), 'no older configurator label');
 assert.ok(code.includes("experimental:'КОНФІГУРАТОР 4.0'") && code.includes("experimental:'КОНФИГУРАТОР 4.0'") && code.includes("experimental:'CONFIGURATOR 4.0'"));
-for (const t of ['Конфигуратор A.T.L.A.S. 4.0', 'Конфігуратор A.T.L.A.S. 4.0', 'Configurator A.T.L.A.S. 4.0', 'Release 4.0 A.T.L.A.S-G.L.O.B.A.L']) assert.ok(meta.includes(t), t);
+for (const t of ['Конфигуратор A.T.L.A.S. 4.0', 'Конфігуратор A.T.L.A.S. 4.0', 'Configurator A.T.L.A.S. 4.0', 'A.T.L.A.S. 4.0 is based on ArduPlane 4.7.3.']) assert.ok(meta.includes(t), t);
 assert.ok(!/Release (2\.[012]|3\.[01])|конфигуратор (2\.[012]|3\.[01])|Configurator (2\.[012]|3\.[01])|Конфигуратор A\.T\.L\.A\.S\. (2\.[012]|3\.[01])/.test(meta), 'no older label in the page metadata');
-for (const html of ['index.html', 'configurator.html', 'changelog.html', 'faq.html']) assert.ok(read(html).includes('js/site/page-meta.js?v=release-4.0'), 'metadata cache refreshed: ' + html);
+for (const html of ['index.html', 'configurator.html', 'changelog.html', 'faq.html']) {
+ const tag = ['index.html','changelog.html'].includes(html) ? 'audit-metadata-1' : 'release-4.0';
+ assert.ok(read(html).includes('js/site/page-meta.js?v='+tag), 'metadata cache refreshed: ' + html);
+}
 for (const t of ['RELEASE 4.0 · A.T.L.A.S-G.L.O.B.A.L', 'Release <span>4.0</span>', 'Актуальная версия A.T.L.A.S. — 4.0', 'Release 4.0 A.T.L.A.S-G.L.O.B.A.L by Oleksandr']) assert.ok(home.includes(t), t);
 assert.ok(!/Release (2\.[012]|3\.[01]) A\.T\.L\.A\.S-G|RELEASE (2\.[012]|3\.[01])/.test(home), 'the home page has no older current-release label');
 assert.ok(home.includes('GPL-3.0-or-later'), 'the license name is untouched');
 assert.ok(i18n.includes('Актуальная версия A.T.L.A.S. — 4.0') && i18n.includes('Core A.T.L.A.S. 4.0 features.') && !/Release (2\.[012]|3\.[01]) A\.T\.L\.A\.S-G/.test(i18n), 'translations follow the home page');
-assert.ok(/faq\.js\?v=release-4\.0/.test(read('faq.html')) && /data\/faq-20\.js\?v=release-4\.0/.test(read('faq.html')) && /i18n\.js\?v=release-4\.0/.test(home));
+assert.ok(/faq\.js\?v=release-4\.0/.test(read('faq.html')) && /data\/faq-20\.js\?v=release-4\.0/.test(read('faq.html')) && /i18n\.js\?v=audit-accessibility-1/.test(home));
 const catalog = JSON.parse(read('data/releases.json'));
 assert.equal(catalog.project.latest_release, '4.0', 'the newest release is announced; a card stays "coming soon" until its HEX is published');
 for (const v of ['3.0', '3.1', '4.0']) assert.equal(catalog.project.release_names[v], 'A.T.L.A.S-G.L.O.B.A.L', v);

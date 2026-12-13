@@ -13,9 +13,15 @@ for(const id of ids)assert.ok(catalog.boards.some(b=>b.id===id && b.status==='av
 assert.ok(!home.includes('Для Uni-IC743 Mini пока доступна локальная установка HEX'),'stale public-copy restriction');
 for(const name of ['Matek H743-WING V3','Cube Orange Plus','Uni-IC743 Mini']){
  assert.ok(home.includes(name),'homepage must name '+name);
- assert.ok(meta.includes(name),'language-aware metadata must name '+name);
- const og=home.match(/<meta property="og:description" content="([^"]+)"/);
- assert.ok(og && og[1].includes(name),'social preview must name '+name);
+ assert.ok(translations.includes(name),'translated catalogue copy must name '+name);
+}
+// The public previews and the localized descriptions now distinguish simulation from flight testing.
+const summary='A.T.L.A.S. 4.0 на базе ArduPlane 4.7.3. Результаты испытаний версии 4.0 получены только в симуляторе (SITL).';
+for(const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']){
+ assert.ok(home.includes('<meta '+tag+' content="'+summary+'">'),tag+' must state the scope of the study');
+}
+for(const scope of [summary,'Результати випробувань версії 4.0 отримані лише в симуляторі (SITL).','Test results for version 4.0 are from simulation (SITL) only.']){
+ assert.ok(meta.includes(scope),'localized simulation scope: '+scope);
 }
 assert.match(home,/проверены по формату и контрольным суммам; это не заменяет испытаний на конкретном контроллере/,'homepage must not overstate verification: format/checksum checks do not replace hardware testing');
 for(const t of ['PIN-protected builds for Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA and TBS Lucid H7 Wing 12S are published in the catalog','Захищені збірки для Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA і TBS Lucid H7 Wing 12S публікуються в каталозі','Separate PIN-protected builds for five boards are available in the catalog','У каталозі доступні окремі захищені PIN-збірки для п’яти плат'])assert.ok(translations.includes(t),'translation: '+t);
@@ -81,5 +87,5 @@ async function checkPinConfigRetry(){
 (async()=>{
  await checkCatalogRecovery();
  await checkPinConfigRetry();
- console.log('PASS: five-board homepage metadata and translation,cached firmware cards during outages, planned-filter cleanup, PIN gateway retry and integrity guards.');
+console.log('PASS: simulation scope, five-board copy and translations, cached firmware cards during outages, planned-filter cleanup, PIN gateway retry and integrity guards.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

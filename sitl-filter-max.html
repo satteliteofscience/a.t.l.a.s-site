@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="js/site/frame-guard.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c120e">
+  <meta name="description" content="ATLAS 7,2 кг в SITL. Сравнение горизонта NoAID, EKF3 GPS и DCM на 21 записи симулятора.">
+  <title>Максимальный тест всех моделей фильтра · A.T.L.A.S.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/filter-max.css">
+  <script src="js/site/filter-max.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="./"><img src="assets/mark.svg" width="36" height="36" alt=""> A.T.L.A.S.</a>
+  <a href="./" class="back" data-t="back">На главную</a>
+  <div class="locale" role="group" aria-label="Language">
+    <button type="button" data-lang="ru">RU</button><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button>
+  </div>
+</div></header>
+<main>
+  <div class="intro">
+    <div class="kicker">SITL &nbsp; / &nbsp; ATLAS 7.2 &nbsp; / &nbsp; 13.12.2026</div>
+    <h1 data-t="title">Максимальный тест всех моделей фильтра</h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="facts"><span data-t="flights"></span><span data-t="location"></span><span data-t="bias"></span></div>
+  </div>
+  <p id="status" role="status">…</p>
+  <noscript>Для графиков нужен JavaScript. <a href="data/sitl/filter-max.csv">CSV</a></noscript>
+  <div id="results" hidden>
+    <section aria-labelledby="phase">
+      <div class="section-head"><div><div class="kicker" data-t="lab"></div><h2 id="phase"></h2></div>
+        <a class="download" href="data/sitl/filter-max.csv" download data-t="download"></a></div>
+      <div id="phases" class="switch" role="group" aria-labelledby="phase"></div>
+      <p class="hint" id="what"></p>
+      <div class="cards" id="cards" aria-live="polite"></div>
+      <div class="chart">
+        <div class="section-head"><h3 data-t="recover"></h3><button type="button" id="zoom" aria-pressed="false" data-t="zoom"></button></div>
+        <p class="sub" data-t="window"></p>
+        <div class="plot"><canvas id="plot" role="img"></canvas></div>
+        <label class="scrub"><input type="range" min="0" max="59" value="5" step="1" id="time"><output id="stamp" for="time"></output></label>
+        <div class="legend" id="readings"></div>
+        <p id="recnote" class="sub" data-t="rule"></p>
+      </div>
+    </section>
+    <section aria-labelledby="tabletitle">
+      <div class="kicker" data-t="stages"></div><h2 id="tabletitle" data-t="horizon"></h2>
+      <p class="hint" data-t="units"></p>
+      <div class="table-box" role="region" aria-labelledby="tabletitle" tabindex="0">
+        <table><thead><tr><th scope="col" data-t="test"></th><th scope="col">ATLAS NoAID</th><th scope="col">EKF3 GPS</th><th scope="col">DCM</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+      <p class="sub" data-t="history"></p>
+    </section>
+    <section aria-labelledby="windtitle">
+      <div class="kicker" data-t="windtag"></div><h2 id="windtitle" data-t="windtitle"></h2>
+      <p class="hint" data-t="windintro"></p>
+      <div class="chart">
+        <h3 data-t="windcurve"></h3>
+        <div class="plot wind"><canvas id="wind" role="img"></canvas></div>
+        <div class="legend" id="wind-values"></div>
+        <p class="sub" data-t="windnote"></p>
+      </div>
+      <div class="position"><div><h3 data-t="postitle"></h3><p data-t="poses"></p></div><div id="pos"></div></div>
+      <p class="hint" data-t="learn"></p>
+      <a href="sitl-demo-31-wind.html" data-t="prior"></a>
+    </section>
+    <section aria-labelledby="methodtitle">
+      <div class="kicker">04 &nbsp; / &nbsp; SITL</div><h2 id="methodtitle" data-t="method"></h2>
+      <div id="method"></div>
+      <div class="links"><a href="data/sitl/filter-max.csv" download data-t="download"></a><a href="data/sitl/filter-max.json" download data-t="data"></a><a href="./" data-t="back"></a></div>
+    </section>
+  </div>
+</main>
+<footer>ATLAS &nbsp; / &nbsp; ARDUPLANE 4.7.3 &nbsp; / &nbsp; SITL</footer>
+</body>
+</html>
