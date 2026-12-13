@@ -24,3 +24,33 @@
   from { opacity: .24; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Smoother editorial navigation, without changing destinations or menu state. */
+.atlas-cursor-page :is(.desktop-nav,.mobile-nav,.ch-nav) > a:is([href="#overview"],[href="#support"],[href="index.html"],[href="faq.html"],[href="changelog.html"],[href="privacy.html"]) {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .32em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .atlas-cursor-page :is(.desktop-nav,.mobile-nav,.ch-nav) > a:is([href="#overview"],[href="#support"],[href="index.html"],[href="faq.html"],[href="changelog.html"],[href="privacy.html"]):hover {
+    text-decoration-color: #a6e6c8;
+  }
+}
+.atlas-cursor-page :is(.menu-toggle,.ch-brand,.ch-lang button,.lang button):focus-visible,
+.atlas-cursor-page :is(.desktop-nav,.mobile-nav,.ch-nav) > a:is([href="#overview"],[href="#support"],[href="index.html"],[href="faq.html"],[href="changelog.html"],[href="privacy.html"]):focus-visible {
+  outline: 2px solid #e7d790;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-cursor-page :is(.desktop-nav,.mobile-nav,.ch-nav) > a:is([href="#overview"],[href="#support"],[href="index.html"],[href="faq.html"],[href="changelog.html"],[href="privacy.html"]) {
+    transition: color 150ms ease-out, text-decoration-color 150ms ease-out;
+  }
+  .atlas-motion-page .mobile-nav:not([hidden]) > a:is([href="#overview"],[href="#support"],[href="faq.html"],[href="changelog.html"]) {
+    animation: atlas-editorial-nav-in 165ms ease-out both;
+  }
+}
+@keyframes atlas-editorial-nav-in {
+  from { opacity: .72; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
