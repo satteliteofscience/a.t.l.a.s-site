@@ -8,7 +8,7 @@ assert.equal(landing.split('href="sitl-filter-max.html"').length,2);
 const pair=landing.match(/<div class="r40-featured">([\s\S]*?)<\/div>/)[1];
 assert.ok(pair.includes('href="sitl-filter-max.html"') && pair.includes('id="r40Boom" href="#downloads"'));
 assert.ok(!/<a[^>]*\bhidden\b/.test(pair) && !read('js/site/app.js').includes('boom.hidden'));
-for(const f of ['css/filter-max.css?v=2','js/site/filter-max.js?v=2','css/replay72.css?v=1','js/site/replay72.js?v=1','data/sitl/filter-max.csv','data/sitl/filter-max.json']){
+for(const f of ['css/filter-max.css?v=2','js/site/filter-max.js?v=3','css/replay72.css?v=1','js/site/replay72.js?v=2','data/sitl/filter-max.csv','data/sitl/filter-max.json','css/hour72.css?v=1','js/site/hour72.js?v=1']){
   assert.ok(page.includes('"'+f+'"') && fs.existsSync(f.split('?')[0]),f);
 }
 const summary=JSON.parse(read('data/sitl/filter-max.json'));

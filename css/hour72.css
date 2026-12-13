@@ -1,0 +1,24 @@
+[hidden]{display:none!important}
+.h-tabs a{scroll-margin-top:90px}
+.h-tabs{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px;margin:23px 0}
+.h-tabs a{padding:12px 17px;border-radius:9px;border:1px solid #4c6555;font-size:1rem;font-weight:650;text-align:center;color:var(--ink);background:#142118;text-decoration:none}
+.h-tabs a:hover,.h-tabs a:focus-visible{border-color:var(--gold)}
+.h-tabs a[aria-current="page"]{color:#151b11;background:var(--gold);border-color:var(--gold)}
+#h-picker{margin:18px 0}
+#h-picker .switch{margin-top:9px}
+#h-part button{font:600 14px var(--mono);padding:9px 12px}
+#h-part button[aria-pressed=true]{background:#a8e3c1;border-color:#a8e3c1}
+#longDetails .table-box{margin:18px 0 24px}
+#longDetails h3{margin-top:26px}
+#longDetails a{font-size:.94rem}
+#longDetails th button{padding:3px 0;text-align:left;border:0;background:none;color:#f5db8a;text-decoration:underline;text-underline-offset:3px}
+#longDetails tr[data-on]{background:#1b3024}
+#longDetails td,#longDetails th{padding-block:10px}
+.h-case{color:var(--gold);font-family:var(--mono)}
+@media(max-width:650px){
+ .h-tabs{gap:6px}.h-tabs a{flex:1 1 41%;font-size:.88rem;padding:10px 6px}
+ #h-part button{flex:1 1 38%;font-size:.8rem}
+ #h-phases button{flex:1 1 29%;padding:8px 3px}
+ #longDetails th button{font-size:inherit}
+ #r-state{max-width:50%;text-align:center}
+}

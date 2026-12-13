@@ -42,13 +42,16 @@
   let lang=0,phase='',key='',request=0,active=0,wide=false;
   let flights=null,manifest=null,controller=null,seekFrom=0,seekTo=30,at=0;
   let playing=false,last=0,frame=0,bin=-1,scene=null,resize=0;
+  let longRun=null;
+  const hour=()=>!!longRun && phase==='hour';
+  const recovery=()=>longRun?.duration||30;
   const t=k=>text[k][lang];
   const fmt=(v,n=1)=>lang===2?v.toFixed(n):v.toFixed(n).replace('.',',');
   const stamp=(v,d=1)=>(v>0?'+':'')+fmt(v,d)+' '+t('s');
   const length=v=>v>=1000?fmt(v/1000,2)+' '+t('km'):Math.round(v)+' '+t('m');
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const phaseKey=()=>phase==='extended'?'spin':phase;
-  const windowOf=f=>f.meta.phases[phaseKey()];
+  const windowOf=f=>hour()?[0,0]:f.meta.phases[phaseKey()];
   const offset=f=>(windowOf(f)[0]-windowOf(f)[1])/1000;
   const dials=titles.map((name,i)=>{
     const el=document.createElement('div');
@@ -71,7 +74,7 @@
     if(lo>0 && target-f.raw[(lo-1)*10]<f.raw[lo*10]-target)lo--;
     return lo;
   }
-  function parse(buffer,info){
+  function parse(buffer,info,longFormat=false){
     // LE 20-byte frame: time (10 ms), ATT roll/pitch and SIM roll/pitch/yaw (0.01°),
     // local east/north (m), height from start (dm), vertical separation (0.001°).
     const dv=new DataView(buffer);
@@ -81,9 +84,17 @@
       const raw=new Int32Array(size*10),dist=new Float64Array(size);
       for(let i=0;i<size;i++){
         const k=i*10;
-        raw[k]=dv.getUint16(pos,true);
-        for(let j=1;j<=8;j++)raw[k+j]=dv.getInt16(pos+2*j,true);
-        raw[k+9]=dv.getUint16(pos+18,true);pos+=20;
+        if(longFormat){
+          // Long records use milliseconds and signed 32-bit local coordinates.
+          raw[k]=Math.round(dv.getUint32(pos,true)/10);
+          for(let j=1;j<=5;j++)raw[k+j]=dv.getInt16(pos+2+2*j,true);
+          raw[k+6]=dv.getInt32(pos+14,true);raw[k+7]=dv.getInt32(pos+18,true);
+          raw[k+8]=dv.getInt16(pos+22,true);raw[k+9]=dv.getUint32(pos+24,true);pos+=28;
+        }else{
+          raw[k]=dv.getUint16(pos,true);
+          for(let j=1;j<=8;j++)raw[k+j]=dv.getInt16(pos+2*j,true);
+          raw[k+9]=dv.getUint16(pos+18,true);pos+=20;
+        }
         if(i>0 && raw[k]<=raw[k-10])throw Error('Bad time series');
         // Integrate over several frames to limit accumulated grid-rounding error.
         const a=i-i%10;
@@ -161,8 +172,8 @@
     const {w,h}=view,layer=document.createElement('canvas');
     layer.width=$('route').width;layer.height=$('route').height;
     const g=layer.getContext('2d');g.scale(layer.width/w,layer.height/h);
-    const [from,to]=windowOf(f),all=wide||$('fullFlight').checked;
-    const a=all?0:near(f,to/1000+seekFrom),b=all?f.meta.count-1:near(f,to/1000+seekTo);
+    const [from,to]=windowOf(f),all=wide||$('fullFlight').checked||hour();
+    const a=all?0:near(f,to/1000+seekFrom),b=hour()?near(f,3600):all?f.meta.count-1:near(f,to/1000+seekTo);
     const raw=f.raw,first=near(f,from/1000),end=near(f,to/1000);
     let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
     for(let j=a;j<=b;j++){
@@ -172,8 +183,8 @@
     const scale=Math.min((w-74)/Math.max(1,xmax-xmin),(h-(all?100:62))/Math.max(1,ymax-ymin));
     const x=e=>w/2+(e-(xmin+xmax)/2)*scale,y=n=>h/2-(n-(ymin+ymax)/2)*scale;
     const east=j=>x(raw[j*10+6]),north=j=>y(raw[j*10+7]);
-    const sizes=[5,10,20,50,100,200,500,1000,2000,5000,10000];
-    const step=sizes.find(v=>v*scale>=42)||10000;
+    const sizes=[5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000];
+    const step=sizes.find(v=>v*scale>=42)||100000;
     const bg=g.createRadialGradient(w/2,h/2,10,w/2,h/2,Math.max(w,h)*.65);
     bg.addColorStop(0,'#15312b');bg.addColorStop(1,'#0b1c1c');g.fillStyle=bg;g.fillRect(0,0,w,h);
     for(let i=-1;i<=w/(scale*step)+1;i++){
@@ -212,15 +223,15 @@
     }
     if(all){
       // Fixed label slots keep neighbouring manoeuvres legible even on the narrowest map.
-      const stages=['wind','banks','right','left','spin'];
+      const stages=longRun?['1','2','3','4']:['wind','banks','right','left','spin'];
       const rail=w-30;
       g.font='600 '+(w<325?9:11)+'px system-ui';g.textAlign='center';
       stages.forEach((stage,i)=>{
-        const j=near(f,(stage==='wind'?f.meta.wind:f.meta.phases[stage][1])/1000);
+        const j=longRun?near(f,900*(i+1)):near(f,(stage==='wind'?f.meta.wind:f.meta.phases[stage][1])/1000);
         const u=rail*(i+.5)/stages.length,v=23+(i%2)*14;
         const col=stage===phaseKey()?gold:'#cfe1d3';
         g.setLineDash([2,3]);line(g,u,v,east(j),north(j),col+'a0');g.setLineDash([]);
-        g.fillStyle=col;g.fillText(t(stage),u,v-5,rail/5-2);
+        g.fillStyle=col;g.fillText(longRun?String(15*(i+1))+' '+longRun.min:t(stage),u,v-5,rail/5-2);
         g.beginPath();g.arc(east(j),north(j),3.5,0,2*Math.PI);g.fill();
       });
       mark(a,t('start'),false);mark(b,t('end'),false);
@@ -240,7 +251,7 @@
     g.beginPath();
     for(const [x,y] of [[0,-15],[2,-10],[2,-3],[13,3],[13,5],[2,2],[1,9],[5,12],[5,14],[0,12],[-5,14],[-5,12],[-1,9],[-2,2],[-13,5],[-13,3],[-2,-3],[-2,-10]])g.lineTo(x,y);
     g.closePath();g.fillStyle='#fafff4';g.strokeStyle='#061310';g.lineWidth=3;g.lineJoin='round';g.stroke();g.fill();g.restore();
-    $('r-height').textContent=t('height')+' '+Math.round(f.raw[10*j+8]/10)+' '+t('m');
+    $('r-height').textContent=(longRun?'Δh':t('height'))+' '+Math.round(f.raw[10*j+8]/10)+' '+t('m');
     $('r-length').textContent=t('distance')+' '+length(f.dist[j]);
   }
   function repaint(){
@@ -251,10 +262,10 @@
       if(i===active)map(f,j);
     }
     $('r-time').value=String(at);
-    $('r-clock').textContent=stamp(at,2);
-    $('r-time').setAttribute('aria-valuetext',stamp(at,2));
-    $('r-state').textContent=t(at<offset(flights[active])?'before':at<0?'during':at<=30?'after':'later');
-    const idx=clamp(Math.floor(at*2),0,59);
+    $('r-clock').textContent=hour()?longRun.clock(at):stamp(at,2);
+    $('r-time').setAttribute('aria-valuetext',$('r-clock').textContent);
+    $('r-state').textContent=hour()?longRun.stage(flights[active].meta,at):t(at<offset(flights[active])?'before':at<0?'during':at<=recovery()?'after':'later');
+    const idx=clamp(Math.floor(at/(hour()?5:.5)),0,hour()?719:recovery()*2-1);
     if(idx!==bin){
       bin=idx;
       window.dispatchEvent(new CustomEvent('atlas:replay-bin',{detail:bin}));
@@ -285,13 +296,17 @@
   function limits(reset){
     if(!flights)return;
     const all=$('fullFlight').checked;
-    seekFrom=all?Math.max(...flights.map(f=>-windowOf(f)[1]/1000)):Math.min(...flights.map(offset))-1.5;
-    seekTo=all?Math.min(...flights.map(f=>f.last-windowOf(f)[1]/1000)):30;
+    seekFrom=hour()?0:all?Math.max(...flights.map(f=>-windowOf(f)[1]/1000)):Math.min(...flights.map(offset))-1.5;
+    seekTo=hour()?3600:all?Math.min(...flights.map(f=>f.last-windowOf(f)[1]/1000)):recovery();
     const slider=$('r-time');
     slider.min=String(seekFrom);slider.max=String(seekTo);
     $('r-track').style.setProperty('--zero',(-seekFrom/(seekTo-seekFrom)*100)+'%');
-    $('r-from').textContent=stamp(seekFrom);
-    $('r-until').textContent=stamp(seekTo);
+    $('r-from').textContent=hour()?'00:00':stamp(seekFrom);
+    $('r-until').textContent=hour()?'60:00':stamp(seekTo);
+    $('wide').hidden=hour();
+    $('r-zero').hidden=hour();
+    $('fullFlight').parentElement.hidden=!!longRun;
+    slider.step=hour()?'0.1':'0.01';
     $('wide').disabled=all;
     $('wide').setAttribute('aria-pressed',wide||all);
     $('wide').textContent=t(wide&&!all?'segment':'overview');
@@ -312,14 +327,16 @@
     $('r-zero').title=t('after')+' · 0 '+t('s');
     playState();
   }
-  async function select(next,locale){
+  async function select(next,locale,extended=null){
+    longRun=extended;
     lang=['ru','uk','en'].indexOf(locale);
     const different=next!==phase;
     phase=next;
     $('replay72').hidden=false;
     translate();
-    const wanted=(phase==='extended'?'extended':'r')+$('rep').value;
-    if(different){$('fullFlight').checked=false;wide=false;}
+    if(longRun)document.querySelector('[data-r="note"]').textContent=longRun.note;
+    const wanted=longRun?'run'+$('rep').value:(phase==='extended'?'extended':'r')+$('rep').value;
+    if(different){$('fullFlight').checked=false;wide=false;$('speed').value=hour()?'64':'1';}
     if(flights && key===wanted){limits(different);return;}
     stop();flights=null;
     const id=++request;
@@ -329,6 +346,18 @@
     $('r-status').textContent=t('loading');
     $('r-reload').hidden=true;$('replayContent').hidden=true;
     try{
+      if(longRun){
+        const chunks=await Promise.all(ids.flatMap(id=>[0,1].map(async n=>{
+          const res=await fetch('data/sitl/hour72/'+wanted+'/'+id+'-'+n+'.dat',options);
+          if(!res.ok)throw Error('hourly frames');
+          return new Uint8Array(await res.arrayBuffer());
+        })));
+        if(id!==request)return;
+        const buffer=new Uint8Array(chunks.reduce((len,chunk)=>len+chunk.length,0));
+        let cursor=0;
+        for(const chunk of chunks){buffer.set(chunk,cursor);cursor+=chunk.length;}
+        flights=parse(buffer.buffer,longRun.meta,true);
+      }else{
       if(!manifest){
         const index=await fetch(base+'index.json',options);
         if(!index.ok)throw Error('index');
@@ -341,7 +370,9 @@
       if(!res.ok)throw Error('frames');
       const bytes=await res.arrayBuffer();
       if(id!==request)return;
-      flights=parse(bytes,manifest.runs[wanted]);key=wanted;
+      flights=parse(bytes,manifest.runs[wanted]);
+      }
+      key=wanted;
       $('r-status').textContent='';$('replayContent').hidden=false;
       $('replay72').dataset.run=key;
       limits(true);
@@ -355,7 +386,7 @@
   $('r-back').onclick=()=>seek(seekFrom);
   $('r-zero').onclick=()=>seek(0);
   $('r-time').oninput=e=>seek(Number(e.target.value));
-  $('rep').onchange=$('r-reload').onclick=()=>select(phase,['ru','uk','en'][lang]);
+  $('rep').onchange=$('r-reload').onclick=()=>longRun?longRun.reload():select(phase,['ru','uk','en'][lang]);
   $('plane').onchange=()=>{active=Number($('plane').value);limits(false);};
   $('wide').onclick=()=>{wide=!wide;limits(false);};
   $('fullFlight').onchange=()=>{wide=false;limits(true);};
@@ -368,5 +399,5 @@
     const observer=new ResizeObserver(redraw);
     observer.observe($('route'));observer.observe($('dials'));
   }else window.addEventListener('resize',redraw);
-  window.AtlasReplay={select,seek};
+  window.AtlasReplay={select,seek,stop};
 })();

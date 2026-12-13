@@ -137,7 +137,8 @@
   function draw(wind) {
     if (!data || $('results').hidden) return;
     const canvas=$(wind?'wind':'plot'), ctx=canvas.getContext('2d');
-    const series=ids.map(id=>wind?data[id].curve:data[id][phase].trace);
+    const live=wind?null:window.HourView?.chart;
+    const series=live?.traces||ids.map(id=>wind?data[id].curve:data[id][phase].trace);
     const w=canvas.clientWidth, h=canvas.clientHeight, ratio=Math.min(window.devicePixelRatio||1,3);
     if(w<65 || h<50) return;
     const width=Math.round(w*ratio), height=Math.round(h*ratio);
@@ -145,7 +146,7 @@
     ctx.setTransform(ratio,0,0,ratio,0,0);
     ctx.clearRect(0,0,w,h);
     const max=wind?8:zoom?2:Math.max(2,Math.ceil(Math.max(...series.flat())/2)*2);
-    const duration=wind?39:30, L=40, R=w-18, T=16, B=h-31, n=series[0].length;
+    const duration=wind?39:live?.duration||30, L=40, R=w-24, T=16, B=h-31, n=series[0].length;
     const x=j=>L+(R-L)*(j+.5)/n, y=v=>B-(B-T)*v/max;
     const line=(x0,y0,x1,y1,stroke,dash=[])=>{
       ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.setLineDash(dash);
@@ -162,7 +163,7 @@
     const steps=w<480||wind?3:6;
     for(let j=0;j<=steps;j++){
       const p=L+(R-L)*j/steps;
-      ctx.fillText((duration*j/steps)+' '+t('sec'),p,h-8);
+      ctx.fillText(live?.hour?(60*j/steps)+' '+live.min:(duration*j/steps)+' '+t('sec'),p,h-8);
     }
     if(wind) line(L,y(6),R,y(6),'#e9ce7f',[6,4]);
     else if(max>2) line(L,y(2),R,y(2),'#e9ce7f',[6,4]);
@@ -175,7 +176,7 @@
       ctx.stroke();
     });
     ctx.restore();
-    canvas.setAttribute('aria-label',wind?t('windcurve')+' · '+t('ms'):t('recover')+' · '+t(phase));
+    canvas.setAttribute('aria-label',wind?t('windcurve')+' · '+t('ms'):live?.title||t('recover')+' · '+t(phase));
     if (wind) return;
     const j=Number($('time').value);
     line(x(j),T,x(j),B,'#fbf2d9',[3,3]);
@@ -183,7 +184,7 @@
       if(s[j]>max)return;
       ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(x(j),y(s[j]),4,0,2*Math.PI);ctx.fill();
     });
-    $('stamp').textContent=fmt(j/2,1)+'–'+fmt((j+1)/2,1)+' '+t('sec');
+    $('stamp').textContent=live?.hour?live.clock(j*5):fmt(j/2,1)+'–'+fmt((j+1)/2,1)+' '+t('sec');
     $('time').setAttribute('aria-valuetext',$('stamp').textContent);
     legend($('readings'),series.map(s=>deg(s[j])));
   }
@@ -194,6 +195,10 @@
     document.querySelector('[data-t="windcurve"]').textContent=t('windcurve')+' · '+t('ms');
     document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===lang));
     if(!data)return;
+    $('status').hidden=true;$('results').hidden=false;
+    if(window.HourView?.render(lang,()=>draw(false)))return;
+    $('time').max='59';
+    $('time').value=String(Math.min(59,Number($('time').value)));
     $('phases').replaceChildren();
     for(const key of phases){
       const button=add($('phases'),'button',t(key));
@@ -228,7 +233,7 @@
   $('zoom').onclick=()=>{zoom=!zoom;$('zoom').setAttribute('aria-pressed',zoom);draw(false);};
   $('time').oninput=()=>{
     draw(false);
-    window.AtlasReplay?.seek((Number($('time').value)+.5)/2);
+    window.AtlasReplay?.seek((Number($('time').value)+.5)*(window.HourView?.chart?.hour?5:.5));
   };
   window.addEventListener('atlas:replay-bin',event=>{
     const bin=String(event.detail);
@@ -236,14 +241,16 @@
   });
   function seek(e){
     const rect=$('plot').getBoundingClientRect();
-    const i=Math.floor((e.clientX-rect.left-40)*60/(rect.width-58));
-    $('time').value=String(Math.min(59,Math.max(0,i)));$('time').oninput();
+    const top=Number($('time').max);
+    const i=Math.floor((e.clientX-rect.left-40)*(top+1)/(rect.width-64));
+    $('time').value=String(Math.min(top,Math.max(0,i)));$('time').oninput();
   }
   $('plot').onpointerdown=seek;
   $('plot').onpointermove=e=>{if(e.buttons===1)seek(e);};
   const redraw=()=>{draw(false);draw(true);};
   if('ResizeObserver' in window)new ResizeObserver(redraw).observe(document.querySelector('main'));
   else window.addEventListener('resize',redraw);
+  window.addEventListener('hashchange',render);
   render();
   fetch('data/sitl/filter-max.json').then(response=>{
     if(!response.ok)throw new Error('HTTP '+response.status);
