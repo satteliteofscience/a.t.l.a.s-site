@@ -6,8 +6,9 @@ const faq=get('data/faq-20.js','AtlasFaq20').find(x=>x.id==='bias-handoff-40');
 const param=Object.values(get('data/noaid-parameters.js','AtlasNoaidParameters')).flat().find(a=>a[0]==='NOAID_VMODEL');
 const change=get('data/changelog/4.0.js','AtlasRelease40');
 for(const [i,lang] of ['ru','uk','en'].entries()){
+  assert.ok(/XKF2\.AX/.test(faq[lang][1]),lang+': the FAQ names the log fields');
   for(const text of [faq[lang][1],param[2+i],change.revisionNotice[lang]]){
-    assert.ok(/XKF2\.AX/.test(text)&&/0[,.]54/.test(text)&&/2[,.]92/.test(text)&&text.includes('SITL'));
+    assert.ok(text.includes('SITL')&&text.includes('NoAID')&&[/не сбрасывайте/i,/не скидайте/i,/do not reset/i][i].test(text),lang+': the bias note says what not to do');
   }
 }
 const html=read('sitl-filter-max.html');

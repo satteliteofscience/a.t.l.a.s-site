@@ -9,11 +9,11 @@ const L = ['ru', 'uk', 'en'];
 const r = load('data/changelog/4.0.js', 'AtlasRelease40');
 assert.equal(r.version, '4.0'); assert.equal(r.id, 'release-4-0'); assert.equal(r.channel, 'GLOBAL UPDATE');
 const titles = {
-  ru: [/4\.0 коротко/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стук и качание/, /серии бочек/, /После штопора/, /400 часов SITL/, /где 4\.0 может быть хуже/, /Что без GPS исправить нельзя/, /1\.15\.0/, /пяти поддерживаемых плат/, /Проверки 4\.0/],
-  uk: [/4\.0 коротко/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стукіт і хитання/, /серії бочок/, /Після штопора/, /400 годин SITL/, /де 4\.0 може бути гіршою/, /Що без GPS виправити неможливо/, /1\.15\.0/, /п’яти підтримуваних плат/, /Перевірки 4\.0/],
-  en: [/4\.0 in short/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /one IMU/, /launch: knocks and swinging/, /series of rolls/, /After a spin/, /400 hours of SITL/, /where 4\.0 can be worse/, /cannot be fixed without GPS/, /1\.15\.0/, /five supported boards/, /4\.0 checks/]
+  ru: [/4\.0 коротко/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стук и качание/, /серии бочек/, /После штопора/, /400 часов SITL/, /ложное смещение акселерометра/, /на что обратить внимание/, /остаётся оценкой без GPS/, /1\.15\.0/, /пяти поддерживаемых плат/, /Проверки 4\.0/],
+  uk: [/4\.0 коротко/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стукіт і хитання/, /серії бочок/, /Після штопора/, /400 годин SITL/, /хибне зміщення акселерометра/, /на що звернути увагу/, /лишається оцінкою без GPS/, /1\.15\.0/, /п’яти підтримуваних плат/, /Перевірки 4\.0/],
+  en: [/4\.0 in short/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /one IMU/, /launch: knocks and swinging/, /series of rolls/, /After a spin/, /400 hours of SITL/, /false accelerometer bias/, /what to keep in mind/, /stays an estimate without GPS/, /1\.15\.0/, /five supported boards/, /4\.0 checks/]
 };
-assert.equal(r.changes.length, titles.ru.length, 'thirteen entries: the filter changes, the two fixes of the 400-hour test, the test itself, the caveats and the limits');
+assert.equal(r.changes.length, titles.ru.length, 'fourteen entries: the filter changes, the two fixes of the 400-hour test, the test itself, the bias carried from GPS into NoAID, the caveats and the limits');
 const texts = [];
 for (const lang of L) {
   for (const label of ['baseLabel', 'modLabel', 'sourceLabel']) assert.ok(r[label][lang].length > 3, label + ' ' + lang);
@@ -33,6 +33,12 @@ for (const lang of L) {
   for (const needle of ['6,2°', '2,0°', '11,6°', '4,2°', '24,8°', '23,8°', '6,9°', '11,7°', '1,25°', '19,5°'].map(n => lang === 'en' ? n.replace(',', '.') : n)) assert.ok(all.includes(needle), lang + ': measured value ' + needle);
   assert.ok(!/6[.,]2\s*(?:с|s)(?![\p{L}\d])/u.test(all), lang + ': 6.2 is degrees, not seconds');
   assert.ok(!/{{[A-Z]+}}/.test(all), lang + ': no placeholder is left in the public text');
+}
+// the bias carried from GPS into NoAID: what happens, the SITL numbers' source, the advice to fly calmly, and the warning not to reset it
+for (const [lang, reset] of [['ru', /не сбрасывайте/i], ['uk', /не скидайте/i], ['en', /do not reset/i]]) {
+  const bias = r.changes[8][lang].join(' ');
+  assert.ok(/XKF2\.AX/.test(bias) && /NoAID/.test(bias) && /SITL/.test(bias) && reset.test(bias), lang + ': the bias entry says what to do and what not to do');
+  assert.ok(/Не сбрасывайте|Не скидайте|do not reset/i.test(r.revisionNotice[lang]) && /SITL/.test(r.revisionNotice[lang]), lang + ': the note under the release');
 }
 assert.equal(new Set(r.sources).size, r.sources.length);
 for (const p of r.sources) assert.match(p, /^(ArduPlane|libraries)\/[\w/]+\.(cpp|h)$/);
