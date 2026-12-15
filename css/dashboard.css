@@ -1,7 +1,26 @@
 /* The Flight-data screen of the configurator: the live data (horizon, vehicle state, messages) on the left, the cards of the A.T.L.A.S. functions in a panel of
    their own on the right (js/configurator/dashboard-ui.js): grouped, closed to a name, a purpose and a state, opened by a click, found by the search box. */
+/* the two columns share the page: the live data on the left, the tools on the right (the left one never gets narrower than the vehicle state needs for two columns) */
+@media(min-width:1101px){.cc-dashboard-grid{grid-template-columns:minmax(470px,1.3fr) minmax(300px,1fr)}}
 .cc-dashboard-left .cc-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));column-gap:24px;padding-top:4px;padding-bottom:6px}
-.cc-dashboard-left .cc-facts>div{padding:8px 0}
+.cc-dashboard-left .cc-facts>div{padding:8px 0;align-items:baseline;min-width:0}
+.cc-dashboard-left .cc-facts>div>span{flex:none;white-space:nowrap}
+.cc-dashboard-left .cc-facts>div>b{min-width:0;overflow-wrap:anywhere}
+/* the vehicle state in even columns: one, two or three by the width of the card itself; a last fact that would stand alone takes the whole last row */
+@supports (container-type:inline-size){
+ .cc-dashboard-left .cc-status-panel{container:status/inline-size}
+ .cc-dashboard-left .cc-facts{grid-template-columns:minmax(0,1fr);column-gap:28px}
+}
+@container status (min-width:470px){
+ .cc-dashboard-left .cc-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cc-dashboard-left .cc-facts>div:last-child:nth-child(odd){grid-column:1/-1}
+}
+@container status (min-width:730px){
+ .cc-dashboard-left .cc-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cc-dashboard-left .cc-facts>div:last-child:nth-child(odd){grid-column:auto}
+ .cc-dashboard-left .cc-facts>div:last-child:nth-child(3n+1){grid-column:1/-1}
+ .cc-dashboard-left .cc-facts>div:last-child:nth-child(3n+2){grid-column:span 2}
+}
 
 .atlas-tools{display:flex;flex-direction:column;gap:9px;min-width:0}
 .atlas-tools[hidden]{display:none}
@@ -60,7 +79,8 @@
  .cc-messages-panel{order:4}
  .cc-dashboard-left>.order-card,.cc-dashboard-right>.order-card,.cc-dashboard-below{order:5}
 }
-@media(min-width:701px) and (max-width:1100px){.atlas-group-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* two columns of cards in a window 700-1100 px wide: a card that would stand alone in its row, and any open card, takes the whole row */
+@media(min-width:701px) and (max-width:1100px){.atlas-group-list{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-group-list>.atlas-tool.atlas-lone,.atlas-group-list>.atlas-tool.is-open{grid-column:1/-1}}
 /* the top bar and, on a narrow screen, the row of sections stay at the top: an opened card is scrolled under them */
 @media(max-width:780px){.cc-card.atlas-tool{scroll-margin-top:162px}}
 @media(prefers-reduced-motion:reduce){.cc-card.atlas-tool,.atlas-tool-toggle,.atlas-tool-toggle i{transition:none}}

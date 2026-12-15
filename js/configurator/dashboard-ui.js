@@ -85,9 +85,11 @@ const found=()=>core.search(query,headOf,textOf).filter(id=>tools.has(id));
 function applySearch(){
  const hits=query.trim()?new Set(found()):null;
  for(const g of groups){
-  let any=false;
-  for(const id of g.cards){const hit=!hits||hits.has(id);tools.get(id).card.hidden=!hit;any=any||hit;}
-  g.section.hidden=!any;
+  let shown=0,last=null;
+  for(const id of g.cards){const card=tools.get(id).card,hit=!hits||hits.has(id);card.hidden=!hit;card.classList.remove('atlas-lone');if(hit){shown++;last=card;}}
+  // in two columns of cards (a window 700-1100 px wide) a card that would stand alone in its row takes the whole row (see dashboard.css)
+  if(last&&shown%2===1)last.classList.add('atlas-lone');
+  g.section.hidden=!shown;
  }
  note.dataset.kind=!hits?'hint':hits.size?'found':'none';
  note.textContent=!hits?tr('hint'):hits.size?tr('found').replace('{n}',String(hits.size)):tr('none');

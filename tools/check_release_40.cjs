@@ -9,9 +9,9 @@ const L = ['ru', 'uk', 'en'];
 const r = load('data/changelog/4.0.js', 'AtlasRelease40');
 assert.equal(r.version, '4.0'); assert.equal(r.id, 'release-4-0'); assert.equal(r.channel, 'GLOBAL UPDATE');
 const titles = {
-  ru: [/4\.0 коротко/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стук и качание/, /серии бочек/, /После штопора/, /400 часов SITL/, /ложное смещение акселерометра/, /на что обратить внимание/, /остаётся оценкой без GPS/, /1\.15\.0/, /пяти поддерживаемых плат/, /Проверки 4\.0/],
-  uk: [/4\.0 коротко/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стукіт і хитання/, /серії бочок/, /Після штопора/, /400 годин SITL/, /хибне зміщення акселерометра/, /на що звернути увагу/, /лишається оцінкою без GPS/, /1\.15\.0/, /п’яти підтримуваних плат/, /Перевірки 4\.0/],
-  en: [/4\.0 in short/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /one IMU/, /launch: knocks and swinging/, /series of rolls/, /After a spin/, /400 hours of SITL/, /false accelerometer bias/, /what to keep in mind/, /stays an estimate without GPS/, /1\.15\.0/, /five supported boards/, /4\.0 checks/]
+  ru: [/4\.0 коротко/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стук и качание/, /серии бочек/, /После штопора/, /400 часов SITL/, /ложное смещение акселерометра/, /на что обратить внимание/, /остаётся оценкой без GPS/, /плагин.* \d+\.\d+\.\d+/i, /пяти поддерживаемых плат/, /Проверки 4\.0/],
+  uk: [/4\.0 коротко/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /один IMU/, /запуск: стукіт і хитання/, /серії бочок/, /Після штопора/, /400 годин SITL/, /хибне зміщення акселерометра/, /на що звернути увагу/, /лишається оцінкою без GPS/, /плагін.* \d+\.\d+\.\d+/i, /п’яти підтримуваних плат/, /Перевірки 4\.0/],
+  en: [/4\.0 in short/, /NOAID_VMODEL/, /NOAID_TILT_REC/, /one IMU/, /launch: knocks and swinging/, /series of rolls/, /After a spin/, /400 hours of SITL/, /false accelerometer bias/, /what to keep in mind/, /stays an estimate without GPS/, /plugin \d+\.\d+\.\d+/i, /five supported boards/, /4\.0 checks/]
 };
 assert.equal(r.changes.length, titles.ru.length, 'fourteen entries: the filter changes, the two fixes of the 400-hour test, the test itself, the bias carried from GPS into NoAID, the caveats and the limits');
 const texts = [];
@@ -60,6 +60,13 @@ assert.match(log, /const releases=\[window\.AtlasRelease40,/);
 assert.match(log, /\|4-0\)/, '#release-4-0 opens its section');
 assert.ok(page.includes('href="#release-4-0"') && page.includes('href="sitl-demo-40.html"') && log.includes('sitl-demo-40.html'), 'the banner links the section and the hour demonstration');
 for (const t of ['Release 4.0 · Разработка', 'Release 4.0 · Розробка', 'Release 4.0 · Developed']) assert.ok(log.includes(t), t);
+// the plugin version named in the changelog (the title of its entry and the line under the 4.0 header) is the one the site offers for download:
+// a new plugin release has to update both, otherwise the changelog goes stale (it did, 1.15.0 against 1.18.4)
+const offered = JSON.parse(read('data/skyline-panel.json')).version;
+for (const lang of L) assert.equal(r.changes[11][lang][0].match(/\d+\.\d+\.\d+/)[0], offered, lang + ': the plugin entry names the version the site offers');
+const introVersions = [...log.matchAll(/SkyLine LRS (?:plugin )?(\d+\.\d+\.\d+)/g)].map(m => m[1]);
+assert.equal(introVersions.length, 3, 'the line under the 4.0 header names the plugin in three languages');
+assert.ok(introVersions.every(v => v === offered), 'the line under the 4.0 header names the version the site offers: ' + introVersions.join(', ') + ' against ' + offered);
 const home = read('index.html');
 assert.ok(home.includes('css/release40.css') && home.includes('js/site/release40.js') && home.includes('href="sitl-demo-40.html"'), 'the home page announces 4.0');
 
