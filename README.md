@@ -4,9 +4,9 @@
 
 # A.T.L.A.S. — Control Center
 
-**Release 4.0 · A.T.L.A.S-G.L.O.B.A.L · Based on ArduPlane 4.7.3**
+**Release 4.1 · A.T.L.A.S-G.L.O.B.A.L · Based on ArduPlane 4.7.3**
 
-![Status](https://img.shields.io/badge/CHANNEL-RELEASE%204.0-86ac64?style=flat-square&labelColor=152010)
+![Status](https://img.shields.io/badge/CHANNEL-RELEASE%204.1-86ac64?style=flat-square&labelColor=152010)
 ![Base](https://img.shields.io/badge/ARDUPLANE-4.7.3-b7c56b?style=flat-square&labelColor=152010)
 ![Languages](https://img.shields.io/badge/LANG-RU%20%7C%20UA%20%7C%20EN-dbc980?style=flat-square&labelColor=152010)
 ![License](https://img.shields.io/badge/FIRMWARE-GPLv3--or--later-90ac64?style=flat-square&labelColor=152010)
@@ -16,11 +16,11 @@
 </div>
 
 > [!IMPORTANT]
-> **Release 4.0 covers five boards** — Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA and TBS Lucid H7 Wing 12S. Select the exact hardware revision, back up existing parameters and remove the propeller for bench configuration. GPS-denied navigation can accumulate position drift. Verify sensor health, failsafes and aircraft-specific settings before flight.
+> **Release 4.1 covers six boards** — Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA, TBS Lucid H7 Wing 12S and Holybro Pixhawk 6X Pro (a board card stays "coming soon" until its build is published). Select the exact hardware revision, back up existing parameters and remove the propeller for bench configuration. GPS-denied navigation can accumulate position drift. Verify sensor health, failsafes and aircraft-specific settings before flight.
 
 ## What is A.T.L.A.S.?
 
-A.T.L.A.S. is an independent project based on ArduPlane 4.7.3. Control Center brings the browser configurator, firmware catalog and documentation together in Ukrainian, English and Russian. The [release notes](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html#release-4-0) describe the changes in 4.0 and their limitations. The [SITL replay](https://satteliteofscience.github.io/a.t.l.a.s-site/sitl-demo-40.html) shows recorded simulator data.
+A.T.L.A.S. is an independent project based on ArduPlane 4.7.3. Control Center brings the browser configurator, firmware catalog and documentation together in Ukrainian, English and Russian. The [release notes](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html#release-4-1) describe the changes in 4.1 — the inertial system protection in flight without GPS — and their limitations; before the release many SITL tests were run in different conditions, more than 700 hours in total, together with the Astra 6.3 research. The [SITL replay](https://satteliteofscience.github.io/a.t.l.a.s-site/sitl-demo-41.html) shows recorded simulator data.
 
 This repository hosts the public website, documentation and downloadable tools. For firmware distribution and corresponding source requirements, see [Firmware releases and source compliance](#firmware-releases-and-source-compliance).
 
@@ -74,12 +74,12 @@ The repository cover under `assets/github-social-preview.jpg` may be uploaded in
 
 - [FAQ](https://satteliteofscience.github.io/a.t.l.a.s-site/faq.html) — modified flight modes and minimum NOAID sensor requirements.
 - [Post-hardware configurator audit](docs/POST-HARDWARE-AUDIT-2026-11-09.md) — actual real-FC checks, MAVLink hardening and software regression coverage.
-- [Changelog](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html) — Release 4.0 (A.T.L.A.S-G.L.O.B.A.L) and earlier updates.
+- [Changelog](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html) — Release 4.1 (A.T.L.A.S-G.L.O.B.A.L) and earlier updates.
 - [Release process](docs/RELEASE-DEPLOYMENT.md) — private R2 uploads, version catalog, keys and matching GPL source.
 - [Archived deployment example for 2.2](firmware-gateway/RELEASE-2.2-UPLOAD.md) — historical reference for that release.
 - [Suggested commits](docs/GITHUB-COMMITS.md) — ready-to-use commit titles and short descriptions.
 - [History](docs/LEGACY-README.md) — archived development documentation.
-- [Release 4.0 simulation](https://satteliteofscience.github.io/a.t.l.a.s-site/sitl-demo-40.html) and [earlier replays](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html) use recorded data. Map views may request tiles from external services.
+- [Release 4.1 simulation](https://satteliteofscience.github.io/a.t.l.a.s-site/sitl-demo-41.html), [Release 4.0 simulation](https://satteliteofscience.github.io/a.t.l.a.s-site/sitl-demo-40.html) and [earlier replays](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html) use recorded data. Map views may request tiles from external services.
 
 ## Repository layout
 
@@ -103,4 +103,4 @@ Public pages stay in the repository root so their URLs do not change; everything
 
 **A.T.L.A.S.** is an independent project developed by Oleksandr with AI-assisted tooling, built on top of the ArduPilot ecosystem. This is **not an official ArduPilot release**. Keep the upstream copyright notices and license conditions. Firmware modifications derived from ArduPilot remain subject to applicable **GNU GPLv3-or-later** obligations.
 
-<div align="center"><sub>A.T.L.A.S. Control Center • Release 4.0 • A.T.L.A.S-G.L.O.B.A.L</sub></div>
+<div align="center"><sub>A.T.L.A.S. Control Center • Release 4.1 • A.T.L.A.S-G.L.O.B.A.L</sub></div>

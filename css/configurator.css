@@ -478,3 +478,10 @@
 .cc-release-item .board-version-control{margin:12px 0 8px}
 .cc-release-item .cc-release-desc{margin:10px 0 8px;font-size:12px;line-height:1.55;color:#b4bd95}
 .cc-release-item .board-version-result .version-current{margin-top:6px}
+.dfu-reboot-row .dfu-chip[data-ready="true"]{color:#cfeba6}
+.cc-setting-card .cc-setting-rec{font:700 10px 'IBM Plex Mono',monospace;color:#9aaa68;border-left:2px solid #56643e;padding:2px 0 2px 8px}
+.cc-setting-card .cc-setting-rec[data-match="true"]{color:#cfeba6;border-left-color:#8fb35a}
+.cc-setting-card .cc-setting-rec[data-match="false"]{color:#f5df81;border-left-color:#bdad55}
+.cc-setting-intro{grid-column:1/-1;min-height:0}
+.cc-setting-intro p{margin:0;font-size:12px;line-height:1.5;color:#b6c4a2}
+.cc-setting-intro a{color:#f5df81;font:700 11px 'IBM Plex Mono',monospace}

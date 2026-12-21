@@ -1,4 +1,4 @@
-/* Release 4.0: the original entrance salute and 4.0 burst, with the five-board catalogue route. */
+/* The release block on the home page: the entrance salute and the burst of the release number (data-release, 4.1 now), with the catalogue route. */
 (() => {
   'use strict';
   const button=document.getElementById('r40Boom');
@@ -8,6 +8,7 @@
   if(!button||!section||!catalogue||!track)return;
   const calm=window.matchMedia('(prefers-reduced-motion: reduce)');
   const banner=button.closest('.r40');
+  const releaseText=banner?.dataset.release||'4.1';
   let running=false,arrived=false,frame=0,timer=0,observer=null,overlay=null,generation=0;
   const colors = ['#ffffff', '#9fe0ff', '#6fd3ff', '#ffd666', '#ffb02e', '#b9f5c8'];
   const effects = new Set();
@@ -105,7 +106,7 @@
         g.font = '400 ' + Math.round(Math.min(width * 0.16, 150) * zoom * 0.6) + "px 'Russo One', sans-serif";
         g.textAlign = 'center';
         g.textBaseline = 'middle';
-        g.fillText('4.0', width / 2, height / 2);
+        g.fillText(releaseText, width / 2, height / 2);
       }
       g.globalAlpha = 1;
       if (age < duration) effectFrame = window.requestAnimationFrame(frame);

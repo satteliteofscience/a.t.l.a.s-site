@@ -1,0 +1,9 @@
+{
+  "schema": 3,
+  "board_id": "holybro-pixhawk-6x-pro",
+  "board_name": "Holybro Pixhawk 6X Pro",
+  "flash_type": "STM32H753 internal 2 MiB",
+  "format": "intel-hex",
+  "latest": null,
+  "files": []
+}

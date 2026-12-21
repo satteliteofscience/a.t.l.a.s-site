@@ -16,17 +16,19 @@ for(const name of ['Matek H743-WING V3','Cube Orange Plus','Uni-IC743 Mini']){
  assert.ok(translations.includes(name),'translated catalogue copy must name '+name);
 }
 // The public previews and the localized descriptions now distinguish simulation from flight testing.
-const summary='A.T.L.A.S. 4.0 на базе ArduPlane 4.7.3. Результаты испытаний версии 4.0 получены только в симуляторе (SITL).';
+const summary='A.T.L.A.S. 4.1 на базе ArduPlane 4.7.3. Результаты испытаний версии 4.1 получены только в симуляторе (SITL).';
 for(const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']){
  assert.ok(home.includes('<meta '+tag+' content="'+summary+'">'),tag+' must state the scope of the study');
 }
-for(const scope of [summary,'Результати випробувань версії 4.0 отримані лише в симуляторі (SITL).','Test results for version 4.0 are from simulation (SITL) only.']){
+for(const scope of [summary,'Результати випробувань версії 4.1 отримані лише в симуляторі (SITL).','Test results for version 4.1 are from simulation (SITL) only.']){
  assert.ok(meta.includes(scope),'localized simulation scope: '+scope);
 }
 assert.match(home,/проверены по формату и контрольным суммам; это не заменяет испытаний на конкретном контроллере/,'homepage must not overstate verification: format/checksum checks do not replace hardware testing');
-for(const t of ['PIN-protected builds for Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA and TBS Lucid H7 Wing 12S are published in the catalog','Захищені збірки для Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA і TBS Lucid H7 Wing 12S публікуються в каталозі','Separate PIN-protected builds for five boards are available in the catalog','У каталозі доступні окремі захищені PIN-збірки для п’яти плат'])assert.ok(translations.includes(t),'translation: '+t);
-// releases.json carries only the 1.0 files; the newer builds (all five boards have 3.1) come from the private catalogue through firmware-catalog.js
-assert.equal(catalog.boards.length,5,'the five-board sentence of the homepage matches the catalogue');
+for(const t of ['PIN-protected builds for Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA and TBS Lucid H7 Wing 12S are published in the catalog','Захищені збірки для Matek H743-WING V3, Cube Orange Plus, Uni-IC743 Mini, CUAV X25 MEGA і TBS Lucid H7 Wing 12S публікуються в каталозі','Separate PIN-protected builds for six boards are available in the catalog','У каталозі доступні окремі захищені PIN-збірки для шести плат'])assert.ok(translations.includes(t),'translation: '+t);
+// releases.json carries only the 1.0 files; the newer builds (all five boards have 3.1) come from the private catalogue through firmware-catalog.js.
+// Holybro Pixhawk 6X Pro is in preparation (no build yet): the five-board sentence counts the boards with published builds.
+assert.equal(catalog.boards.filter(b=>b.status==='available').length,5,'the five-board sentence of the homepage matches the catalogue');
+assert.ok(catalog.boards.filter(b=>b.status!=='available').every(b=>b.status==='planned'&&Array.isArray(b.downloads)&&!b.downloads.length),'a board without a build is shown as in preparation');
 for(const b of catalog.boards)assert.ok(read('js/site/firmware-catalog.js').includes("'"+b.id+"'"),'the published catalogue accepts '+b.id);
 assert.ok(app.includes('plannedChip.hidden=!hasPlanned'),'hide empty Planned filter only while no future builds exist');
 assert.ok(css.includes('.filter-chip[hidden]{display:none!important}'),'hidden filter must be invisible');

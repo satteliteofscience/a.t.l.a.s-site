@@ -95,15 +95,15 @@ assert.ok(/Функция экспериментальная/.test(w30.ru.join('
 const page=read('changelog.html'),log=read('js/site/changelog.js');
 const scripts=[...page.matchAll(/<script src="([^"?]+)/g)].map(m=>m[1]);
 assert.ok(scripts.indexOf('data/changelog/3.1.js')>scripts.indexOf('data/changelog/3.0.js'));assert.ok(scripts.indexOf('data/changelog/3.1.js')<scripts.indexOf('js/site/changelog.js'));
-assert.match(log,/const releases=\[window\.AtlasRelease40,window\.AtlasRelease31,window\.AtlasRelease30,/);
-assert.match(log,/release-\(1-\[012\]\|2-\[012\]\|3-\[01\]\|4-0\)/,'#release-3-1 opens its section');
-assert.ok(page.indexOf('id="ch31Title"')>page.indexOf('ch-legacy-intro')&&page.indexOf('id="ch31Title"')<page.indexOf('id="ch30Title"'),'since 4.0 the 3.1 banner sits first among the earlier demonstrations');
+assert.match(log,/const releases=\[window\.AtlasRelease41,window\.AtlasRelease40,window\.AtlasRelease31,window\.AtlasRelease30,/);
+assert.match(log,/release-\(1-\[012\]\|2-\[012\]\|3-\[01\]\|4-\[01\]\)/,'#release-3-1 opens its section');
+assert.ok(page.indexOf('id="ch31Title"')>page.indexOf('id="ch40Title"')&&page.indexOf('id="ch31Title"')<page.indexOf('id="ch30Title"'),'since 4.1 the 3.1 banner follows the 4.0 one among the earlier demonstrations');
 assert.ok(page.includes('href="#release-3-1"')&&page.includes('id="ch31Warn"'),'the banner links the 3.1 section and carries the warning');
 for(const t of ['ЭКСПЕРИМЕНТАЛЬНАЯ ФУНКЦИЯ','ЕКСПЕРИМЕНТАЛЬНА ФУНКЦІЯ','EXPERIMENTAL FUNCTION','ОБНОВЛЕНИЕ 3.1 · ЭКСПЕРИМЕНТАЛЬНО','UPDATE 3.1 · EXPERIMENTAL','изменения 3.1 относительно 3.0','зміни 3.1 відносно 3.0','changes 3.1 compared with 3.0'])assert.ok(log.includes(t),t);
 assert.ok(log.includes("release.version==='3.1'")&&log.includes("'ch-experimental'"),'the 3.1 section opens with the experimental notice');
 assert.ok(log.includes('release.knownIssue?.[lang]')&&log.indexOf('release.knownIssue')<log.indexOf("release.version==='3.1'"),'the known issue is shown above the experimental notice and the entries');
 assert.ok(/\.ch-experimental\{/.test(read('css/release30.css'))&&/\.ch31-warn\{/.test(read('css/release30.css')),'the styles of the notice');
-// the labels of the current release are checked by check_release_40.cjs
+// the labels of the current release are checked by check_release_41.cjs
 // the wind FAQ: a category in three languages and the questions that users ask (FBWA, OSD, which modes, what to pick, when it hurts)
 const faqWin={};vm.runInNewContext(read('data/faq-20.js'),{window:faqWin});
 const ui=faqWin.AtlasFaqUi,items=faqWin.AtlasFaq20;
@@ -152,7 +152,7 @@ for(const [lang,spec] of Object.entries(howTo)){
 }
 // the EK3 NOAID parameters and the AHRS parameters of the panel tab "EKF3 NoAID/DCM": one group for the AHRS choice, labelled paragraphs, the names the paragraphs rely on, the values of the G.L.O.B.A.L. profile
 const noaidData=(()=>{const w={};vm.runInNewContext(read('data/noaid-parameters.js'),{window:w});return w.AtlasNoaidParameters;})();
-assert.deepEqual(Object.keys(noaidData),['landing','ahrs','navigation','wind','order','peripherals']);
+assert.deepEqual(Object.keys(noaidData),['landing','ahrs','protection','navigation','wind','order','peripherals']);
 const rowOf=name=>{for(const group of Object.values(noaidData)){const row=group.find(e=>e[0].split(' / ')[0]===name);if(row)return row;}assert.fail('no row '+name);};
 const ek3Tokens=[
  ['AHRS_EKF_TYPE',['AHRS_OPTIONS','EKF3 NoAID/DCM','DCM']],

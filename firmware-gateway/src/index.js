@@ -74,7 +74,7 @@ async function lookupBuild(env,id){
 async function buildCatalog(env){
  const index=await loadIndex(env);
  if(!index)return null;
- const approved=new Set(['matek-h743-wing-v3','cube-orange-plus','uni-ic743-mini','cuav-x25-mega','tbs-lucid-h7-wing']);
+ const approved=new Set(['matek-h743-wing-v3','cube-orange-plus','uni-ic743-mini','cuav-x25-mega','tbs-lucid-h7-wing','holybro-pixhawk-6x-pro']);
  const candidates=[];
  for(const [id,entry] of Object.entries(index?.builds||{}).slice(0,100)){
   if(entry?.published!==true||entry.channel!=='release'||!approved.has(entry.board_id)||

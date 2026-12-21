@@ -10,7 +10,7 @@
       groupsLabel: 'Группы параметров', search: 'Найти параметр', example: 'Например, NOAID_SOFT_LAND',
       empty: 'Ничего не найдено.', count: n => `Найдено записей: ${n}`, defaults: 'по умолчанию', bitmask: 'маска',
       limitsTitle: 'Ограничения без внешнего позиционирования',
-      revisionNotice: 'NOAID_VMODEL и NOAID_TILT_REC появились в прошивке 4.0, мягкий взлёт и мягкая посадка описаны для редакции 3.1. Проверяйте наличие параметров в установленной сборке.',
+      revisionNotice: 'NOAID_PROT, NOAID_SPDEST, NOAID_MWATCH, NOAID_TRIM_THR, NOAID_TRIM_PTCH и значение 16 NOAID_PWATCH появились в прошивке 4.1, NOAID_VMODEL и NOAID_TILT_REC — в 4.0, мягкий взлёт и мягкая посадка описаны для редакции 3.1. Проверяйте наличие параметров в установленной сборке.',
       limits: [
         'NoAID счисляет позицию по Пито, курсу и оценке ветра. Без внешних координат фактическое положение и путевая скорость остаются оценками. Ошибка координат растёт со временем и влияет на наведение в AUTO, GUIDED и RTL.',
         'Обучение ветру требует достоверных меток. Ошибка курса, масштаба Пито или самой метки может попасть в оценку ветра. При смене ветра без новой метки фильтр пользуется прежней оценкой до её обновления или истечения срока.',
@@ -18,7 +18,7 @@
         'Посадочное окно использует барометрическую высоту от HOME либо точки LAND, а рельеф и контакт на реальном самолёте остаются неизвестны. Порыв, движение или смещение давления могут отложить удержание до DISARM. При отказе Пито оценка скорости и счисление могут ухудшиться даже при активном предупреждении.',
         'После резкого пилотажа под GPS EKF3 может выучить ложное или настоящее смещение акселерометра и перенести его в NoAID. Поправить его там нечем: смещение в NoAID не оценивается, а достоверной горизонтальной скорости без GPS нет. Оно наклоняет горизонт; не сбрасывайте его, потому что отличить ложное от настоящего нельзя. После такого пилотажа выровняйте самолёт и спокойно полетайте под GPS пару минут, лучше плавными виражами, и только потом уходите в NoAID (подробнее в разделе вопросов и ответов).'
       ],
-      groups: { landing: 'Взлёт, посадка и контроль Пито', ahrs: 'Фильтр AHRS: EKF3 или DCM', navigation: 'EK3 NOAID: позиция, GPS и метки', wind: 'Ветер и счисление', order: 'Протокол П.Р.И.К.А.З.', peripherals: 'Взлётный автомат и периферия' }
+      groups: { landing: 'Взлёт, посадка и контроль Пито', ahrs: 'Фильтр AHRS: EKF3 или DCM', protection: 'Защита инерциальной системы (4.1)', navigation: 'EK3 NOAID: позиция, GPS и метки', wind: 'Ветер и счисление', order: 'Протокол П.Р.И.К.А.З.', peripherals: 'Взлётный автомат и периферия' }
     },
     uk: {
       index: 3, title: 'A.T.L.A.S EKF3 NoAID параметри',
@@ -27,7 +27,7 @@
       groupsLabel: 'Групи параметрів', search: 'Знайти параметр', example: 'Наприклад, NOAID_SOFT_LAND',
       empty: 'Нічого не знайдено.', count: n => `Знайдено записів: ${n}`, defaults: 'за замовчуванням', bitmask: 'маска',
       limitsTitle: 'Обмеження без зовнішнього позиціонування',
-      revisionNotice: 'NOAID_VMODEL і NOAID_TILT_REC з’явилися в прошивці 4.0, м’які зліт і посадку описано для редакції 3.1. Перевіряйте наявність параметрів у встановленій збірці.',
+      revisionNotice: 'NOAID_PROT, NOAID_SPDEST, NOAID_MWATCH, NOAID_TRIM_THR, NOAID_TRIM_PTCH і значення 16 NOAID_PWATCH з’явилися в прошивці 4.1, NOAID_VMODEL і NOAID_TILT_REC — у 4.0, м’які зліт і посадку описано для редакції 3.1. Перевіряйте наявність параметрів у встановленій збірці.',
       limits: [
         'NoAID веде лічбу позиції за Піто, курсом і оцінкою вітру. Без зовнішніх координат фактичне положення та шляхова швидкість залишаються оцінками. Похибка координат із часом зростає й впливає на наведення в AUTO, GUIDED і RTL.',
         'Для навчання вітру потрібні достовірні мітки. Похибка курсу, масштабу Піто або самої мітки може потрапити в оцінку вітру. Якщо вітер змінюється без нової мітки, фільтр використовує попередню оцінку до її оновлення або спливу строку.',
@@ -35,7 +35,7 @@
         'Посадкове вікно використовує барометричну висоту від HOME або точки LAND, а рельєф і контакт на реальному літаку залишаються невідомими. Порив, рух або зміщення тиску можуть відкласти утримання до DISARM. У разі відмови Піто оцінка швидкості та лічба можуть погіршитися навіть за активного попередження.',
         'Після різкого пілотажу під GPS EKF3 може вивчити хибне або справжнє зміщення акселерометра і перенести його в NoAID. Виправити його там нічим: зміщення в NoAID не оцінюється, а достовірної горизонтальної швидкості без GPS немає. Воно нахиляє горизонт; не скидайте його, бо відрізнити хибне від справжнього неможливо. Після такого пілотажу вирівняйте літак і спокійно політайте під GPS пару хвилин, краще плавними віражами, і лише потім переходьте в NoAID (докладніше в розділі запитань і відповідей).'
       ],
-      groups: { landing: 'Зліт, посадка й контроль Піто', ahrs: 'Фільтр AHRS: EKF3 або DCM', navigation: 'EK3 NOAID: позиція, GPS і мітки', wind: 'Вітер і лічба', order: 'Протокол Н.А.К.А.З.', peripherals: 'Автомат зльоту й периферія' }
+      groups: { landing: 'Зліт, посадка й контроль Піто', ahrs: 'Фільтр AHRS: EKF3 або DCM', protection: 'Захист інерціальної системи (4.1)', navigation: 'EK3 NOAID: позиція, GPS і мітки', wind: 'Вітер і лічба', order: 'Протокол Н.А.К.А.З.', peripherals: 'Автомат зльоту й периферія' }
     },
     en: {
       index: 4, title: 'A.T.L.A.S EKF3 NoAID parameters',
@@ -44,7 +44,7 @@
       groupsLabel: 'Parameter groups', search: 'Find a parameter', example: 'For example, NOAID_SOFT_LAND',
       empty: 'No matching parameters.', count: n => `${n} matching entries`, defaults: 'default', bitmask: 'bitmask',
       limitsTitle: 'Limits without external positioning',
-      revisionNotice: 'NOAID_VMODEL and NOAID_TILT_REC appeared in firmware 4.0; soft launch and soft landing are documented for the 3.1 revision. Check the installed build for these parameters.',
+      revisionNotice: 'NOAID_PROT, NOAID_SPDEST, NOAID_MWATCH, NOAID_TRIM_THR, NOAID_TRIM_PTCH and NOAID_PWATCH value 16 appeared in firmware 4.1, NOAID_VMODEL and NOAID_TILT_REC in 4.0; soft launch and soft landing are documented for the 3.1 revision. Check the installed build for these parameters.',
       limits: [
         'NoAID dead reckons position from Pitot airspeed, heading and estimated wind. Without external coordinates, horizontal position and groundspeed remain estimates. Position error accumulates and affects guidance in AUTO, GUIDED and RTL.',
         'Wind learning needs reliable position fixes. Heading errors, Pitot scale errors and bad fixes can be interpreted as wind. Without a new fix after a wind change, the filter uses the previous estimate until it is refreshed or expires.',
@@ -52,7 +52,7 @@
         'The landing window uses barometric height relative to HOME or the LAND point. The actual terrain height and contact are unknown on a real aircraft. A gust, motion or a pressure shift can delay ground hold until DISARM. A Pitot fault can degrade speed and dead reckoning even when a warning is displayed.',
         'After hard aerobatics under GPS, EKF3 can learn a false or a real accelerometer bias and carry it into NoAID. Nothing there can correct it: NoAID does not estimate the bias, and without GPS there is no reliable horizontal velocity. It tilts the horizon; do not reset it, because a false bias cannot be told from a real one. After such aerobatics level the aircraft and fly calmly under GPS for a couple of minutes, preferably in gentle turns, and only then go to NoAID (details in the FAQ).'
       ],
-      groups: { landing: 'Launch, landing and Pitot monitoring', ahrs: 'AHRS filter: EKF3 or DCM', navigation: 'EK3 NOAID: position, GPS and operator fixes', wind: 'Wind and dead reckoning', order: 'O.R.D.E.R. protocol', peripherals: 'Takeoff controller and peripherals' }
+      groups: { landing: 'Launch, landing and Pitot monitoring', ahrs: 'AHRS filter: EKF3 or DCM', protection: 'Inertial system protection (4.1)', navigation: 'EK3 NOAID: position, GPS and operator fixes', wind: 'Wind and dead reckoning', order: 'O.R.D.E.R. protocol', peripherals: 'Takeoff controller and peripherals' }
     }
   };
   const $ = id => document.getElementById(id);

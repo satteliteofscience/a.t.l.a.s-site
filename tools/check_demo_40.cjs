@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const read=p=>fs.readFileSync(p,'utf8');
 const page=read('sitl-demo-40.html'),js=read('js/site/control40.js'),log=read('js/site/changelog.js'),css=read('css/control40.css'),changelogPage=read('changelog.html'),home=read('index.html');
 // wiring: the home page, the banner and the 4.0 section link the page; external scripts only; the data, the styles, the way back, the satellite map host in the CSP
-assert.ok(home.includes('href="sitl-demo-40.html"'),'the home page links the page');
+assert.ok(read('changelog.html').includes('href="sitl-demo-40.html"'),'since 4.1 the 4.0 hour is linked from its banner among the earlier demonstrations');
 assert.ok(changelogPage.includes('id="chSitl40" class="ch-sitl-demo" href="sitl-demo-40.html"'),'the 4.0 banner links the page');
 assert.ok(log.includes('sitl-demo-40.html'),'the 4.0 section of the changelog links the page');
 for(const f of ['js/site/control40.js','css/control40.css','css/control31.css','css/control30.css','css/control21.css'])assert.ok(page.includes(f),f);

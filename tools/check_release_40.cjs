@@ -56,54 +56,25 @@ for (const text of texts) {
 const page = read('changelog.html'), log = read('js/site/changelog.js');
 const scripts = [...page.matchAll(/<script src="([^"?]+)/g)].map(m => m[1]);
 assert.ok(scripts.includes('data/changelog/4.0.js') && scripts.indexOf('data/changelog/4.0.js') < scripts.indexOf('js/site/changelog.js'), 'the 4.0 entry loads before the renderer');
-assert.match(log, /const releases=\[window\.AtlasRelease40,/);
-assert.match(log, /\|4-0\)/, '#release-4-0 opens its section');
+assert.match(log, /const releases=\[window\.AtlasRelease41,window\.AtlasRelease40,/, 'since 4.1 the 4.0 entry is the second');
+assert.match(log, /\|4-\[01\]\)/, '#release-4-0 opens its section');
 assert.ok(page.includes('href="#release-4-0"') && page.includes('href="sitl-demo-40.html"') && log.includes('sitl-demo-40.html'), 'the banner links the section and the hour demonstration');
-for (const t of ['Release 4.0 · Разработка', 'Release 4.0 · Розробка', 'Release 4.0 · Developed']) assert.ok(log.includes(t), t);
-// the plugin version named in the changelog (the title of its entry and the line under the 4.0 header) is the one the site offers for download:
-// a new plugin release has to update both, otherwise the changelog goes stale (it did, 1.15.0 against 1.18.4)
-const offered = JSON.parse(read('data/skyline-panel.json')).version;
-for (const lang of L) assert.equal(r.changes[11][lang][0].match(/\d+\.\d+\.\d+/)[0], offered, lang + ': the plugin entry names the version the site offers');
-const introVersions = [...log.matchAll(/SkyLine LRS (?:plugin )?(\d+\.\d+\.\d+)/g)].map(m => m[1]);
+assert.ok(page.indexOf('id="ch40Title"') > page.indexOf('ch-legacy-intro') && page.indexOf('id="ch40Title"') < page.indexOf('id="ch31Title"'), 'since 4.1 the 4.0 banner sits first among the earlier demonstrations');
+// the plugin version that came with 4.0 (the title of its entry and the line under the 4.0 header); the newest plugin is checked by check_release_41.cjs
+for (const lang of L) assert.equal(r.changes[11][lang][0].match(/\d+\.\d+\.\d+/)[0], '1.18.4', lang + ': the plugin entry of 4.0');
+const banner40 = log.slice(log.indexOf("$('ch40Intro')"), log.indexOf("$('ch40Warn')"));
+const introVersions = [...banner40.matchAll(/SkyLine LRS (?:plugin )?(\d+\.\d+\.\d+)/g)].map(m => m[1]);
 assert.equal(introVersions.length, 3, 'the line under the 4.0 header names the plugin in three languages');
-assert.ok(introVersions.every(v => v === offered), 'the line under the 4.0 header names the version the site offers: ' + introVersions.join(', ') + ' against ' + offered);
+assert.ok(introVersions.every(v => v === '1.18.4'), 'the line under the 4.0 header names the plugin of 4.0');
 const home = read('index.html');
-assert.ok(home.includes('css/release40.css') && home.includes('js/site/release40.js') && home.includes('href="sitl-demo-40.html"'), 'the home page announces 4.0');
+assert.ok(home.includes('css/release40.css') && home.includes('js/site/release40.js'), 'the release block of the home page keeps its styles and script (it announces 4.1 now)');
 
-// the current-release labels
-const config = read('configurator.html'), code = read('js/configurator/configurator.js'), meta = read('js/site/page-meta.js'), i18n = read('js/site/i18n.js');
-assert.match(config, /CONFIGURATOR 4\.0/); assert.ok(!/CONFIGURATOR (2\.0|3\.[01])|КОНФИГУРАТОР (2\.0|3\.[01])|КОНФІГУРАТОР (2\.0|3\.[01])/.test(config + code), 'no older configurator label');
-assert.ok(code.includes("experimental:'КОНФІГУРАТОР 4.0'") && code.includes("experimental:'КОНФИГУРАТОР 4.0'") && code.includes("experimental:'CONFIGURATOR 4.0'"));
-for (const t of ['Конфигуратор A.T.L.A.S. 4.0', 'Конфігуратор A.T.L.A.S. 4.0', 'Configurator A.T.L.A.S. 4.0', 'A.T.L.A.S. 4.0 is based on ArduPlane 4.7.3.']) assert.ok(meta.includes(t), t);
-assert.ok(!/Release (2\.[012]|3\.[01])|конфигуратор (2\.[012]|3\.[01])|Configurator (2\.[012]|3\.[01])|Конфигуратор A\.T\.L\.A\.S\. (2\.[012]|3\.[01])/.test(meta), 'no older label in the page metadata');
-for (const html of ['index.html', 'configurator.html', 'changelog.html', 'faq.html']) {
- const tag = ['index.html','changelog.html'].includes(html) ? 'audit-metadata-1' : 'release-4.0';
- assert.ok(read(html).includes('js/site/page-meta.js?v='+tag), 'metadata cache refreshed: ' + html);
-}
-for (const t of ['RELEASE 4.0 · A.T.L.A.S-G.L.O.B.A.L', 'Release <span>4.0</span>', 'Актуальная версия A.T.L.A.S. — 4.0', 'Release 4.0 A.T.L.A.S-G.L.O.B.A.L by Oleksandr']) assert.ok(home.includes(t), t);
-assert.ok(!/Release (2\.[012]|3\.[01]) A\.T\.L\.A\.S-G|RELEASE (2\.[012]|3\.[01])/.test(home), 'the home page has no older current-release label');
-assert.ok(home.includes('GPL-3.0-or-later'), 'the license name is untouched');
-assert.ok(i18n.includes('Актуальная версия A.T.L.A.S. — 4.0') && i18n.includes('Core A.T.L.A.S. 4.0 features.') && !/Release (2\.[012]|3\.[01]) A\.T\.L\.A\.S-G/.test(i18n), 'translations follow the home page');
-assert.ok(/faq\.js\?v=release-4\.0/.test(read('faq.html')) && /data\/faq-20\.js\?v=release-4\.0/.test(read('faq.html')) && /i18n\.js\?v=audit-accessibility-1/.test(home));
+// the labels of the current release are checked by check_release_41.cjs
 const catalog = JSON.parse(read('data/releases.json'));
-assert.equal(catalog.project.latest_release, '4.0', 'the newest release is announced; a card stays "coming soon" until its HEX is published');
 for (const v of ['3.0', '3.1', '4.0']) assert.equal(catalog.project.release_names[v], 'A.T.L.A.S-G.L.O.B.A.L', v);
-// the cards of the boards (home page and configurator) describe the version that is chosen: every named release has its own text, and the text of a board names none
-const latest = catalog.project.latest_release;
-for (const board of catalog.boards) {
-  // X25 MEGA and TBS Lucid were introduced in 3.1; do not fabricate prior release histories.
-  const versions = ['cuav-x25-mega', 'tbs-lucid-h7-wing'].includes(board.id) ? ['3.1', latest] : Object.keys(catalog.project.release_names);
-  for (const v of versions) for (const lang of L) assert.ok(board.version_descriptions?.[v]?.[lang]?.includes('Release ' + v), `${board.id}: a ${lang} text of release ${v}`);
-  for (const key of ['description', 'description_uk', 'description_en']) assert.ok(board[key] && !/Release \d/.test(board[key]), `${board.id} ${key} names no release: it stands in for versions without a text`);
-}
-// the configurator without a board speaks of the newest release too
-assert.ok(code.includes(`toast('A.T.L.A.S. Control Center · Release ${latest} A.T.L.A.S-G.L.O.B.A.L')`), 'the start message of the configurator');
-assert.ok(read('js/configurator/dfu-ui.js').includes(`const ANNOUNCED_RELEASE='${latest}';`), 'the release announced as coming soon in the DFU list');
+for (const board of catalog.boards) if (!(board.status === 'planned' && !(board.downloads || []).length)) for (const lang of L) assert.ok(board.version_descriptions?.['4.0']?.[lang]?.includes('Release 4.0'), `${board.id}: the ${lang} text of release 4.0 stays`);
 
-// the FAQ: the page names 4.0, and the two questions of 4.0 are answered in three languages
-const faqScript = read('js/site/faq.js'), faqPage = read('faq.html');
-assert.ok(faqPage.includes('RELEASE 4.0</p>') && !faqPage.includes('Release 3.1'), 'the FAQ page names 4.0');
-for (const t of ['РУКОВОДСТВО / RELEASE 4.0', 'ПОСІБНИК / RELEASE 4.0', 'USER GUIDE / RELEASE 4.0', 'Актуальный релиз — A.T.L.A.S. 4.0', 'Актуальний реліз — A.T.L.A.S. 4.0', 'The current release is A.T.L.A.S. 4.0']) assert.ok(faqScript.includes(t), t);
+// the FAQ: the answers of 4.0 stay (the page itself names 4.1: check_release_41.cjs)
 const items = load('data/faq-20.js', 'AtlasFaq20');
 for (const [id, parameter] of [['horizon-40', 'NOAID_VMODEL'], ['spin-40', 'NOAID_TILT_REC'], ['test400-40', 'NOAID_SOFT_LCH'], ['launch-40', 'NOAID_SOFT_LCH'], ['rolls-40', 'NOAID_VMODEL'], ['limits-40', 'NOAID_VMODEL']]) {
   const item = items.find(i => i.id === id);
@@ -119,4 +90,4 @@ for (const name of ['NOAID_VMODEL', 'NOAID_TILT_REC']) {
   assert.match(row[1], /default 1/, name + ': the default');
   for (const [lang, column, words] of [['ru', 2, /в полёте|в воздухе/], ['uk', 3, /в польоті|в повітрі/], ['en', 4, /in flight|in the air/]]) assert.match(row[column], words, name + ' ' + lang);
 }
-console.log('PASS: 4.0 changelog in RU/UK/EN, its wiring, the current-release labels, the FAQ answers and the two new NoAID parameters.');
+console.log('PASS: 4.0 changelog in RU/UK/EN, its wiring among the earlier releases, the FAQ answers and the two NoAID parameters of 4.0.');

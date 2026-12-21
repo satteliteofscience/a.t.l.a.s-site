@@ -120,5 +120,17 @@ const publish31=tool.merge(publish30,{builds:{[tool.buildId('cube','3.1')]:entry
 for(const [id,old] of Object.entries(publish30.builds))assert.deepEqual(publish31.builds[id],old);
 assert.equal(publish31.builds['cube-orange-plus-release-3-1'].published,true);
 
+// Holybro Pixhawk 6X Pro (added for 4.1): the ArduPilot target Pixhawk6X is its marker; the 4.1 label is on ArduPlane 4.7.3.
+const px6Hex=write('px6.hex',hexFor(['Pixhawk6X']));
+const px6=tool.inspect('px6pro',px6Hex,parse,NOW);
+assert.equal(px6.marker,'holybro-pixhawk-6x-pro');
+assert.throws(()=>tool.inspect('px6pro',cubeHex,parse,NOW),/not a Holybro Pixhawk 6X Pro build/);
+assert.throws(()=>tool.inspect('px6pro',plainHex,parse,NOW),/not a Holybro Pixhawk 6X Pro build/);
+assert.throws(()=>tool.inspect('cube',px6Hex,parse,NOW),/not a Cube Orange Plus build/);
+const entry41=tool.entryFor('px6pro','4.1',px6,false);
+assert.equal(entry41.object_key,'release/holybro-pixhawk-6x-pro-release-4-1.hex');assert.equal(entry41.filename,'ATLAS-Holybro-Pixhawk-6X-Pro-release-4.1.hex');
+assert.equal(entry41.label,'A.T.L.A.S. Release 4.1 · A.T.L.A.S-G.L.O.B.A.L · ArduPlane 4.7.3 · Holybro Pixhawk 6X Pro');
+assert.deepEqual(tool.validEntry(tool.buildId('px6pro','4.1'),entry41),[]);
+
 fs.rmSync(tmp,{recursive:true,force:true});
 console.log('PASS: R2 release tool: HEX validation, board markers, index entries, merge rules and upload script.');

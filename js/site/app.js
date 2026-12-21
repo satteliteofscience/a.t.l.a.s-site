@@ -261,10 +261,11 @@
     const latest = String(data.project?.latest_release || '2.0');
     const name = data.project?.release_names?.[latest];
     el('releaseIndicator').textContent = `RELEASE ${latest}` + (name ? ` · ${name}` : '');
-    // The 4.0 block: which of its boards already has a 4.0 file in the catalogue.
+    // The release block on the home page: which of its boards already has a file of that release in the catalogue.
+    const blockRelease = document.querySelector('.r40[data-release]')?.dataset.release || latest;
     for (const item of document.querySelectorAll('[data-r40-board]')) {
       const board = (data.boards || []).find(entry => entry.id === item.dataset.r40Board);
-      const ready = !!board && board.status === 'available' && downloadItems(board).some(file => String(file.version) === '4.0');
+      const ready = !!board && board.status === 'available' && downloadItems(board).some(file => String(file.version) === blockRelease);
       const mark = item.querySelector('em');
       mark.textContent = localText(ready ? 'ready' : 'soon');
       mark.classList.toggle('is-ready', ready);

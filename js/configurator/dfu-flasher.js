@@ -46,6 +46,7 @@
     const matekMarker=new TextEncoder().encode('MatekH743');
     const cuavMarker=new TextEncoder().encode('CUAV-X25-MEGA');
     const tbsMarker=new TextEncoder().encode('TBS_LUCID_H7_WING');
+    const px6Marker=new TextEncoder().encode('Pixhawk6X');    // Holybro Pixhawk 6X Pro: ArduPilot target Pixhawk6X
     function containsTarget(needle){
       for(let pos=0;pos<=bytes.length-needle.length;pos++){
         if(bytes[pos]!==needle[0])continue;
@@ -60,7 +61,8 @@
       containsTarget(uniMarker)?'uni-ic743-mini':null,
       containsTarget(matekMarker)?'matek-h743-wing-v3':null,
       containsTarget(cuavMarker)?'cuav-x25-mega':null,
-      containsTarget(tbsMarker)?'tbs-lucid-h7-wing':null
+      containsTarget(tbsMarker)?'tbs-lucid-h7-wing':null,
+      containsTarget(px6Marker)?'holybro-pixhawk-6x-pro':null
     ].filter(Boolean);
     if(found.length>1)throw Error('Conflicting board target markers in HEX: '+found.join(', '));
     return {bytes,dataBytes:total,flashStart:first,flashEndExclusive:next,paddedBytes:length,lines,detectedTarget:found[0]||null};

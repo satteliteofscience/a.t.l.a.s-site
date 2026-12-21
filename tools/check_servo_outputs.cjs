@@ -344,7 +344,7 @@ function testWiring(){
  assert.doesNotMatch(html,/servoFunctionChoices|<datalist/,'the dialog uses the shared function list, not a short datalist');
  assert.match(html,/id="servoRebootNote"[^>]*hidden/);
  assert.match(html,/<div class="servo-grid" id="servoGrid"><\/div>/);
- assert.match(html,/css\/configurator\.css\?v=2-2-servo-menu/);
+ assert.match(html,/css\/configurator\.css\?v=4-1-noaid/);
  assert.match(html,/servo-config-core\.js\?v=2-2-servo-menu/);assert.match(html,/calibration\.js\?v=2-2-servo-menu/);
  for(const cls of ['servo-row','servo-head','servo-num','servo-pos','servo-pwm','servo-rev','servo-fn','servo-lim','servo-setup','servo-note','servo-reboot-note'])assert.ok(css.includes('.'+cls),'css for .'+cls);
  assert.doesNotMatch(css,/servo-channel|servo-reverse-tag|\.servo-params/,'old card styles are gone');

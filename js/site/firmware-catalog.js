@@ -1,7 +1,7 @@
 /* A.T.L.A.S. — metadata-only release catalogue. Firmware stays in private R2. */
 (()=>{
 'use strict';
-const targets=new Set(['matek-h743-wing-v3','cube-orange-plus','uni-ic743-mini','cuav-x25-mega','tbs-lucid-h7-wing']);
+const targets=new Set(['matek-h743-wing-v3','cube-orange-plus','uni-ic743-mini','cuav-x25-mega','tbs-lucid-h7-wing','holybro-pixhawk-6x-pro']);
 const validId=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9-]{2,90}$/.test(s);
 const validName=s=>typeof s==='string'&&/^[a-zA-Z0-9_.() +\-]{1,180}\.hex$/i.test(s);
 const valid=e=>e&&targets.has(e.board_id)&&validId(e.secure_id)&&

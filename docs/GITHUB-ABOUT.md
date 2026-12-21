@@ -6,7 +6,7 @@
 
 ## About
 
-A.T.L.A.S. Control Center 4.0 for ArduPlane 4.7.3 — hardware-tested browser configurator, firmware catalog for five boards, SkyLine LRS panel and multilingual guides.
+A.T.L.A.S. Control Center 4.1 for ArduPlane 4.7.3 — hardware-tested browser configurator, firmware catalog for six boards, SkyLine LRS panel and multilingual guides.
 
 ## Homepage
 
