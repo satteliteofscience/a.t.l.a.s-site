@@ -20,7 +20,7 @@
 
 ## What is A.T.L.A.S.?
 
-A.T.L.A.S. is an independent project based on ArduPlane 4.7.3. Control Center brings the browser configurator, firmware catalog and documentation together in Ukrainian, English and Russian. The [release notes](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html#release-4-1) describe the changes in 4.1 — the inertial system protection in flight without GPS — and their limitations; before the release many SITL tests were run in different conditions, more than 700 hours in total, together with the Astra 6.3 research. The [SITL replay](https://satteliteofscience.github.io/a.t.l.a.s-site/sitl-demo-41.html) shows recorded simulator data.
+A.T.L.A.S. is an independent project based on ArduPlane 4.7.3. Control Center brings the browser configurator, firmware catalog and documentation together in Ukrainian, English and Russian. The [release notes](https://satteliteofscience.github.io/a.t.l.a.s-site/changelog.html#release-4-1) describe the changes in 4.1 — the inertial system protection in flight without GPS — and their limitations; before the release many SITL tests were run in different conditions, more than 3000 hours in total, together with the Astra 6.3 research. The [SITL replay](https://satteliteofscience.github.io/a.t.l.a.s-site/sitl-demo-41.html) shows recorded simulator data.
 
 This repository hosts the public website, documentation and downloadable tools. For firmware distribution and corresponding source requirements, see [Firmware releases and source compliance](#firmware-releases-and-source-compliance).
 

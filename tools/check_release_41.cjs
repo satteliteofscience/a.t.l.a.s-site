@@ -10,11 +10,11 @@ const VER = '4.1';
 const r = load('data/changelog/4.1.js', 'AtlasRelease41');
 assert.equal(r.version, VER); assert.equal(r.id, 'release-4-1'); assert.equal(r.channel, 'PROTECTION UPDATE');
 const titles = {
-  ru: [/4\.1 коротко/, /компас сверяется с гироскопами/, /барометр/, /два IMU/, /Pitot/, /скорость по газу/, /зависший компас/, /Экспериментально/, /700 часов SITL/, /Нюансы/, /Конфигуратор/, /SkyLine LRS \d+\.\d+\.\d+/, /шести плат.*Pixhawk 6X Pro/, /Проверки 4\.1/],
-  uk: [/4\.1 коротко/, /компас звіряється з гіроскопами/, /барометр/, /два IMU/, /Піто/, /швидкість за газом/, /завислий компас/, /Експериментально/, /700 годин SITL/, /Нюанси/, /Конфігуратор/, /SkyLine LRS \d+\.\d+\.\d+/, /шести плат.*Pixhawk 6X Pro/, /Перевірки 4\.1/],
-  en: [/4\.1 in short/, /compass is checked against the gyros/, /barometer/, /two IMUs/, /Pitot/, /speed from the throttle/, /frozen compass/, /Experimental/, /700 hours of SITL/, /Nuances/, /Configurator/, /SkyLine LRS plugin \d+\.\d+\.\d+/, /six boards.*Pixhawk 6X Pro/, /Checks of 4\.1/]
+  ru: [/4\.1 коротко/, /NOAID_PROT=44 вместо 40/, /компас сверяется с гироскопами/, /барометр/, /два IMU/, /Pitot/, /скорость по газу/, /зависший компас/, /Экспериментально/, /3000 часов SITL/, /Нюансы/, /Конфигуратор/, /SkyLine LRS \d+\.\d+\.\d+/, /шести плат.*Pixhawk 6X Pro/, /Проверки 4\.1/],
+  uk: [/4\.1 коротко/, /NOAID_PROT=44 замість 40/, /компас звіряється з гіроскопами/, /барометр/, /два IMU/, /Піто/, /швидкість за газом/, /завислий компас/, /Експериментально/, /3000 годин SITL/, /Нюанси/, /Конфігуратор/, /SkyLine LRS \d+\.\d+\.\d+/, /шести плат.*Pixhawk 6X Pro/, /Перевірки 4\.1/],
+  en: [/4\.1 in short/, /NOAID_PROT=44 instead of 40/, /compass is checked against the gyros/, /barometer/, /two IMUs/, /Pitot/, /speed from the throttle/, /frozen compass/, /Experimental/, /3000 hours of SITL/, /Nuances/, /Configurator/, /SkyLine LRS plugin \d+\.\d+\.\d+/, /six boards.*Pixhawk 6X Pro/, /Checks of 4\.1/]
 };
-assert.equal(r.changes.length, titles.ru.length, 'fourteen entries');
+assert.equal(r.changes.length, titles.ru.length, 'fifteen entries');
 const texts = [];
 for (const lang of L) {
   for (const label of ['baseLabel', 'modLabel', 'sourceLabel']) assert.ok(r[label][lang].length > 3, label + ' ' + lang);
@@ -28,8 +28,8 @@ for (const lang of L) {
   assert.match(r.hint[lang], /SITL/);
   assert.ok(({ ru: /ещё предстоит/, uk: /ще попереду/, en: /still pending/ })[lang].test(r.hint[lang]), lang + ': the hardware limit in the hint');
   assert.ok(/SITL/.test(r.notice[lang].label) && /MANUAL/.test(r.notice[lang].text), lang + ': the notice above the entries');
-  // the user's statement: many SITL tests in different conditions, 700 hours in all, Astra 6.3 included
-  for (const t of [r.hint[lang], r.notice[lang].text, r.changes[8][lang].join(' '), r.changes[13][lang].join(' ')]) assert.ok(/700/.test(t) && /Astra 6\.3/.test(t), lang + ': 700 hours with Astra 6.3: ' + t.slice(0, 60));
+  // the SITL hours: 3445 in the run records of 22.12.2026, 3099 without exact repeats (intermediate builds and 4.0 for comparison included), Astra 6.3 besides
+  for (const t of [r.hint[lang], r.notice[lang].text, r.changes[9][lang].join(' '), r.changes[14][lang].join(' ')]) assert.ok(/3000/.test(t) && /Astra 6\.3/.test(t), lang + ': 3000 hours with Astra 6.3: ' + t.slice(0, 60));
   const all = r.changes.map(c => c[lang].join(' ')).join(' ');
   for (const name of ['NOAID_PROT', 'NOAID_SPDEST', 'NOAID_MWATCH', 'NOAID_PWATCH', 'NOAID_TRIM_THR', 'NOAID_TRIM_PTCH', 'NOAID_PROT=0', 'BAROx_WCF_ENABLE', 'RCx_OPTION 106', 'NoAID preferred IMU', 'MATEK', 'MANUAL', 'DISARM', 'DFU', 'Holybro Pixhawk 6X Pro', 'SITL'])
     assert.ok(all.includes(name), lang + ': ' + name);
@@ -61,7 +61,7 @@ assert.ok(log.includes("release.version==='4.1'") && log.includes("demo.href='si
 for (const t of ['изменения 4.1 относительно 4.0', 'зміни 4.1 відносно 4.0', 'changes 4.1 compared with 4.0', 'Release 4.1 · Разработка', 'Release 4.1 · Розробка', 'Release 4.1 · Developed', 'Предыдущие демонстрации · 4.0 /']) assert.ok(log.includes(t), t);
 // the plugin named in the changelog and under the 4.1 header is the one the site offers
 const offered = JSON.parse(read('data/skyline-panel.json')).version;
-for (const lang of L) assert.equal(r.changes[11][lang][0].match(/\d+\.\d+\.\d+/)[0], offered, lang + ': the plugin entry names the version the site offers');
+for (const lang of L) assert.equal(r.changes[12][lang][0].match(/\d+\.\d+\.\d+/)[0], offered, lang + ': the plugin entry names the version the site offers');
 const banner41 = log.slice(log.indexOf("$('ch41Intro')"), log.indexOf("$('ch41Warn')"));
 const introVersions = [...banner41.matchAll(/SkyLine LRS (?:plugin )?(\d+\.\d+\.\d+)/g)].map(m => m[1]);
 assert.equal(introVersions.length, 3, 'the line under the 4.1 header names the plugin in three languages');
@@ -72,7 +72,7 @@ const home = read('index.html'), i18n = read('js/site/i18n.js');
 const block = home.slice(home.indexOf('<section class="r40" id="update-4-1"'), home.indexOf('</section>', home.indexOf('id="update-4-1"')));
 assert.ok(block.includes('data-release="4.1"') && block.includes('ЗАЩИТА ИНЕРЦИАЛЬНОЙ СИСТЕМЫ') && block.includes('<b>4.1</b>'), 'the 4.1 block on the home page');
 assert.ok(!/XX/.test(block), 'the numbers of the block are filled in');
-assert.ok(/700 часов/.test(block) && /Astra 6\.3/.test(block), 'the block states the 700 SITL hours with Astra 6.3');
+assert.ok(/3000 часов/.test(block) && /Astra 6\.3/.test(block), 'the block states the 3000 SITL hours with Astra 6.3');
 const boards = [...block.matchAll(/data-r40-board="([^"]+)"/g)].map(m => m[1]);
 assert.deepEqual(boards.sort(), ['cube-orange-plus', 'cuav-x25-mega', 'holybro-pixhawk-6x-pro', 'matek-h743-wing-v3', 'tbs-lucid-h7-wing', 'uni-ic743-mini'].sort());
 for (const href of ['href="changelog.html#release-4-1"', 'href="sitl-demo-41.html"', 'href="noaid-parameters.html#noaid_prot"', 'href="#downloads"']) assert.ok(block.includes(href), href);
@@ -96,12 +96,12 @@ assert.equal(catalog.project.latest_release, VER, 'the newest release is announc
 assert.equal(catalog.project.release_names[VER], 'A.T.L.A.S-G.L.O.B.A.L');
 for (const board of catalog.boards) for (const lang of L) {
   const text = board.version_descriptions?.[VER]?.[lang];
-  assert.ok(text && text.includes('Release ' + VER) && text.includes('NOAID_PROT') && /700/.test(text), `${board.id}: a ${lang} text of release ${VER}`);
+  assert.ok(text && text.includes('Release ' + VER) && text.includes('NOAID_PROT=44') && /3000/.test(text), `${board.id}: a ${lang} text of release ${VER}`);
 }
 assert.ok(code.includes(`toast('A.T.L.A.S. Control Center · Release ${VER} A.T.L.A.S-G.L.O.B.A.L')`));
 assert.ok(read('js/configurator/dfu-ui.js').includes(`const ANNOUNCED_RELEASE='${VER}';`));
 // the configurator category "NoAID protection" with the recommended values of the MATEK 4.1 file
-for (const [name, rec] of [['NOAID_PROT', 40], ['NOAID_SPDEST', 1], ['NOAID_MWATCH', 0], ['NOAID_PWATCH', 7], ['NOAID_TRIM_THR', 0], ['NOAID_TRIM_PTCH', 0]])
+for (const [name, rec] of [['NOAID_PROT', 44], ['NOAID_SPDEST', 1], ['NOAID_MWATCH', 0], ['NOAID_PWATCH', 7], ['NOAID_TRIM_THR', 0], ['NOAID_TRIM_PTCH', 0]])
   assert.ok(code.includes(`{key:'${name}',group:'noaid',rec:${rec},desc:[`), name + ': in the NoAID protection category, recommended ' + rec);
 assert.ok(config.includes('data-group="noaid" data-t="noaidProt"'), 'the category button');
 
@@ -109,7 +109,7 @@ const faqScript = read('js/site/faq.js'), faqPage = read('faq.html');
 assert.ok(faqPage.includes('RELEASE 4.1</p>') && !faqPage.includes('RELEASE 4.0</p>'), 'the FAQ page names 4.1');
 for (const t of ['РУКОВОДСТВО / RELEASE 4.1', 'ПОСІБНИК / RELEASE 4.1', 'USER GUIDE / RELEASE 4.1', 'Актуальный релиз — A.T.L.A.S. 4.1', 'Актуальний реліз — A.T.L.A.S. 4.1', 'The current release is A.T.L.A.S. 4.1']) assert.ok(faqScript.includes(t), t);
 const items = load('data/faq-20.js', 'AtlasFaq20');
-for (const [id, needle] of [['release-20', /700/], ['protect-41', /NOAID_PROT=40/], ['test700-41', /700/], ['limits-41', /NOAID_PROT=0/], ['install-20', /4\.1/]]) {
+for (const [id, needle] of [['release-20', /3000/], ['protect-41', /NOAID_PROT=44/], ['profile44-41', /NOAID_PROT=44[^]*TRIM_THROTTLE/], ['baro-41', /check height/], ['test700-41', /3000/], ['limits-41', /NOAID_PROT=0/], ['install-20', /4\.1/]]) {
   const item = items.find(i => i.id === id);
   assert.ok(item, 'FAQ item ' + id);
   for (const lang of L) assert.ok(item[lang].length === 2 && needle.test(item[lang][0] + item[lang][1]), id + ' ' + lang);
