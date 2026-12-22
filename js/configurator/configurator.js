@@ -978,6 +978,37 @@ window.AtlasCC = Object.freeze({
     }catch(e){throw Error(`Recorded ${done}/${changes.length}: ${e.message}`);}
     finally{state.servoConfigBusy=false;renderParams();renderBasic();}
   },
+  // NoAID protection of the main screen (firmware 4.1): only the whitelisted NOAID_* parameters inside their limits, DISARMED, one verified write at a time, the mask last.
+  writeNoaidProtection:async (updates,onProgress=()=>{})=>{
+    const core=window.AtlasNoaidProtect;
+    if(!core)throw Error('NoAID protection module missing');
+    if(!canWrite())throw Error('Live USB, confirmed DISARMED, completed parameter read and idle writer required');
+    if(!Array.isArray(updates)||!updates.length||updates.length>core.NAMES.length)throw Error('Invalid NoAID protection write');
+    const changes=[],seen=new Set();
+    for(const entry of updates){
+      const [name,value]=Array.isArray(entry)?entry:[];
+      if(!core.valid(name,value)||seen.has(name))throw Error(`Invalid NoAID protection parameter: ${name}=${value}`);
+      seen.add(name);
+      const p=state.params.get(name);
+      if(!p)throw Error(`${name}: not present on FC`);
+      changes.push({name,value,type:p.type});
+    }
+    const generation=txGeneration;
+    state.servoConfigBusy=true;
+    let done=0;
+    try{
+      for(const change of changes){
+        if(txGeneration!==generation||!state.connected||state.armed!==false||Date.now()-state.lastHeartbeat>=4000)throw Error('Disconnected or ARM state changed');
+        onProgress({done,total:changes.length,name:change.name});
+        // PARAM_VALUE echoes the accepted value; success is reported only after it arrives.
+        await writeParameterWithAck(change.name,change.value,change.type);
+        done++;
+      }
+      onProgress({done,total:changes.length,name:''});
+      return {done,total:changes.length};
+    }catch(e){throw Error(`Recorded ${done}/${changes.length}: ${e.message}`);}
+    finally{state.servoConfigBusy=false;renderParams();renderBasic();}
+  },
   // DO_SET_SERVO is supported only on Disabled / passthrough channels. Never override throttle/flight functions.
   sendServoPwm:async(channel,pwm)=>{
     if(!Number.isInteger(channel)||channel<1||channel>16||!Number.isInteger(pwm)||pwm<1000||pwm>2000)throw Error('Invalid direct servo PWM');

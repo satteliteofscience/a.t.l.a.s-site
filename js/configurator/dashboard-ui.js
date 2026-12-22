@@ -1,4 +1,4 @@
-/* The A.T.L.A.S. tools panel of the Flight-data screen: the cards of our functions (O.R.D.E.R., radio failsafe and log, G.L.O.B.A.L., wind, startup melody), grouped,
+/* The A.T.L.A.S. tools panel of the Flight-data screen: the cards of our functions (NoAID protection, O.R.D.E.R., radio failsafe and log, G.L.O.B.A.L., wind, startup melody), grouped,
    closed to their name, purpose and state until opened, and found by a search box. This only arranges the cards: their logic, their buttons and what they write stay
    in their own scripts, which run before this one. */
 (()=>{'use strict';
@@ -6,14 +6,14 @@ const core=window.AtlasDashboard,panel=document.getElementById('atlasTools');
 if(!core||!panel)return;
 const words={
  ru:{title:'Инструменты A.T.L.A.S.',lead:'Нажми на карточку, чтобы открыть.',placeholder:'Найти: ветер, FS_LONG, мелодия…',searchLabel:'Поиск карточки по названию, слову или параметру',hint:'Enter — открыть · Esc — сбросить · / — к поиску',found:'Найдено: {n} · Enter откроет первую',none:'Ничего не найдено. Попробуй название функции или параметра.',open:'Открыть',close:'Свернуть',notes:'Пояснения',
-  g_protect:'Защита полёта',g_nogps:'Полёт без GPS',g_sound:'Звук',
-  d_orderPanel:'Ограничения крена и тангажа в FBWA: пресет и тумблер RC13',d_fslogPanel:'Что делать при потере радио (CIRCLE или RTL) и запись лога',d_globalPanel:'Позиция без GPS на EKF3 и переход на GPS: профиль параметров',d_windPanel:'Ветер без GPS: наборы NOAID_WIND и команда ветра',d_songPanel:'Своя мелодия пищалки при включении платы'},
+  g_noaid:'Защита NoAID',g_protect:'Защита полёта',g_nogps:'Полёт без GPS',g_sound:'Звук',
+  d_protectPanel:'Рекомендуемый профиль 44 и новые параметры 4.1: IMU, Пито, барометр, компас',d_orderPanel:'Ограничения крена и тангажа в FBWA: пресет и тумблер RC13',d_fslogPanel:'Что делать при потере радио (CIRCLE или RTL) и запись лога',d_globalPanel:'Позиция без GPS на EKF3 и переход на GPS: профиль параметров',d_windPanel:'Ветер без GPS: наборы NOAID_WIND и команда ветра',d_songPanel:'Своя мелодия пищалки при включении платы'},
  uk:{title:'Інструменти A.T.L.A.S.',lead:'Натисни на картку, щоб відкрити.',placeholder:'Знайти: вітер, FS_LONG, мелодія…',searchLabel:'Пошук картки за назвою, словом або параметром',hint:'Enter — відкрити · Esc — скинути · / — до пошуку',found:'Знайдено: {n} · Enter відкриє першу',none:'Нічого не знайдено. Спробуй назву функції або параметра.',open:'Відкрити',close:'Згорнути',notes:'Пояснення',
-  g_protect:'Захист польоту',g_nogps:'Політ без GPS',g_sound:'Звук',
-  d_orderPanel:'Обмеження крену й тангажу у FBWA: пресет і перемикач RC13',d_fslogPanel:'Що робити при втраті радіо (CIRCLE чи RTL) і запис логу',d_globalPanel:'Позиція без GPS на EKF3 і перехід на GPS: профіль параметрів',d_windPanel:'Вітер без GPS: набори NOAID_WIND і команда вітру',d_songPanel:'Власна мелодія пищалки під час вмикання плати'},
+  g_noaid:'Захист NoAID',g_protect:'Захист польоту',g_nogps:'Політ без GPS',g_sound:'Звук',
+  d_protectPanel:'Рекомендований профіль 44 і нові параметри 4.1: IMU, Піто, барометр, компас',d_orderPanel:'Обмеження крену й тангажу у FBWA: пресет і перемикач RC13',d_fslogPanel:'Що робити при втраті радіо (CIRCLE чи RTL) і запис логу',d_globalPanel:'Позиція без GPS на EKF3 і перехід на GPS: профіль параметрів',d_windPanel:'Вітер без GPS: набори NOAID_WIND і команда вітру',d_songPanel:'Власна мелодія пищалки під час вмикання плати'},
  en:{title:'A.T.L.A.S. tools',lead:'Click a card to open it.',placeholder:'Find: wind, FS_LONG, melody…',searchLabel:'Find a card by name, word or parameter',hint:'Enter — open · Esc — clear · / — search',found:'Found: {n} · Enter opens the first one',none:'Nothing found. Try the name of a function or of a parameter.',open:'Open',close:'Close',notes:'Notes',
-  g_protect:'Flight protection',g_nogps:'Flying without GPS',g_sound:'Sound',
-  d_orderPanel:'Bank and pitch limits in FBWA: preset and switch RC13',d_fslogPanel:'What happens on radio loss (CIRCLE or RTL), and logging',d_globalPanel:'Position without GPS on EKF3 and the switch to GPS: parameter profile',d_windPanel:'Wind without GPS: NOAID_WIND presets and the wind command',d_songPanel:'Your own buzzer melody when the board powers on'}
+  g_noaid:'NoAID protection',g_protect:'Flight protection',g_nogps:'Flying without GPS',g_sound:'Sound',
+  d_protectPanel:'Recommended profile 44 and the new parameters of 4.1: IMU, Pitot, barometer, compass',d_orderPanel:'Bank and pitch limits in FBWA: preset and switch RC13',d_fslogPanel:'What happens on radio loss (CIRCLE or RTL), and logging',d_globalPanel:'Position without GPS on EKF3 and the switch to GPS: parameter profile',d_windPanel:'Wind without GPS: NOAID_WIND presets and the wind command',d_songPanel:'Your own buzzer melody when the board powers on'}
 };
 const tr=key=>(words[window.AtlasLanguage?.()]||words.ru)[key];
 const $=id=>document.getElementById(id);
@@ -29,7 +29,7 @@ const make=(tag,cls)=>{const n=document.createElement(tag);if(cls)n.className=cl
 function tidy(card,id){
  const find=sel=>card.querySelector(sel);
  if(id==='globalPanel'){const options=find('#globalOptions'),actions=find('.order-actions'),result=find('#globalResult');if(options&&actions){options.after(actions);if(result)actions.after(result);}}
- const long={orderPanel:['#orderHelp'],fslogPanel:['#fslogHelp','#fslogNote'],globalPanel:['#globalHelp'],windPanel:['#windHelp']}[id]||[];
+ const long={protectPanel:['#protectHelp','#protectNote'],orderPanel:['#orderHelp'],fslogPanel:['#fslogHelp','#fslogNote'],globalPanel:['#globalHelp'],windPanel:['#windHelp']}[id]||[];
  const nodes=long.map(find).filter(Boolean);
  if(!nodes.length)return;
  const details=make('details','global-details atlas-notes'),summary=make('summary');

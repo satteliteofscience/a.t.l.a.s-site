@@ -84,3 +84,24 @@
 /* the top bar and, on a narrow screen, the row of sections stay at the top: an opened card is scrolled under them */
 @media(max-width:780px){.cc-card.atlas-tool{scroll-margin-top:162px}}
 @media(prefers-reduced-motion:reduce){.cc-card.atlas-tool,.atlas-tool-toggle,.atlas-tool-toggle i{transition:none}}
+
+/* NoAID protection: the bits of the mask as a list of check boxes, the values that differ from the recommended ones */
+.protect-card[data-state="active"]>#protectStatus{color:#8fe7bf}.protect-card[data-state="custom"]>#protectStatus{color:#d5b770}.protect-card[data-state="unsupported"]>#protectStatus,.protect-card[data-state="noparams"]>#protectStatus{color:#a6ad85}
+.protect-heading{margin:16px 0 8px;font:700 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#d8c15b}
+.protect-heading[hidden],.protect-card #protectRisk[hidden],.protect-card #protectWrite[hidden]{display:none}
+.protect-bits{display:flex;flex-direction:column;gap:6px}
+.protect-bits label{display:grid;grid-template-columns:auto 22px minmax(0,1fr) auto;gap:4px 9px;align-items:start;padding:8px 10px;border:1px solid #3d4f2d;border-radius:4px;background:#121b10;font-size:12px;line-height:1.45;color:#d9dcb9;cursor:pointer}
+.protect-bits label:has(input:disabled){cursor:default}
+.protect-bits label:has(input:checked){border-color:#8c9c46;background:#1b2716}
+.protect-bits input{width:16px;height:16px;margin:1px 0 0;accent-color:#d8c15b}
+.protect-bits input:focus-visible{outline:2px solid #fff2b0;outline-offset:2px}
+.protect-bits b{font:700 12px/1.45 'IBM Plex Mono',monospace;color:#f0e08a;text-align:right}
+.protect-bits small{padding:1px 6px;border:1px solid #56603f;border-radius:3px;font:10px/1.5 'IBM Plex Mono',monospace;color:#a6ad85;white-space:nowrap}
+.protect-bits small.is-rec{border-color:#7e9d4e;color:#8fe7bf}
+.protect-card #protectWrite{width:100%;margin-top:9px}
+.protect-card #protectRisk{margin:9px 0 0;padding:8px 10px;border-left:3px solid #f0bb4c;background:#2a2412;font-size:12px;line-height:1.45;color:#f0d79a}
+.protect-card .global-options .is-other b{color:#d5b770}
+.protect-card #protectHelp,.protect-card #protectNote{margin:8px 0 0;font-size:12px;line-height:1.55;color:#b4bb92}
+.protect-card #protectResult{margin:8px 0 0;font:11px/1.55 'IBM Plex Mono',monospace;color:#bfe8d9}
+.protect-more{display:inline-block;margin-top:10px;font-size:12px;color:#f0e08a}
+@media(max-width:560px){.protect-bits label{grid-template-columns:auto 22px minmax(0,1fr)}.protect-bits small{grid-column:3;justify-self:start}}

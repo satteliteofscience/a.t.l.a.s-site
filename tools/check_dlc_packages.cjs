@@ -6,7 +6,7 @@ assert(fs.readFileSync(file+'.sha256','utf8').startsWith(sha+'  '));
 assert(html.includes('<code>'+sha+'</code>'),'visible ZIP hash matches actual download');
 assert(radio.includes('size==='+data.length),'HEAD size guard matches actual ZIP');
 assert.equal((radio.match(/SH \/ CH9/g)||[]).length,3,'radio release notes cover SH/CH9 in each language');
-const sim=fs.readFileSync('js/site/sim-dlc.js','utf8');assert.equal((sim.match(/TX16S — SH \/ CH9/g)||[]).length,3,'sim controls document SH/CH9 in all three languages');
+const sim=fs.readFileSync('js/site/sim-dlc.js','utf8');assert.equal((sim.match(/TX16S — SH \/ CH9/g)||[]).length,3,'sim controls document SH/CH9 in all three languages');assert.equal((sim.match(/ news:'1\.1\.0 · /g)||[]).length,3,'the simulator news name firmware 4.1 and the sensor page in all three languages');
 const panel=JSON.parse(fs.readFileSync('data/skyline-panel.json','utf8'));
 assert.equal(fs.statSync(panel.file).size,panel.bytes);assert.equal(crypto.createHash('sha256').update(fs.readFileSync(panel.file)).digest('hex'),panel.sha256);
 console.log('PASS: public installer and SD ZIP hashes, advertised ZIP size and SH/CH9 release notes in RU/UK/EN.');

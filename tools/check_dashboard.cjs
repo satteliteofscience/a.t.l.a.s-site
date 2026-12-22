@@ -5,12 +5,12 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8').replace(/\r\n/g,'\n');
 const core=require('../js/configurator/dashboard-core.js');
-const IDS=['orderPanel','fslogPanel','globalPanel','windPanel','songPanel'];
+const IDS=['protectPanel','orderPanel','fslogPanel','globalPanel','windPanel','songPanel'];
 
 // ---------------------------------------------------------------- the groups: every card of our functions once, in groups that say what they are for
 assert.ok(Object.isFrozen(core)&&Object.isFrozen(core.GROUPS)&&core.GROUPS.every(g=>Object.isFrozen(g)&&Object.isFrozen(g.cards))&&Object.isFrozen(core.KEYWORDS));
-assert.deepEqual(core.GROUPS.map(g=>g.id),['protect','nogps','sound']);assert.deepEqual([...core.CARDS],IDS);assert.equal(new Set(core.CARDS).size,core.CARDS.length);
-for(const [file,id] of [['capri-ui','orderPanel'],['failsafe-log-ui','fslogPanel'],['global-profile-ui','globalPanel'],['wind-profile-ui','windPanel'],['buzzer-song-ui','songPanel']]){
+assert.deepEqual(core.GROUPS.map(g=>g.id),['noaid','protect','nogps','sound']);assert.deepEqual([...core.CARDS],IDS);assert.equal(new Set(core.CARDS).size,core.CARDS.length);
+for(const [file,id] of [['noaid-protect-ui','protectPanel'],['capri-ui','orderPanel'],['failsafe-log-ui','fslogPanel'],['global-profile-ui','globalPanel'],['wind-profile-ui','windPanel'],['buzzer-song-ui','songPanel']]){
  const ui=read(`js/configurator/${file}.js`);assert.ok(ui.includes(`card.id='${id}'`),`${file}.js still gives its card the id ${id}`);
  assert.ok(core.KEYWORDS[id]&&core.KEYWORDS[id].split(' ').length>5,'keywords of '+id);
 }
@@ -19,13 +19,13 @@ for(const [file,id] of [['capri-ui','orderPanel'],['failsafe-log-ui','fslogPanel
 assert.equal(core.normalize('  Отказ   РАДИО, ЁЖ  зв’язок '),'отказ радио, еж звязок');
 assert.ok(core.matches('Отказ радио и лог','радио лог')&&core.matches('FS_LONG_TIMEOUT','fs_long')&&core.matches('что-то ещё','еще'),'part of a word, any order');
 assert.ok(!core.matches('Отказ радио','радио ветер')&&core.matches('что угодно','')&&core.matches('x','   '));
-const head=id=>({orderPanel:'Протокол П.Р.И.К.А.З Ограничения крена и тангажа в FBWA: пресет и тумблер RC13 Защита полёта',fslogPanel:'Отказ радио и лог Что делать при потере радио (CIRCLE или RTL) и запись лога Защита полёта',
+const head=id=>({protectPanel:'Профиль защиты Рекомендуемый профиль 44 и новые параметры 4.1: IMU, Пито, барометр, компас Защита NoAID',orderPanel:'Протокол П.Р.И.К.А.З Ограничения крена и тангажа в FBWA: пресет и тумблер RC13 Защита полёта',fslogPanel:'Отказ радио и лог Что делать при потере радио (CIRCLE или RTL) и запись лога Защита полёта',
  globalPanel:'Профиль EKF3 G.L.O.B.A.L. Позиция без GPS на EKF3 и переход на GPS: профиль параметров Полёт без GPS',windPanel:'Ветер Ветер без GPS: наборы NOAID_WIND и команда ветра Полёт без GPS',songPanel:'Мелодия запуска Своя мелодия пищалки при включении платы Звук'})[id];
 const body=id=>({globalPanel:'EKF3 считает ветер нулевым, поэтому дрейф зависит от ветра. Сравнение с DCM',orderPanel:'Это ограничение команд пилота'})[id]||'';
 const find=q=>core.search(q,head,body);
 assert.deepEqual(find(''),IDS,'an empty search shows everything');
 for(const [q,want] of [['ветер',['windPanel']],['вітер',['windPanel']],['wind',['windPanel']],['радио',['fslogPanel']],['лог',['fslogPanel']],['rtl',['fslogPanel']],['RC13',['orderPanel']],['приказ',['orderPanel']],['order',['orderPanel']],
- ['мелодия',['songPanel']],['buzzer',['songPanel']],['global',['globalPanel']],['без gps',['globalPanel','windPanel']],['gps',['globalPanel','windPanel']],['защита',['orderPanel','fslogPanel']],['radio failsafe',['fslogPanel']],['тумблер крена',['orderPanel']],
+ ['мелодия',['songPanel']],['buzzer',['songPanel']],['global',['globalPanel']],['без gps',['globalPanel','windPanel']],['gps',['globalPanel','windPanel']],['защита',['protectPanel','orderPanel','fslogPanel']],['защита noaid',['protectPanel']],['NOAID_PROT',['protectPanel']],['барометр',['protectPanel']],['піто',['protectPanel']],['compass',['protectPanel']],['radio failsafe',['fslogPanel']],['тумблер крена',['orderPanel']],
  ['DCM',['globalPanel']],['ограничение пилота',['orderPanel']],['zzz',[]]])assert.deepEqual(find(q),want,'search: '+q);
 assert.deepEqual(core.search('ветер',head),['windPanel'],'a word that another card only mentions in its text does not bring that card up');
 // every parameter that a card is about finds it: the names come from the card's own module
@@ -66,17 +66,18 @@ class El{
  getBoundingClientRect(){return this.rect;}scrollIntoView(o){this.scrolled.push(o);}
 }
 const node=(tag,{id='',cls='',text=''}={})=>{const n=new El(tag,cls);n.id=id;if(text)n.textContent=text;return n;};
-/** The five cards, built the way their scripts build them (title bar with the icon, the name and the tag; the status; the parts that matter to the panel). */
+/** The six cards, built the way their scripts build them (title bar with the icon, the name and the tag; the status; the parts that matter to the panel). */
 function build({cards=IDS,stored,storageBroken=false,language='ru',width=1440}={}){
  const lang={v:language},dash=node('section',{cls:'cc-tab active'}),panel=node('section',{id:'atlasTools',cls:'atlas-tools'});panel.hidden=true;
  const input=node('input',{id:'atlasSearch'}),box=node('div',{id:'atlasToolGroups'}),side=node('div',{cls:'cc-dashboard-right'});
  panel.append(node('h2',{id:'atlasToolsTitle'}),node('small',{id:'atlasToolsCount'}),node('p',{id:'atlasToolsLead'}),input,node('p',{id:'atlasSearchNote'}),box);side.append(panel);dash.append(side);
  const mounts=node('div',{id:'mounts'});dash.append(mounts);
- const names={orderPanel:'Протокол П.Р.И.К.А.З',fslogPanel:'Отказ радио и лог',globalPanel:'Профиль EKF3 G.L.O.B.A.L.',windPanel:'Ветер',songPanel:'Мелодия запуска'};
+ const names={protectPanel:'Профиль защиты',orderPanel:'Протокол П.Р.И.К.А.З',fslogPanel:'Отказ радио и лог',globalPanel:'Профиль EKF3 G.L.O.B.A.L.',windPanel:'Ветер',songPanel:'Мелодия запуска'};
  for(const id of cards){
   const card=node('article',{id,cls:'cc-card order-card'}),title=node('div',{cls:'cc-card-title'});title.append(node('span',{text:'◈'}),node('strong',{text:names[id]}),node('small',{text:'TAG'}));card.append(title);
   const add=(tag,o)=>{const n=node(tag,o);card.append(n);return n;};
   add('strong',{id:id.replace('Panel','')+'Status',text:'Подключи контроллер'});
+  if(id==='protectPanel'){add('div',{id:'protectButtons'});add('p',{id:'protectHelp',text:'сверяет датчики'});add('p',{id:'protectNote',text:'TRIM_THROTTLE'});add('p',{id:'protectResult'});}
   if(id==='orderPanel'){add('p',{id:'orderModesHint',text:'тумблер'});add('p',{id:'orderHelp',text:'Это ограничение команд пилота'});add('p',{id:'orderCommandResult'});}
   if(id==='fslogPanel'){add('div',{id:'fslogButtons'});add('p',{id:'fslogHelp',text:'наборы'});add('p',{id:'fslogNote',text:'RC_FS_TIMEOUT'});add('p',{id:'fslogResult'});}
   if(id==='globalPanel'){add('div',{id:'globalOptions'});const d=add('details',{cls:'global-details'});d.append(node('p',{text:'EKF3 считает ветер нулевым. Сравнение с DCM'}));const actions=add('div',{cls:'order-actions'});actions.append(node('button',{id:'globalApply'}),node('button',{id:'globalDisable'}));add('p',{id:'globalHelp',text:'Профиль записывает'});add('p',{id:'globalResult'});}
@@ -99,9 +100,9 @@ function build({cards=IDS,stored,storageBroken=false,language='ru',width=1440}={
 }
 {
  const t=build();
- assert.equal(t.panel.hidden,false,'the panel appears');assert.equal(t.$('atlasToolsCount').textContent,'5');assert.equal(t.$('atlasToolsTitle').textContent,'Инструменты A.T.L.A.S.');
- assert.deepEqual(t.groups().map(g=>g.dataset.group),['protect','nogps','sound']);assert.deepEqual(t.groups().map(g=>g.querySelector('.atlas-group-title').textContent),['Защита полёта','Полёт без GPS','Звук']);
- assert.deepEqual(t.groups().map(g=>g.querySelector('.atlas-group-list').kids.map(c=>c.id)),[['orderPanel','fslogPanel'],['globalPanel','windPanel'],['songPanel']],'every card is moved into its group');
+ assert.equal(t.panel.hidden,false,'the panel appears');assert.equal(t.$('atlasToolsCount').textContent,'6');assert.equal(t.$('atlasToolsTitle').textContent,'Инструменты A.T.L.A.S.');
+ assert.deepEqual(t.groups().map(g=>g.dataset.group),['noaid','protect','nogps','sound']);assert.deepEqual(t.groups().map(g=>g.querySelector('.atlas-group-title').textContent),['Защита NoAID','Защита полёта','Полёт без GPS','Звук']);
+ assert.deepEqual(t.groups().map(g=>g.querySelector('.atlas-group-list').kids.map(c=>c.id)),[['protectPanel'],['orderPanel','fslogPanel'],['globalPanel','windPanel'],['songPanel']],'every card is moved into its group');
  for(const id of IDS){const card=t.card(id),toggle=t.toggle(id);
   assert.ok(card.classes.has('atlas-tool')&&card.classes.has('is-closed')&&!card.classes.has('is-open'),'closed at first: '+id);
   assert.ok(toggle&&toggle.tagName==='BUTTON'&&toggle.type==='button'&&toggle.attrs['aria-expanded']==='false'&&toggle.attrs['aria-controls']===id&&toggle.parent===t.title(id),'a button in the head says it can be opened: '+id);
@@ -119,7 +120,7 @@ function build({cards=IDS,stored,storageBroken=false,language='ru',width=1440}={
  // what the panel moves inside the cards: the buttons of the G.L.O.B.A.L. card above its explanation, the long help folded at the end; the same elements, by their ids
  const g=t.card('globalPanel'),order=g.kids.map(k=>k.id||k.className||k.tagName);
  assert.ok(order.indexOf('order-actions')===order.indexOf('globalOptions')+1&&order.indexOf('globalResult')===order.indexOf('order-actions')+1&&order.indexOf('global-details')>order.indexOf('globalResult'),'the buttons come right after the options: '+order.join(' '));
- for(const [id,inside] of [['orderPanel',['orderHelp']],['fslogPanel',['fslogHelp','fslogNote']],['globalPanel',['globalHelp']],['windPanel',['windHelp']]]){
+ for(const [id,inside] of [['protectPanel',['protectHelp','protectNote']],['orderPanel',['orderHelp']],['fslogPanel',['fslogHelp','fslogNote']],['globalPanel',['globalHelp']],['windPanel',['windHelp']]]){
   const last=t.card(id).kids[t.card(id).kids.length-1];assert.ok(last.tagName==='DETAILS'&&last.classes.has('atlas-notes')&&last.kids[0].tagName==='SUMMARY'&&last.kids[0].textContent==='Пояснения','folded notes at the end of '+id);
   assert.deepEqual(last.kids.slice(1).map(k=>k.id),inside,'the long help of '+id);for(const x of inside)assert.ok(t.$(x),'still found by its id: '+x);}
  assert.ok(!t.card('songPanel').querySelector('.atlas-notes'),'the melody card has nothing to fold');
@@ -128,11 +129,11 @@ function build({cards=IDS,stored,storageBroken=false,language='ru',width=1440}={
 {
  // the search: it hides the cards that do not match and the groups left empty; Enter opens the first one; Esc clears; "/" goes to the field
  const t=build();assert.equal(t.$('atlasSearchNote').dataset.kind,'hint');assert.ok(/Enter/.test(t.$('atlasSearchNote').textContent));
- t.type('ветер');assert.deepEqual(t.visible(),['windPanel']);assert.deepEqual(t.groups().map(g=>g.hidden),[true,false,true]);assert.equal(t.$('atlasSearchNote').dataset.kind,'found');assert.ok(/Найдено: 1/.test(t.$('atlasSearchNote').textContent));
+ t.type('ветер');assert.deepEqual(t.visible(),['windPanel']);assert.deepEqual(t.groups().map(g=>g.hidden),[true,true,false,true]);assert.equal(t.$('atlasSearchNote').dataset.kind,'found');assert.ok(/Найдено: 1/.test(t.$('atlasSearchNote').textContent));
  t.press('Enter');assert.ok(t.card('windPanel').classes.has('is-open')&&t.toggle('windPanel').focused===1,'Enter opens the card found and goes to it');
  t.type('FS_LONG');assert.deepEqual(t.visible(),['fslogPanel']);t.type('gps');assert.deepEqual(t.visible(),['globalPanel','windPanel']);t.type('zzz');assert.deepEqual(t.visible(),[]);assert.equal(t.$('atlasSearchNote').dataset.kind,'none');
  t.press('Enter');assert.ok(!t.card('orderPanel').classes.has('is-open'),'nothing to open');
- const esc=t.press('Escape');assert.ok(esc.prevented&&t.input.value===''&&t.visible().length===5&&t.groups().every(g=>!g.hidden),'Esc clears the search');
+ const esc=t.press('Escape');assert.ok(esc.prevented&&t.input.value===''&&t.visible().length===6&&t.groups().every(g=>!g.hidden),'Esc clears the search');
  t.press('Enter');assert.ok(!t.card('orderPanel').classes.has('is-open'),'Enter in an empty field opens nothing');
  t.type('Сравнение с DCM');assert.deepEqual(t.visible(),['globalPanel'],'what is written inside a card is searched when nothing is named so');
  t.type('');t.document.activeElement=null;let e=t.document.key('/');assert.ok(e.prevented&&t.input.focused===1&&t.input.selected,'"/" goes to the search');
@@ -145,7 +146,7 @@ function build({cards=IDS,stored,storageBroken=false,language='ru',width=1440}={
  const b=build({storageBroken:true});b.toggle('windPanel').fire('click');assert.ok(b.card('windPanel').classes.has('is-open'));
  const part=build({cards:['windPanel','songPanel']});assert.equal(part.$('atlasToolsCount').textContent,'2');assert.deepEqual(part.groups().map(g=>g.dataset.group),['nogps','sound'],'only the groups with cards');
  const none=build({cards:[]});assert.equal(none.panel.hidden,true,'no cards: no panel');
- t.setLanguage('uk');assert.equal(t.$('atlasToolsTitle').textContent,'Інструменти A.T.L.A.S.');assert.deepEqual(t.groups().map(g=>g.querySelector('.atlas-group-title').textContent),['Захист польоту','Політ без GPS','Звук']);assert.equal(t.toggle('songPanel').querySelector('span').textContent,'Згорнути');assert.ok(/мелодія/.test(t.desc('songPanel').textContent)&&/Знайти/.test(t.input.placeholder));
+ t.setLanguage('uk');assert.equal(t.$('atlasToolsTitle').textContent,'Інструменти A.T.L.A.S.');assert.deepEqual(t.groups().map(g=>g.querySelector('.atlas-group-title').textContent),['Захист NoAID','Захист польоту','Політ без GPS','Звук']);assert.equal(t.toggle('songPanel').querySelector('span').textContent,'Згорнути');assert.ok(/мелодія/.test(t.desc('songPanel').textContent)&&/Знайти/.test(t.input.placeholder));
  assert.equal(t.card('windPanel').querySelector('.atlas-notes').kids[0].textContent,'Пояснення');
  t.setLanguage('en');assert.equal(t.$('atlasToolsTitle').textContent,'A.T.L.A.S. tools');assert.equal(t.toggle('windPanel').querySelector('span').textContent,'Open');assert.ok(/Find/.test(t.input.placeholder)&&/wind/i.test(t.desc('windPanel').textContent));
 }
@@ -159,13 +160,13 @@ function build({cards=IDS,stored,storageBroken=false,language='ru',width=1440}={
  assert.ok(!/generated|сгенерир|згенерова/i.test(ui+read('js/configurator/dashboard-core.js')),'no "generated" wording');
  // the panel arranges, it does not write: no call of a writer or of the link, no HTML strings
  const code=ui+read('js/configurator/dashboard-core.js');      // (the only things it writes are the open cards, to localStorage)
- assert.ok(!/AtlasCC|sendWindEstimate|orderCommand|PARAM_SET|writeParameter|write(?:FailsafeLogPreset|GlobalProfile|WindProfile|OrderPreset|BuzzerSong|ServoConfig)|\.onclick\s*=|fetch\(|WebSocket|innerHTML|insertAdjacentHTML|eval\(|new Function/.test(code),'the panel never writes to the controller and replaces no button of a card');
+ assert.ok(!/AtlasCC|sendWindEstimate|orderCommand|PARAM_SET|writeParameter|write(?:FailsafeLogPreset|NoaidProtection|GlobalProfile|WindProfile|OrderPreset|BuzzerSong|ServoConfig)|\.onclick\s*=|fetch\(|WebSocket|innerHTML|insertAdjacentHTML|eval\(|new Function/.test(code),'the panel never writes to the controller and replaces no button of a card');
 }
 
 // ---------------------------------------------------------------- configurator.html and the style
 const html=read('configurator.html'),css=read('css/dashboard.css');
 const scripts=[...html.matchAll(/<script src="([^"?]+)[^"]*" defer>/g)].map(m=>m[1]),at=n=>scripts.indexOf('js/configurator/'+n+'.js');
-for(const n of ['capri-ui','global-profile-ui','buzzer-song-ui','failsafe-log-ui','wind-profile-ui'])assert.ok(at(n)>=0&&at('dashboard-ui')>at(n),'the panel is arranged after '+n+' made its card');
+for(const n of ['noaid-protect-ui','capri-ui','global-profile-ui','buzzer-song-ui','failsafe-log-ui','wind-profile-ui'])assert.ok(at(n)>=0&&at('dashboard-ui')>at(n),'the panel is arranged after '+n+' made its card');
 assert.ok(at('dashboard-core')>=0&&at('dashboard-core')<at('dashboard-ui'),'the groups before the panel');
 assert.ok(/css\/dashboard\.css\?v=dash-\d+/.test(html)&&/dashboard-core\.js\?v=dash-\d+/.test(html)&&/dashboard-ui\.js\?v=dash-\d+/.test(html),'cache tags');
 const dash=html.slice(html.indexOf('data-panel="dashboard"'),html.indexOf('<!-- QUICK SETUP -->'));
@@ -180,4 +181,4 @@ assert.ok(/\.atlas-tool\.is-closed>:not\(\.cc-card-title\):not\(\.atlas-tool-des
 // one column below 1100 px: the horizon, then the tools, the vehicle state and the messages
 const cssOrder=name=>Number(new RegExp(`\\${name}\\{order:(\\d+)\\}`).exec(css)?.[1]);assert.deepEqual([cssOrder('.cc-attitude-card'),cssOrder('.atlas-tools'),cssOrder('.cc-status-panel'),cssOrder('.cc-messages-panel')],[1,2,3,4]);
 assert.ok(!/@import|url\(http/.test(css));
-console.log('PASS: the A.T.L.A.S. tools panel of the Flight-data screen: three groups, closed cards that open and are remembered, search by words and parameters in three languages, notes folded, the buttons near the top, nothing written to the controller, layout and wiring.');
+console.log('PASS: the A.T.L.A.S. tools panel of the Flight-data screen: four groups, closed cards that open and are remembered, search by words and parameters in three languages, notes folded, the buttons near the top, nothing written to the controller, layout and wiring.');

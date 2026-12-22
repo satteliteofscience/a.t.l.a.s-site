@@ -245,8 +245,8 @@
             <svg class="dlc-card-icon" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><defs><linearGradient id="dlcGoldSim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd97c"/><stop offset="1" stop-color="#b9a24a"/></linearGradient></defs><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="url(#dlcGoldSim)" stroke="#6f6a30" stroke-width="2.5"/><g fill="#17210f"><path d="M28 9c2 0 3 1.5 3 4v9l15 9v4l-15-3v8l5 4v3l-8-2-8 2v-3l5-4v-8l-15 3v-4l15-9v-9c0-2.5 1-4 3-4z"/></g></svg>
             <div class="dlc-card-title"><p class="kicker">03 / FLIGHT SIM</p><h3 id="simTitle" data-sim-text="title">Симулятор полёта A.T.L.A.S. Sim</h3></div>
           </header>
-          <p class="dlc-card-desc" data-sim-text="description">Полёт на нашей модели с прошивкой A.T.L.A.S. (NoAID) прямо на ПК: FlightGear, управление с TX16S, Xbox 360 или клавиатуры, панель SkyLine и Mission Planner с плагином позиции — в одном окне управления.</p>
-          <div class="api-panel-meta"><span id="simVersion">v1.0.1</span><span data-sim-text="os">Windows 10 / 11 · 64 бит</span><span>FlightGear 2024.1</span><span id="simSize">≈ 95 MiB</span></div>
+          <p class="dlc-card-desc" data-sim-text="description">Полёт на нашей модели с прошивкой A.T.L.A.S. 4.1 прямо на ПК: FlightGear, управление с TX16S, Xbox 360 или клавиатуры, отказы датчиков и дрейф для проверки защиты NoAID, панель SkyLine LRS и Mission Planner — в одном окне управления.</p>
+          <div class="api-panel-meta"><span id="simVersion">v1.1.0</span><span data-sim-text="os">Windows 10 / 11 · 64 бит</span><span>FlightGear 2024.1</span><span id="simSize">≈ 95 MiB</span></div>
           <div class="dlc-sim-downloads">
             <button id="simDownload" class="btn btn-primary" type="button" hidden data-sim-text="download">Скачать установщик · по PIN</button>
             <span id="simPending" class="dlc-pending" role="status" data-sim-text="pending">Установщик пока недоступен. Попробуй обновить страницу.</span>
@@ -254,6 +254,7 @@
           <p class="dlc-card-note" data-sim-text="pinNote">Скачивание защищено PIN-кодом проекта — тем же, что для прошивок. После загрузки сверь SHA-256.</p>
           <p class="api-panel-note" data-sim-text="downloadNote">Установщик пока без цифровой подписи, а файл новый: Microsoft Edge и SmartScreen могут написать, что файл «редко скачивают». Как его открыть — в разделе «Установка, управление и состав».</p>
           <details class="dlc-tx16s-help"><summary data-sim-text="guideTitle">Установка, управление и состав</summary>
+            <p class="api-panel-note" data-sim-text="news">1.1.0 · прошивка 4.1 с защитами NoAID, профиль 44 включён сразу. Новая страница «Датчики и NoAID»: пропадание, зависание, сдвиг и шум Пито, барометров, гироскопов, акселерометров, компасов и GPS, дрейф гироскопов на прогреве и переключение профилей 0, 44, 62 и 63. Так видно разницу: дай один и тот же отказ на профиле 0 и на профиле 44. Отказ снимается сам и нигде не сохраняется. Панель SkyLine 1.20.2: защита NoAID, поворотная камера и газ на взлёте. При обновлении прежние параметры симулятора остаются в копии.</p>
             <p class="api-panel-note" data-sim-text="unsigned">Это предупреждение о репутации нового файла, а не вердикт антивируса. Чтобы убедиться, что файл не подменён, сверь его SHA-256 с указанным ниже (PowerShell: Get-FileHash путь\к\файлу.exe). Если Edge блокирует загрузку, открой меню «…» у файла в списке загрузок и выбери «Сохранить» (при необходимости «Показать больше» → «Всё равно сохранить»); при запуске в окне SmartScreen нажми «Подробнее» → «Выполнить в любом случае».</p>
             <ol class="api-panel-steps"><li data-sim-text="step1">Скачай установщик по PIN и запусти его. Установка идёт в папку пользователя; по желанию отметь Mission Planner с нашим плагином позиции и автоматическую установку FlightGear.</li>
               <li data-sim-text="step2">FlightGear 2024.1 (установщик ≈ 79 МиБ и данные ≈ 1,8 ГиБ) скачивается с официальных серверов flightgear.org. Нужны интернет и около 5 ГБ места на время установки; загрузка продолжается после обрыва. Права администратора Windows запрашивает только установщик FlightGear.</li>
@@ -347,7 +348,7 @@
   <script src="js/site/api-panel.js?v=1.20.2-rc6" defer></script><script src="js/site/tx16s-dlc.js?v=1.3.3" defer></script>
   <script src="js/site/contact-support.js" defer></script>
   <script src="js/site/firmware-access.js?v=app-1" defer></script>
-  <script src="js/site/firmware-catalog.js?v=catalog-audit-2" defer></script><script src="js/site/sim-dlc.js?v=1.0.4" defer></script>
+  <script src="js/site/firmware-catalog.js?v=catalog-audit-2" defer></script><script src="js/site/sim-dlc.js?v=1.1.0" defer></script>
   <script src="js/site/app.js?v=boards-carousel-1-release-4.1-ui1" defer></script>
   <script src="js/site/release40.js?v=release-4-1-1" defer></script>
   <script src="js/site/support.js" defer></script>
