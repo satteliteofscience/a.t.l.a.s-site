@@ -150,7 +150,8 @@ function updateConnectionUI(){
  $('demoBtn').lastElementChild.textContent=tr(demo?'stopDemo':'demo');
  $('linkSubtitle').textContent=connected?
    (live?`${tr('connected')} · ${state.transport==='bridge'?'UDP/TCP':'USB'} · sys ${state.sysid}`:
-     `${state.transport==='bridge'?'UDP/TCP':'USB'} · ${state.sysid!==null?'HEARTBEAT LOST':'WAITING HEARTBEAT'}`):tr('choose');
+     state.transport==='usb'&&state.portHint&&state.sysid===null?linkText(state.portHint):
+      `${state.transport==='bridge'?'UDP/TCP':'USB'} · ${state.sysid!==null?'HEARTBEAT LOST':'WAITING HEARTBEAT'}`):tr('choose');
  $('flightSource').textContent=live?'MAVLINK / LIVE':demo?'DEMO / SIMULATION':'NO DATA';
  $('hudSource').textContent=live?'ATTITUDE / MAVLINK':demo?'ATTITUDE / SYNTHETIC':'NO TELEMETRY';
  $('hudWatermark').textContent=live?'LIVE MAVLINK':demo?'SIMULATED DATA':connected?'WAITING FOR FC':'WAITING FOR FC';
@@ -314,22 +315,28 @@ async function cleanupForNavigation(){
  txGeneration++;state.pageLeaving=true;state.hudLoopActive=false;if(state.hudRaf){cancelAnimationFrame(state.hudRaf);state.hudRaf=0;}
  state.bulkCancel=true;stopParamRepair();state.ftpClient?.cancel();state.ftpClient=null;state.activeFilter=null;state.statusTextAssembler.reset();state.paramTransfer=null;state.paramLoading=false;if(state.streamTimer){clearInterval(state.streamTimer);state.streamTimer=null;}state.rxActive=false;
  const reader=state.reader;state.reader=null;
- try{if(reader)await reader.cancel();}catch{}
+ if(reader)await settleWithin(reader.cancel(),1500);
  const port=state.port;state.port=null;
- try{if(port)await port.close();}catch{}
+ if(port)await settleWithin(port.close(),1500);
  if(state.netSocket){const ws=state.netSocket;state.netSocket=null;ws.close();}state.bridgeReady=false;state.transport=null;
  state.connected=false;state.connecting=false;state.demo=false;state.sysid=null;state.armed=null;
 }
 
+// beforeunload does not mean that the page is gone: the operator can choose to stay, or the browser cancels the navigation. While
+// pageLeaving is set every received packet is dropped, so each controller would stay at WAITING HEARTBEAT until a reload.
+function resumePage(){
+ if(!state.pageLeaving)return;
+ state.pageLeaving=false;state.hudLoopActive=true;state.lastHeartbeat=0;updateConnectionUI();updateTelemetryUI();scheduleHorizon();window.dispatchEvent(new Event('atlas:state'));
+}
 let txGeneration=0;
 let closingConnection=false;
 // A port that lost its device can leave cancel() or close() pending for ever: the teardown waits for them a moment only, so that it
 // always ends and the next Connect is not blocked.
 function settleWithin(promise,ms){return Promise.race([Promise.resolve(promise).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,ms))]);}
 const linkLex={
- ru:{waiting:'USB потерян · жду контроллер и переподключусь сам (2 мин)',reconnected:'USB переподключён автоматически',gaveUp:'Контроллер не вернулся за 2 минуты · нажми «Подключить USB»',label:'ПЕРЕПОДКЛЮЧЕНИЕ USB…'},
- uk:{waiting:'USB втрачено · чекаю контролер і перепідключуся сам (2 хв)',reconnected:'USB перепідключено автоматично',gaveUp:'Контролер не повернувся за 2 хвилини · натисни «Підключити USB»',label:'ПЕРЕПІДКЛЮЧЕННЯ USB…'},
- en:{waiting:'USB lost · waiting for the controller, it reconnects by itself (2 min)',reconnected:'USB reconnected automatically',gaveUp:'The controller did not come back within 2 minutes · press Connect USB',label:'RECONNECTING USB…'}
+ ru:{waiting:'USB потерян · жду контроллер и переподключусь сам (2 мин)',reconnected:'USB переподключён автоматически',gaveUp:'Контроллер не вернулся за 2 минуты · нажми «Подключить USB»',label:'ПЕРЕПОДКЛЮЧЕНИЕ USB…',silent:'Порт открыт, но контроллер молчит. У него два порта: отключи USB и выбери второй (нужен MAVLink, не SLCAN)',notMavlink:'Данные идут, но это не MAVLink. Отключи USB и выбери другой порт контроллера'},
+ uk:{waiting:'USB втрачено · чекаю контролер і перепідключуся сам (2 хв)',reconnected:'USB перепідключено автоматично',gaveUp:'Контролер не повернувся за 2 хвилини · натисни «Підключити USB»',label:'ПЕРЕПІДКЛЮЧЕННЯ USB…',silent:'Порт відкрито, але контролер мовчить. У нього два порти: відключи USB і вибери другий (потрібен MAVLink, не SLCAN)',notMavlink:'Дані надходять, але це не MAVLink. Відключи USB і вибери інший порт контролера'},
+ en:{waiting:'USB lost · waiting for the controller, it reconnects by itself (2 min)',reconnected:'USB reconnected automatically',gaveUp:'The controller did not come back within 2 minutes · press Connect USB',label:'RECONNECTING USB…',silent:'The port is open but the controller is silent. It has two ports: disconnect USB and pick the other one (MAVLink, not SLCAN)',notMavlink:'Data arrives, but it is not MAVLink. Disconnect USB and pick another port of the controller'}
 };
 function linkText(key){return (linkLex[lang]||linkLex.ru)[key];}
 async function disconnect(lost=false){if(closingConnection)return;closingConnection=true;const wasUsb=state.transport==='usb',serial=state.lastSerial;
@@ -449,7 +456,8 @@ function handleMessage(message){if(state.pageLeaving)return;const data=M.parseMe
 }
 let renderQueued=false;
 function scheduleParameterRerender(){if(renderQueued||state.pageLeaving)return;renderQueued=true;setTimeout(()=>{renderQueued=false;if(state.pageLeaving)return;if(state.selectedTab==='params')renderParams();if(state.selectedTab==='basic')renderBasic();showProgress();if(!document.hidden)window.dispatchEvent(new Event('atlas:parameters'));},state.paramLoading?1600:400);}
-async function connect(){if(state.connecting||closingConnection)return;if(state.connected){await disconnect();return;}
+async function connect(){if(state.connecting||closingConnection)return;if(state.connected){stopAutoReconnect();await disconnect();return;}
+ resumePage();
  if(state.demo)enterDemo();
  if(!window.isSecureContext||!('serial' in navigator)){toast(tr('nosupport'),true);alert(tr('nosupport'));return;}
  stopAutoReconnect();
@@ -464,7 +472,7 @@ async function openSerial(port,automatic){
  try{
   await port.open({baudRate:Number($('baud').value),bufferSize:8192});
   state.lastSerial={port,info:port.getInfo?.()||{}};
-  state.port=port;state.transport='usb';state.rxActive=true;state.connected=true;state.seq=0;stopParamRepair();state.activeFilter=null;state.statusTextAssembler.reset();state.ftpClient?.cancel();state.ftpClient=null;state.paramTransfer=null;state.params.clear();state.paramCount=null;state.paramLoading=false;state.armed=null;state.sysid=null;state.compassStatus=null;state.lastVoltageTelemetry=0;state.lastHeartbeat=0;state.heartbeatStale=false;state.lastVfr=0;state.lastAttitude=0;state.streamStart=0;state.vfrFallbackSent=false;state.mode=null;
+  state.port=port;state.transport='usb';state.openedAt=Date.now();state.rxBytes=0;state.portHint=null;state.rxActive=true;state.connected=true;state.seq=0;stopParamRepair();state.activeFilter=null;state.statusTextAssembler.reset();state.ftpClient?.cancel();state.ftpClient=null;state.paramTransfer=null;state.params.clear();state.paramCount=null;state.paramLoading=false;state.armed=null;state.sysid=null;state.compassStatus=null;state.lastVoltageTelemetry=0;state.lastHeartbeat=0;state.heartbeatStale=false;state.lastVfr=0;state.lastAttitude=0;state.streamStart=0;state.vfrFallbackSent=false;state.mode=null;
   updateConnectionUI();log('USB CDC open · '+$('baud').value+' bps');
   const parser=new M.Parser(handleMessage);state.rxParser=parser;
   state.rxPositions=0;state.rxCommands=0;state.rxAcks=0;state.rxTexts=0;
@@ -483,7 +491,7 @@ async function openSerial(port,automatic){
       while(active()){
        const {value,done}=await reader.read();
        if(done||!active())break;
-       if(value)parser.push(value);
+       if(value){state.rxBytes+=value.length;parser.push(value);}
       }
      }catch(err){
       // A non-fatal error (buffer overrun, framing, break) gives the port a new stream: read on. A lost device gives none.
@@ -504,7 +512,7 @@ async function openSerial(port,automatic){
 // product) is opened again as soon as the browser offers it. Nothing is written by this; the operator's own Connect ends it.
 function armAutoReconnect(serial){
  stopAutoReconnect();
- state.autoReconnect={serial,until:Date.now()+120000,busy:false};
+ state.autoReconnect={serial,until:Date.now()+120000,busy:false,silent:new Set()};
  state.autoReconnectTimer=setInterval(()=>{void tryAutoReconnect(null);},1000);
  updateConnectionUI();toast(linkText('waiting'));
 }
@@ -522,9 +530,16 @@ async function tryAutoReconnect(candidate){
   const same=p=>p===a.serial.port||(info.usbVendorId!==undefined&&info.usbProductId!==undefined&&
    p.getInfo?.().usbVendorId===info.usbVendorId&&p.getInfo?.().usbProductId===info.usbProductId);
   const ports=(candidate?[candidate]:await navigator.serial.getPorts()).filter(same).sort((p,q)=>(q===a.serial.port)-(p===a.serial.port));
+  if(ports.length&&ports.every(p=>a.silent.has(p)))a.silent.clear();
   for(const port of ports){
    if(state.autoReconnect!==a||state.connected||state.connecting)break;
-   if(await openSerial(port,true)){stopAutoReconnect();toast(linkText('reconnected'));break;}
+   if(a.silent.has(port)||!await openSerial(port,true))continue;
+   // The second (SLCAN) port of the same board has the same USB ids and never sends MAVLink: only a HEARTBEAT ends the search.
+   const opened=Date.now();
+   while(state.autoReconnect===a&&state.port===port&&state.sysid===null&&Date.now()-opened<10000)await new Promise(resolve=>setTimeout(resolve,200));
+   if(state.autoReconnect!==a||state.port!==port)break;
+   if(state.sysid!==null){stopAutoReconnect();toast(linkText('reconnected'));break;}
+   a.silent.add(port);await disconnect();
   }
  }catch(e){log('USB auto reconnect: '+e.message);}
  finally{a.busy=false;}
@@ -594,6 +609,7 @@ async function connectBridge(){
  if(closingConnection)return;
  if(state.transport==='bridge'&&state.connected){await disconnect();updateNetworkLabels();return;}
  if(state.connecting)return;
+ resumePage();
  const mode=$('networkMode').value,host=$('networkHost').value.trim(),port=Number($('networkPort').value),token=$('networkToken').value.trim();
  let endpoint;try{endpoint=new URL($('networkBridge').value.trim());}catch{networkStatus('Invalid WebSocket URL',true);return;}
  const localhost=['127.0.0.1','localhost','[::1]'].includes(endpoint.hostname);
@@ -640,6 +656,10 @@ async function connectBridge(){
 function heartbeatTick(){
  if(!state.connected)return;
  transmit(0,M.heartbeat()).catch(()=>{});
+ // ArduPilot boards have a second COM port (SLCAN) that opens and never sends MAVLink: say so instead of waiting for ever.
+ if(state.transport==='usb'&&state.sysid===null&&!state.portHint&&!state.autoReconnect&&Date.now()-state.openedAt>8000){
+  state.portHint=state.rxBytes>0?'notMavlink':'silent';updateConnectionUI();toast(linkText(state.portHint),true);
+ }
  if(state.sysid!==null&&!heartbeatLive()&&!state.heartbeatStale){
   state.heartbeatStale=true;state.activeFilter=null;state.statusTextAssembler.reset();updateConnectionUI();updateTelemetryUI();window.dispatchEvent(new Event('atlas:state'));
  }
@@ -1301,7 +1321,7 @@ function wire(){
   // A click has already activated this panel before the hashchange is dispatched.
   if(tab!==state.selectedTab&&navigationTabs.has(tab))navigate(tab);
  });
- const leavePage=()=>{cleanupForNavigation().catch(()=>{});};
+ const leavePage=event=>{const closed=cleanupForNavigation().catch(()=>{});if(event.type==='beforeunload')setTimeout(()=>{void closed.then(resumePage);},1500);};
  window.addEventListener('pagehide',leavePage,{capture:true});
  window.addEventListener('beforeunload',leavePage,{capture:true});
  document.addEventListener('visibilitychange',scheduleHorizon);
